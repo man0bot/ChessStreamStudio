@@ -190,9 +190,7 @@ Inserted at 4-space indent immediately above `movable: {` in each Chessground co
 
 **Movelist clicks don't replay.** After "Analysis board" click navigates to `analysis.html` and the movelist is fully loaded (user confirmed they wait several seconds before clicking), replay dispatches the recorded movelist click events but nothing happens — the move doesn't become selected/active, no `move.current` highlight appears.
 
-**Hover effects don't show during replay.** CSS `:hover`/`:active` are driven by OS-level cursor position, not synthetic events. No synthetic dispatch can trigger them. This is a fundamental limitation, not a bug — the only fix is a fake cursor overlay.
-
-**Not yet tested**: `replayTick` has no page-aware buffering. Events dispatch on whatever element is at the recorded coordinates *now*, regardless of which page they were recorded on. This likely affects cross-page replay (round → analysis) but not the movelist bug if user-confirmed timing holds.
+**Hover effects don't show during replay.** CSS `:hover`/`:active` are driven by OS-level cursor position, not synthetic events. No synthetic dispatch can trigger them. This is a fundamental limitation, not a bug.
 
 ---
 
@@ -249,15 +247,3 @@ The user's instinct is that timing is not the issue (they waited seconds during 
 **`~/lila/ui/round/src/ground.ts`** and **`~/lila/ui/analyse/src/ground.ts`** — each has one added line: `trustAllEvents: true,`
 
 ---
-
-## Caveats for future rebuilds
-
-**Critical gotcha:** After any `./build` in `~/lila/ui`, you must:
-1. Copy `~/lila/public/{compiled,css}/*` to `~/ChessStreamStudio/public/assets/{compiled,css}/`
-2. Update hashed `<script>` and `<link>` references in `index.html` and `analysis.html`
-3. **Kill and restart vite** — otherwise it serves stale 404s for newly added files
-4. **Hard-reload browser** (Ctrl+Shift+R) — Chromium caches 404 responses aggressively for ES modules
-
-Skipping any of these produces "files exist on disk but 404 in console" — which cost us ~4 debugging rounds this session.
-
-**Backup location:** `/tmp/public-backup-*` created before the sed patching (which was later superseded by the source rebuild). Safe to delete if the source-level fix is confirmed stable.
