@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-US" class="" style="---ui-roundness:8px;---bg-opacity:50;">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+    <title>ChessStreamStudio — Analysis</title>
+
+    <script>
+        (function() {
+            window.site || (window.site = {});
+            window.site.load || (window.site.load = new Promise(function(i) {
+                document.addEventListener("DOMContentLoaded", function() { i() });
+            }));
+        })();
+    </script>
+
+    <link data-css-key="lib.theme.all" href="/assets/css/lib.theme.all.62af4f65.css" rel="stylesheet" />
+    <link data-css-key="site" href="/assets/css/site.dc038571.css" rel="stylesheet" />
+    <link data-css-key="analyse.round" href="/assets/css/analyse.round.25dff779.css" rel="stylesheet" />
+
+    <script defer="defer" src="/assets/hashed/cash.min.cbb7928a.js"></script>
+    <script type="module" src="/assets/compiled/manifest.48ed11e3.js"></script>
+    <script type="module" src="/assets/compiled/i18n/site.en-US.f8b7fc65.js"></script>
+    <script type="module" src="/assets/compiled/i18n/timeago.en-US.ed9b21dc.js"></script>
+    <script type="module" src="/assets/compiled/i18n/preferences.en-US.61ab4d94.js"></script>
+    <script type="module" src="/assets/compiled/i18n/study.en-US.7f1c9977.js"></script>
+    <script type="module" src="/assets/compiled/site.CPJOGMFK.js"></script>
+
+    <style>
+        @font-face {font-family: 'lichess';font-display: block;src: url('/assets/hashed/lichess.8c5aace8.woff2') format('woff2')}
+    </style>
+    <style>
+        :root{
+            ---white-king:url(/assets/hashed/wK.5a697a3b.svg);
+            ---white-queen:url(/assets/hashed/wQ.d4831096.svg);
+            ---white-rook:url(/assets/hashed/wR.273d9146.svg);
+            ---white-bishop:url(/assets/hashed/wB.4c185916.svg);
+            ---white-knight:url(/assets/hashed/wN.64d597b5.svg);
+            ---white-pawn:url(/assets/hashed/wP.ee1c0be8.svg);
+            ---black-king:url(/assets/hashed/bK.ef96c6fc.svg);
+            ---black-queen:url(/assets/hashed/bQ.bf26b6cf.svg);
+            ---black-rook:url(/assets/hashed/bR.3b57773f.svg);
+            ---black-bishop:url(/assets/hashed/bB.d380ce9c.svg);
+            ---black-knight:url(/assets/hashed/bN.cb5efc83.svg);
+            ---black-pawn:url(/assets/hashed/bP.5345f64c.svg);
+        }
+    </style>
+
+    <script>
+        const OriginalXHR = window.XMLHttpRequest;
+        window.XMLHttpRequest = class MockXHR extends OriginalXHR {
+            open(method, url, ...rest) { this._mockUrl = url; return super.open(method, url, ...rest); }
+            send(data) {
+                if (this._mockUrl && (this._mockUrl.includes('/pref/') || this._mockUrl.includes('/api/'))) {
+                    Object.defineProperty(this, 'readyState', { get: () => 4 });
+                    Object.defineProperty(this, 'status', { get: () => 200 });
+                    Object.defineProperty(this, 'responseText', { get: () => '{}' });
+                    setTimeout(() => {
+                        if (this.onreadystatechange) this.onreadystatechange();
+                        if (this.onload) this.onload();
+                    }, 10);
+                    return;
+                }
+                return super.send(data);
+            }
+        };
+        const originalFetch = window.fetch;
+        window.fetch = async function (input, init) {
+            const url = typeof input === 'string' ? input : (input && input.url);
+            if (url && (url.includes('/pref/') || url.includes('/api/'))) {
+                return new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json' } });
+            }
+            return originalFetch.call(this, input, init);
+        };
+    </script>
+</head>
+
+<body class="coords-in simple-board" 
+      data-sound-set="standard" 
+      data-socket-domains="socket0.lichess.org" 
+      data-theme="system" 
+      data-board="brown" 
+      data-piece-set="cburnett" 
+      style="---board-opacity:100;---board-brightness:100;---board-contrast:100;---board-hue:0;---zoom:80;">
+
+    <div id="main-wrap" class="is2d">
+        <main class="analyse">
+            <aside class="analyse__side"></aside>
+            <div class="analyse__board main-board">
+                <div class="cg-wrap">
+                    <cg-container><cg-board></cg-board></cg-container>
+                </div>
+            </div>
+            <div class="analyse__tools"><div class="ceval"></div></div>
+            <div class="analyse__controls"></div>
+            <div class="analyse__underboard">
+                <div role="tablist" class="analyse__underboard__menu">
+                    <button role="tab" class="computer-analysis" data-panel="computer-analysis">Computer analysis</button>
+                    <button role="tab" data-panel="move-times">Move times</button>
+                    <button role="tab" data-panel="ctable">Crosstable</button>
+                    <button role="tab" data-panel="fen-pgn">Share &amp; export</button>
+                </div>
+                <div class="analyse__underboard__panels">
+                    <div class="computer-analysis"></div>
+                    <div class="move-times"></div>
+                    <div class="fen-pgn"></div>
+                    <div class="ctable"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="application/json" id="page-init-data">{}</script>
+    <script type="module" src="/src/analysis.js"></script>
+</body>
+</html>
