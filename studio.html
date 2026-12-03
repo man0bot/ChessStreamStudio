@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ChessStreamStudio — Studio</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #161512;
+    }
+    #frame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    #audio-panel {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 10000;
+      background: rgba(20, 20, 20, 0.96);
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 10px 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      color: #e8eef2;
+      min-width: 340px;
+    }
+    #audio-panel.hidden { display: none; }
+    #audio-panel .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #94a3b8;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    #audio-panel .header button {
+      background: none;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 0 4px;
+      line-height: 1;
+    }
+    #audio-panel .header button:hover { color: #e8eef2; }
+    #audio-panel audio { width: 100%; }
+    #audio-panel .meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+    }
+    #audio-panel .missing { color: #ef4444; font-style: italic; }
+    #audio-panel .waiting { color: #f59e0b; }
+    #audio-panel .buttons { display: flex; gap: 6px; }
+    #audio-panel .buttons button {
+      flex: 1;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e8eef2;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 11px;
+    }
+    #audio-panel .buttons button:hover { background: #334155; }
+    #audio-panel .hint {
+      color: #64748b;
+      font-size: 10px;
+      text-align: center;
+      letter-spacing: 0.03em;
+    }
+    #show-toggle {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 9999;
+      background: rgba(20, 20, 20, 0.8);
+      border: 1px solid #333;
+      color: #94a3b8;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    #show-toggle.visible { display: flex; }
+  </style>
+</head>
+<body>
+  <iframe id="frame" src="/index.html" title="Chess game"></iframe>
+
+  <div id="audio-panel">
+    <div class="header">
+      <span>Narration</span>
+      <button id="hide-btn" title="Hide panel">×</button>
+    </div>
+    <div class="meta">
+      <span id="audio-status">Loading...</span>
+      <span id="audio-position">0.00s</span>
+    </div>
+    <audio id="narration" src="/narration.wav" controls preload="auto"></audio>
+    <div class="buttons">
+      <button id="reset-audio" title="Pause and reset to 0:00">Reset audio</button>
+      <button id="reload-frame" title="Reload game (keeps audio position)">Reload game</button>
+    </div>
+    <div class="hint">Keys: 1 = 1× · 2 = 0.5× · 3 = 0.25× · 4 = pause · R = record · P=replay</div>
+  </div>
+
+  <button id="show-toggle" title="Show panel">♪</button>
+
+  <script>
+    const audio = document.getElementById('narration');
+    const panel = document.getElementById('audio-panel');
+    const showToggle = document.getElementById('show-toggle');
+    const statusEl = document.getElementById('audio-status');
+    const positionEl = document.getElementById('audio-position');
+    const iframe = document.getElementById('frame');
+
+    let gestureArmed = false;
+
+    // ─── Recorder ─────────────────────────────────────────────────────
+    const recorder = {
+      events: [],
+      recording: false,
+      startedAt: 0,
+      start() {
+        this.events = [];
+        this.startedAt = audio.currentTime;
+        this.recording = true;
+        console.log(`[recorder] started at audioTime=${this.startedAt.toFixed(2)}`);
+        if (audio.paused) {
+          console.warn('[recorder] audio is paused — timestamps will not advance');
+        }
+      },
+      stop() {
+        this.recording = false;
+        const n = this.events.length;
+        const span = n ? (this.events[n - 1].audioTime - this.events[0].audioTime).toFixed(2) : '0';
+        console.log(`[recorder] stopped. ${n} events over ${span}s`);
+        const json = JSON.stringify(this.events, null, 2);
+        navigator.clipboard?.writeText(json).then(
+          () => console.log('[recorder] events copied to clipboard'),
+          () => {}
+        );
+        console.log(json);
+      },
+      toggle() { this.recording ? this.stop() : this.start(); },
+      capture(e, page) {
+        if (!this.recording) return;
+        let rect = null;
+        try {
+          const b = iframe.contentDocument?.querySelector('.cg-wrap');
+          if (b) {
+            const r = b.getBoundingClientRect();
+            rect = { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) };
+          }
+        } catch (_) {}
+        this.events.push({
+          audioTime: +audio.currentTime.toFixed(3),
+          realTime: +performance.now().toFixed(1),
+          type: e.type,
+          x: e.clientX ?? null,
+          y: e.clientY ?? null,
+          button: e.button ?? null,
+          key: e.key ?? null,
+          code: e.code ?? null,
+          ctrl: e.ctrlKey ?? null,
+          shift: e.shiftKey ?? null,
+          alt: e.altKey ?? null,
+          meta: e.metaKey ?? null,
+          page,
+          board: rect,
+        });
+      },
+    };
+    window.recorder = recorder;
+
+		// ─── Replay engine ────────────────────────────────────────────────
+    const replay = {
+      running: false,
+      index: 0,
+      rafHandle: null,
+    };
+
+    // ── NEW: isTrusted override ──────────────────────────────────
+    function patchIsTrusted() {
+      const targets = [
+        { name: 'shell',  win: window },
+        { name: 'iframe', win: iframe.contentWindow },
+      ];
+      for (const { name, win } of targets) {
+        try {
+          if (!win || win.__isTrustedPatched) continue;
+          Object.defineProperty(win.Event.prototype, 'isTrusted', {
+            get() { return true; },
+            configurable: true,
+          });
+          win.__isTrustedPatched = true;
+          console.log(`[patch] isTrusted → true (${name} realm)`);
+        } catch (e) {
+          console.warn(`[patch] isTrusted failed (${name}):`, e.message);
+        }
+      }
+    }
+
+    // ── buttons tracker (chegground needs buttons:1 while dragging) ──
+    let _heldButtons = 0;
+    function buttonsFor(type, evt) {
+      if (type === 'mousedown' || type === 'pointerdown') {
+        _heldButtons = (evt.button === 2 ? 2 : 1);
+        return _heldButtons;
+      }
+      if (type === 'mouseup' || type === 'pointerup') {
+        const was = _heldButtons;
+        _heldButtons = 0;
+        return was;
+      }
+      return _heldButtons;
+    }
+
+    function dispatchRecordedEvent(evt) {
+      try {
+        const W = iframe.contentWindow;
+        const D = iframe.contentDocument;
+        if (!W || !D) return;
+
+        const el = D.elementFromPoint(evt.x, evt.y) || D.body;
+        if (!el) return;
+
+        const mods = {
+          ctrlKey: !!evt.ctrl, shiftKey: !!evt.shift,
+          altKey: !!evt.alt, metaKey: !!evt.meta,
+          bubbles: true, cancelable: true, composed: true,
+          view: W,
+        };
+
+        const btns = buttonsFor(evt.type, evt);
+        let ev, target;
+
+        if (evt.type.startsWith('pointer')) {
+          ev = new W.PointerEvent(evt.type, {
+            ...mods,
+            clientX: evt.x, clientY: evt.y,
+            button: evt.button ?? 0,
+            buttons: btns,
+            pointerId: 1, pointerType: 'mouse', isPrimary: true,
+          });
+          // down on board element; move/up on document (chessground listens there during drag)
+          target = (evt.type === 'pointermove' || evt.type === 'pointerup') ? D : el;
+
+        } else if (evt.type === 'keydown' || evt.type === 'keyup') {
+          ev = new W.KeyboardEvent(evt.type, {
+            ...mods,
+            key: evt.key, code: evt.code,
+          });
+          target = D.activeElement || D.body;
+
+        } else {
+          ev = new W.MouseEvent(evt.type, {
+            ...mods,
+            clientX: evt.x, clientY: evt.y,
+            button: evt.button ?? 0,
+            buttons: btns,
+          });
+          target = (evt.type === 'mousemove' || evt.type === 'mouseup') ? D : el;
+        }
+
+        ev.__synthetic = true;
+        target.dispatchEvent(ev);
+      } catch (err) {
+        console.warn('[replay] dispatch failed:', evt.type, err.message);
+      }
+    }    
+
+    function replayTick() {
+      if (!replay.running) return;
+      const events = recorder.events;
+      const now = audio.currentTime;
+      while (replay.index < events.length && events[replay.index].audioTime <= now) {
+        dispatchRecordedEvent(events[replay.index]);
+        replay.index++;
+      }
+      if (replay.index >= events.length) {
+        console.log('[replay] all events dispatched');
+        stopReplay();
+        return;
+      }
+      replay.rafHandle = requestAnimationFrame(replayTick);
+    }
+
+    function startReplay() {
+      if (replay.running) return;
+      if (!recorder.events.length) {
+        console.warn('[replay] no events to replay — press R to record first');
+        return;
+      }
+      if (audio.paused === false) audio.pause();
+      audio.currentTime = 0;
+      replay.index = 0;
+			if (recorder.recording) { console.warn('[replay] stop recording first (R)'); return; }
+      replay.running = true;
+      console.log(`[replay] preparing: ${recorder.events.length} events`);
+
+      const onLoadOnce = () => {
+        iframe.removeEventListener('load', onLoadOnce);
+				patchIsTrusted();
+        setTimeout(() => {
+          if (!replay.running) return;
+          audio.playbackRate = 1.0;
+          const p = audio.play();
+          if (p) p.catch(err => console.warn('[replay] audio play blocked:', err.message));
+          replay.rafHandle = requestAnimationFrame(replayTick);
+          console.log('[replay] running at 1×');
+        }, 800);
+      };
+      iframe.addEventListener('load', onLoadOnce);
+      reloadIframe();
+    }
+
+    function stopReplay() {
+      if (!replay.running) return;
+      replay.running = false;
+      if (replay.rafHandle) cancelAnimationFrame(replay.rafHandle);
+      replay.rafHandle = null;
+      audio.pause();
+      console.log(`[replay] stopped at index ${replay.index}/${recorder.events.length}`);
+    }
+    window.startReplay = startReplay;
+    window.stopReplay = stopReplay;
+
+    // ─── Status display ───────────────────────────────────────────────
+    function updateStatus() {
+      statusEl.classList.remove('missing', 'waiting');
+      if (audio.error) {
+        statusEl.textContent = 'narration.mp3 not found';
+        statusEl.classList.add('missing');
+        return;
+      }
+      if (!audio.duration) {
+        statusEl.textContent = 'Loading...';
+        return;
+      }
+      if (audio.paused) {
+        if (gestureArmed) {
+          statusEl.textContent = 'Click anywhere to start';
+          statusEl.classList.add('waiting');
+        } else {
+          statusEl.textContent = `Paused ${audio.playbackRate}× (${audio.duration.toFixed(1)}s)`;
+        }
+      } else {
+        statusEl.textContent = `Playing ${audio.playbackRate}× of ${audio.duration.toFixed(1)}s`;
+      }
+    }
+
+    // ─── Clock sync ───────────────────────────────────────────────────
+    // Single function that decides what value the iframe clock should have.
+    // Paused → 0 (frozen). Playing → audio.playbackRate. The iframe's
+    // setClockRate re-anchors internally, so 0 freezes cleanly and any
+    // positive value resumes at that rate without a jump.
+    function syncIframeRate(retries = 30) {
+      const target = audio.paused ? 0 : audio.playbackRate;
+      try {
+        const w = iframe.contentWindow;
+        if (w && typeof w.setClockRate === 'function') {
+          w.setClockRate(target);
+          return true;
+        }
+      } catch (e) {}
+      if (retries > 0) setTimeout(() => syncIframeRate(retries - 1), 100);
+      return false;
+    }
+
+    // ─── Play / pause ─────────────────────────────────────────────────
+    function attemptPlay(source) {
+      if (!audio.paused) return;
+      if (audio.error || !audio.src) return;
+      const p = audio.play();
+      if (!p) return;
+      p.then(() => {
+        console.log(`[studio] audio playing (${source})`);
+        if (gestureArmed) disarmGesture();
+      }).catch(err => {
+        console.warn(`[studio] audio blocked (${source}): ${err.message}`);
+        armGesture();
+      });
+    }
+
+    function togglePause() {
+      if (audio.paused) {
+        const p = audio.play();
+        if (p) p.catch(err => {
+          console.warn('[studio] resume blocked:', err.message);
+          armGesture();
+        });
+      } else {
+        audio.pause();
+      }
+    }
+
+    // ─── Gesture arming (autoplay policy) ─────────────────────────────
+    function armGesture() {
+      if (gestureArmed) return;
+      gestureArmed = true;
+      updateStatus();
+      console.log('[studio] awaiting first click/keypress to unlock audio');
+      document.addEventListener('click', onFirstGesture, true);
+      document.addEventListener('keydown', onFirstGesture, true);
+      attachToIframe();
+      iframe.addEventListener('load', attachToIframe);
+    }
+
+    function disarmGesture() {
+      gestureArmed = false;
+      document.removeEventListener('click', onFirstGesture, true);
+      document.removeEventListener('keydown', onFirstGesture, true);
+      try {
+        const d = iframe.contentDocument;
+        if (d) {
+          d.removeEventListener('click', onFirstGesture, true);
+          d.removeEventListener('keydown', onFirstGesture, true);
+        }
+      } catch (e) {}
+      iframe.removeEventListener('load', attachToIframe);
+      updateStatus();
+    }
+
+    function onFirstGesture() {
+      console.log('[studio] gesture detected, unlocking audio');
+      disarmGesture();
+      attemptPlay('gesture');
+    }
+
+    function attachToIframe() {
+      try {
+        const d = iframe.contentDocument;
+        if (d) {
+          d.addEventListener('click', onFirstGesture, true);
+          d.addEventListener('keydown', onFirstGesture, true);
+        }
+      } catch (e) {
+        console.warn('[studio] cannot access iframe doc:', e.message);
+      }
+    }
+
+    // ─── Audio event listeners ────────────────────────────────────────
+    audio.addEventListener('loadedmetadata', () => {
+      updateStatus();
+      attemptPlay('loadedmetadata');
+    });
+    audio.addEventListener('play', () => {
+      updateStatus();
+      syncIframeRate();
+    });
+    audio.addEventListener('pause', () => {
+      updateStatus();
+      syncIframeRate();   // sends 0 — freezes the clock
+    });
+    audio.addEventListener('error', updateStatus);
+    audio.addEventListener('timeupdate', () => {
+      positionEl.textContent = audio.currentTime.toFixed(2) + 's';
+    });
+    audio.addEventListener('ratechange', () => {
+      updateStatus();
+      syncIframeRate();
+    });
+
+    setTimeout(() => {
+      if (!audio.paused) return;
+      if (audio.readyState >= 1) updateStatus();
+      attemptPlay('timeout');
+    }, 200);
+
+    // ─── Panel controls ───────────────────────────────────────────────
+    document.getElementById('hide-btn').addEventListener('click', () => {
+      panel.classList.add('hidden');
+      showToggle.classList.add('visible');
+    });
+    showToggle.addEventListener('click', () => {
+      panel.classList.remove('hidden');
+      showToggle.classList.remove('visible');
+    });
+
+    document.getElementById('reset-audio').addEventListener('click', () => {
+      audio.pause();
+      audio.currentTime = 0;
+      positionEl.textContent = '0.00s';
+      updateStatus();
+    });
+
+    function reloadIframe() {
+      const src = iframe.src;
+      iframe.src = 'about:blank';
+      setTimeout(() => { iframe.src = src; }, 50);
+    }
+    document.getElementById('reload-frame').addEventListener('click', reloadIframe);
+
+    // ─── Rate control keys ────────────────────────────────────────────
+    function isTyping(e) {
+      const t = e.target;
+      if (!t) return false;
+      if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') return true;
+      if (t.isContentEditable) return true;
+      return false;
+    }
+
+    function setRate(r, source) {
+      if (audio.playbackRate === r) return;
+      audio.playbackRate = r;      // fires ratechange → syncIframeRate()
+      console.log(`[studio] rate → ${r} (${source})`);
+    }
+
+    function onKey(e) {
+			if (e.__synthetic) return;                 // ← ADD THIS LINE
+      if (isTyping(e)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      switch (e.key) {
+        case '1': e.preventDefault(); setRate(1.0,  'key 1'); break;
+        case '2': e.preventDefault(); setRate(0.5,  'key 2'); break;
+        case '3': e.preventDefault(); setRate(0.25, 'key 3'); break;
+        case '4': e.preventDefault(); togglePause(); break;
+				case 'r': case 'R': e.preventDefault(); recorder.toggle(); break;
+				case 'p': case 'P': e.preventDefault(); replay.running ? stopReplay() : startReplay(); break;
+      }
+    }
+
+    document.addEventListener('keydown', onKey, true);
+
+    function attachKeysToIframe() {
+      try {
+        const d = iframe.contentDocument;
+        if (d && !d.__studioKeysAttached) {
+          d.addEventListener('keydown', onKey, true);
+          d.__studioKeysAttached = true;
+          console.log('[studio] key handler attached to iframe');
+        }
+      } catch (e) {}
+    }
+    function attachRecorderToIframe() {
+      try {
+        const d = iframe.contentDocument;
+        if (!d || d.__recorderAttached) return;
+        d.__recorderAttached = true;
+
+        const page = (iframe.contentWindow?.location?.pathname || '').includes('analysis')
+          ? 'analysis' : 'round';
+
+        const SKIP_KEYS = new Set(['1', '2', '3', '4', 'r', 'R', 'p', 'P']);
+        const types = [
+          'mousedown', 'mouseup', 'mousemove', 'click', 'contextmenu',
+          'pointerdown', 'pointerup', 'pointermove',
+          'keydown', 'keyup',
+        ];
+        for (const type of types) {
+					d.addEventListener(type, (e) => {
+        		if (e.__synthetic) return;                     // ← our own dispatches
+           	if (!e.isTrusted) return;                      // real user only
+           	if ((type === 'keydown' || type === 'keyup') && SKIP_KEYS.has(e.key)) return;
+           	recorder.capture(e, page);
+         	}, true);
+        }
+        console.log(`[recorder] listeners attached to iframe (page=${page})`);
+      } catch (e) {
+        console.warn('[recorder] cannot attach:', e.message);
+      }
+    }
+
+
+    iframe.addEventListener('load', () => {
+      attachKeysToIframe();
+			attachRecorderToIframe();
+      syncIframeRate();
+    });
+
+    // ─── Exposed for future integration ───────────────────────────────
+    window.narrationAudio = audio;
+    window.getNarrationTime = () => audio.currentTime;
+    window.resetAudio = () => { audio.pause(); audio.currentTime = 0; };
+    window.reloadIframe = reloadIframe;
+    window.startNarration = () => attemptPlay('manual');
+    window.togglePause = togglePause;
+
+    console.log('[studio] shell ready. Exposed: narrationAudio, getNarrationTime(), resetAudio(), reloadIframe(), startNarration(), togglePause()');
+  </script>
+</body>
+</html>
