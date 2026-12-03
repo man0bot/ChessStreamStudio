@@ -239,6 +239,161 @@
       return _heldButtons;
     }
 
+
+    // ─── Replay hover state ─────────────────────────────────────────
+    let replayHoverPath = new Set();
+    let replayHoverSquare = null;
+    let replayHoverSquareHadClass = false;
+    const patchedHoverRules = new WeakSet();
+
+    function splitCssSelectorList(selectorText) {
+      const parts = [];
+      let start = 0;
+      let parens = 0;
+      let brackets = 0;
+      let quote = null;
+      let escaped = false;
+
+      for (let i = 0; i < selectorText.length; i++) {
+        const ch = selectorText[i];
+
+        if (escaped) {
+          escaped = false;
+          continue;
+        }
+        if (ch === '\\') {
+          escaped = true;
+          continue;
+        }
+        if (quote) {
+          if (ch === quote) quote = null;
+          continue;
+        }
+        if (ch === '"' || ch === "'") {
+          quote = ch;
+          continue;
+        }
+        if (ch === '(') parens++;
+        else if (ch === ')') parens--;
+        else if (ch === '[') brackets++;
+        else if (ch === ']') brackets--;
+        else if (ch === ',' && parens === 0 && brackets === 0) {
+          parts.push(selectorText.slice(start, i).trim());
+          start = i + 1;
+        }
+      }
+
+      parts.push(selectorText.slice(start).trim());
+      return parts.filter(Boolean);
+    }
+
+    function installStudioHoverCss(D) {
+      if (!D) return;
+
+      let changed = 0;
+
+      function visit(rules) {
+        for (const rule of rules) {
+          if (typeof rule.selectorText === 'string' && rule.style &&
+              !patchedHoverRules.has(rule)) {
+            const original = rule.selectorText;
+
+            const updated = splitCssSelectorList(original).map(selector => {
+              const isMovelist = /\.tview2\b/.test(selector) &&
+                                 /\bmove\b/.test(selector);
+              const isButton = /\.fbt\b/.test(selector);
+
+              if ((isMovelist || isButton) && /:hover\b/.test(selector)) {
+                return selector.replace(
+                  /:hover\b/g,
+                  ':is(:hover, .studio-hover)'
+                );
+              }
+
+              return selector;
+            }).join(', ');
+
+            if (updated !== original) {
+              patchedHoverRules.add(rule);
+              try {
+                rule.selectorText = updated;
+                changed++;
+              } catch (err) {
+                console.warn('[hover] could not adapt rule:', original, err.message);
+              }
+            }
+          }
+
+          try {
+            if (rule.cssRules) visit(rule.cssRules);
+          } catch (_) {}
+        }
+      }
+
+      for (const sheet of D.styleSheets) {
+        try {
+          visit(sheet.cssRules);
+        } catch (_) {
+          // Ignore stylesheets that cannot be inspected.
+        }
+      }
+
+      if (changed) {
+        console.log(`[hover] adapted ${changed} Lichess CSS rules`);
+      }
+    }
+
+    function updateReplayHover(D, hit) {
+      const nextPath = new Set();
+
+      for (let node = hit; node && node.nodeType === 1; node = node.parentElement) {
+        nextPath.add(node);
+        if (node === D.body) break;
+      }
+
+      for (const node of replayHoverPath) {
+        if (!nextPath.has(node)) {
+          node.classList.remove('studio-hover');
+        }
+      }
+
+      for (const node of nextPath) {
+        if (!replayHoverPath.has(node)) {
+          node.classList.add('studio-hover');
+        }
+      }
+
+      replayHoverPath = nextPath;
+
+      // Chessground already supports this class for destination-square hover.
+      const square = hit.closest?.('square.move-dest, square.premove-dest') || null;
+
+      if (square !== replayHoverSquare) {
+        if (replayHoverSquare && !replayHoverSquareHadClass) {
+          replayHoverSquare.classList.remove('hover');
+        }
+
+        replayHoverSquare = square;
+        replayHoverSquareHadClass = !!square?.classList.contains('hover');
+
+        if (square) square.classList.add('hover');
+      }
+    }
+
+    function clearReplayHover() {
+      for (const node of replayHoverPath) {
+        node.classList.remove('studio-hover');
+      }
+      replayHoverPath.clear();
+
+      if (replayHoverSquare && !replayHoverSquareHadClass) {
+        replayHoverSquare.classList.remove('hover');
+      }
+
+      replayHoverSquare = null;
+      replayHoverSquareHadClass = false;
+    }
+
     function dispatchRecordedEvent(evt) {
       try {
         const W = iframe.contentWindow;
@@ -247,6 +402,11 @@
 
         const el = D.elementFromPoint(evt.x, evt.y) || D.body;
         if (!el) return;
+				
+				if (evt.type === 'pointermove' || evt.type === 'mousemove') {
+          installStudioHoverCss(D);
+          updateReplayHover(D, el);
+        }
 
 				const isAnalysisMovelist = evt.page === 'analysis' && !!el.closest?.('.analyse__moves');
         const mods = {
@@ -345,6 +505,7 @@
       if (replay.rafHandle) cancelAnimationFrame(replay.rafHandle);
       replay.rafHandle = null;
       audio.pause();
+			clearReplayHover();
       console.log(`[replay] stopped at index ${replay.index}/${recorder.events.length}`);
     }
     window.startReplay = startReplay;
@@ -588,8 +749,10 @@
 
 
     iframe.addEventListener('load', () => {
-      attachKeysToIframe();
-			attachRecorderToIframe();
+		clearReplayHover();
+		installStudioHoverCss(iframe.contentDocument);
+		attachKeysToIframe();
+		attachRecorderToIframe();
       syncIframeRate();
     });
 
