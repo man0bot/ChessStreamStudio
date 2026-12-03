@@ -248,6 +248,7 @@
         const el = D.elementFromPoint(evt.x, evt.y) || D.body;
         if (!el) return;
 
+				const isAnalysisMovelist = evt.page === 'analysis' && !!el.closest?.('.analyse__moves');
         const mods = {
           ctrlKey: !!evt.ctrl, shiftKey: !!evt.shift,
           altKey: !!evt.alt, metaKey: !!evt.meta,
@@ -267,7 +268,7 @@
             pointerId: 1, pointerType: 'mouse', isPrimary: true,
           });
           // down on board element; move/up on document (chessground listens there during drag)
-          target = (evt.type === 'pointermove' || evt.type === 'pointerup') ? D : el;
+          target = (evt.type === 'pointermove' || evt.type === 'pointerup' && !isAnalysisMovelist) ? D : el;
 
         } else if (evt.type === 'keydown' || evt.type === 'keyup') {
           ev = new W.KeyboardEvent(evt.type, {
@@ -283,7 +284,7 @@
             button: evt.button ?? 0,
             buttons: btns,
           });
-          target = (evt.type === 'mousemove' || evt.type === 'mouseup') ? D : el;
+          target = (evt.type === 'mousemove' || evt.type === 'mouseup' && !isAnalysisMovelist) ? D : el;
         }
 
         ev.__synthetic = true;
