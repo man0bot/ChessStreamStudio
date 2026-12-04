@@ -124,7 +124,7 @@
       <button id="reset-audio" title="Pause and reset to 0:00">Reset audio</button>
       <button id="reload-frame" title="Reload game (keeps audio position)">Reload game</button>
     </div>
-    <div class="hint">Keys: 1 = 1× · 2 = 0.5× · 3 = 0.25× · 4 = pause · R = record · P=replay</div>
+    <div class="hint">Keys: 1 = 1× · 2 = 0.5× · 3 = 0.25× · 4 = pause · R = record/save · P = replay saved recording</div>
   </div>
 
   <button id="show-toggle" title="Show panel">♪</button>
@@ -137,6 +137,88 @@
     const positionEl = document.getElementById('audio-position');
     const iframe = document.getElementById('frame');
 
+		// ─── Recorded-moves file access ─────────────────────────────────
+    const HANDLE_DB_NAME = 'chessstreamstudio';
+    const HANDLE_STORE_NAME = 'fileHandles';
+    const HANDLE_KEY = 'recordedMoves';
+    const REPLAY_EVENTS_KEY = 'chessstreamstudio.pendingReplayEvents.v1';
+
+    let recordedMovesHandle = null;
+    let replayLoadInProgress = false;
+    let replayBootPending = sessionStorage.getItem(REPLAY_EVENTS_KEY) !== null;
+
+    function openRecordingHandleDb() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(HANDLE_DB_NAME, 1);
+
+        request.onupgradeneeded = () => {
+          const db = request.result;
+          if (!db.objectStoreNames.contains(HANDLE_STORE_NAME)) {
+            db.createObjectStore(HANDLE_STORE_NAME);
+          }
+        };
+
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(
+          request.error || new Error('Could not open recording handle database')
+        );
+      });
+    }
+
+    async function loadRecordedMovesHandle() {
+      const db = await openRecordingHandleDb();
+
+      try {
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(HANDLE_STORE_NAME, 'readonly');
+          const request = tx.objectStore(HANDLE_STORE_NAME).get(HANDLE_KEY);
+          let handle = null;
+
+          request.onsuccess = () => {
+            handle = request.result || null;
+          };
+
+          request.onerror = () => reject(request.error);
+          tx.oncomplete = () => resolve(handle);
+          tx.onerror = () => reject(tx.error);
+          tx.onabort = () => reject(tx.error || new Error('Handle lookup aborted'));
+        });
+      } finally {
+        db.close();
+      }
+    }
+
+    async function storeRecordedMovesHandle(handle) {
+      const db = await openRecordingHandleDb();
+
+      try {
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(HANDLE_STORE_NAME, 'readwrite');
+          tx.objectStore(HANDLE_STORE_NAME).put(handle, HANDLE_KEY);
+
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+          tx.onabort = () => reject(tx.error || new Error('Handle save aborted'));
+        });
+
+        recordedMovesHandle = handle;
+      } finally {
+        db.close();
+      }
+    }
+
+    // Load the previously selected file handle while Studio initializes.
+    const recordedMovesHandleReady = loadRecordedMovesHandle()
+      .then(handle => {
+        recordedMovesHandle = handle;
+        if (handle) console.log(`[files] remembered ${handle.name}`);
+        return handle;
+      })
+      .catch(err => {
+        console.warn('[files] could not restore file handle:', err.message);
+        return null;
+      });
+
     let gestureArmed = false;
 
     // ─── Recorder ─────────────────────────────────────────────────────
@@ -144,38 +226,78 @@
       events: [],
       recording: false,
       startedAt: 0,
+      pendingSave: false,
+      saving: false,
+
       start() {
         this.events = [];
+        this.pendingSave = false;
         this.startedAt = audio.currentTime;
         this.recording = true;
         console.log(`[recorder] started at audioTime=${this.startedAt.toFixed(2)}`);
+
         if (audio.paused) {
           console.warn('[recorder] audio is paused — timestamps will not advance');
         }
       },
+
       stop() {
         this.recording = false;
+        this.pendingSave = this.events.length > 0;
+
         const n = this.events.length;
-        const span = n ? (this.events[n - 1].audioTime - this.events[0].audioTime).toFixed(2) : '0';
+        const span = n
+          ? (this.events[n - 1].audioTime - this.events[0].audioTime).toFixed(2)
+          : '0';
+
         console.log(`[recorder] stopped. ${n} events over ${span}s`);
-        const json = JSON.stringify(this.events, null, 2);
-        navigator.clipboard?.writeText(json).then(
-          () => console.log('[recorder] events copied to clipboard'),
-          () => {}
-        );
-        console.log(json);
       },
-      toggle() { this.recording ? this.stop() : this.start(); },
+
+      toggle() {
+        if (this.saving) {
+          console.warn('[recorder] save is already in progress');
+          return;
+        }
+
+        if (this.recording) {
+          this.stop();
+
+          if (this.pendingSave) {
+            void saveRecordedMoves();
+          } else {
+            console.warn('[recorder] no events to save');
+          }
+
+          return;
+        }
+
+        // If a previous save was cancelled, R retries the save
+        // rather than discarding the completed recording.
+        if (this.pendingSave) {
+          void saveRecordedMoves();
+          return;
+        }
+
+        this.start();
+      },
+
       capture(e, page) {
         if (!this.recording) return;
+
         let rect = null;
         try {
           const b = iframe.contentDocument?.querySelector('.cg-wrap');
           if (b) {
             const r = b.getBoundingClientRect();
-            rect = { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) };
+            rect = {
+              x: Math.round(r.x),
+              y: Math.round(r.y),
+              w: Math.round(r.width),
+              h: Math.round(r.height)
+            };
           }
         } catch (_) {}
+
         this.events.push({
           audioTime: +audio.currentTime.toFixed(3),
           realTime: +performance.now().toFixed(1),
@@ -193,11 +315,87 @@
           board: rect,
         });
       },
-    };
+    };    
     window.recorder = recorder;
+    async function saveRecordedMoves() {
+      if (recorder.saving || !recorder.pendingSave) return;
 
+      if (!window.isSecureContext ||
+          typeof window.showSaveFilePicker !== 'function') {
+        alert(
+          'File saving requires a supported browser and a secure context. ' +
+          'Use Chrome or Edge on localhost or HTTPS.'
+        );
+        return;
+      }
+
+      const eventsToSave = recorder.events.slice();
+      if (!eventsToSave.length) return;
+
+      recorder.saving = true;
+
+      let handle = null;
+      let writable = null;
+      let fileWritten = false;
+
+      try {
+        // This call is deliberately made directly from the R key gesture.
+        handle = await window.showSaveFilePicker({
+          id: 'recordedMoves',
+          suggestedName: 'recordedMoves.json',
+          types: [{
+            description: 'ChessStreamStudio recording',
+            accept: {
+              'application/json': ['.json']
+            }
+          }]
+        });
+
+        const contents = JSON.stringify({
+          version: 1,
+          events: eventsToSave
+        });
+
+        writable = await handle.createWritable();
+        await writable.write(contents);
+        await writable.close();
+        writable = null;target the current GitHub main source and deliberately leav
+        fileWritten = true;
+
+        // Remember the selected file so P can open it without a picker.
+        await storeRecordedMovesHandle(handle);
+
+        recorder.pendingSave = false;
+
+        console.log(
+          `[recorder] saved ${eventsToSave.length} events to ${handle.name}`
+        );
+      } catch (err) {target the current GitHub main source and deliberately leav
+        if (writable) {
+          try {
+            await writable.abort();
+          } catch (_) {}
+        }
+
+        if (err.name === 'AbortError') {
+          console.log('[recorder] save cancelled; press R again to retry');
+        } else if (fileWritten) {
+          console.error('[recorder] file saved, but handle storage failed:', err);
+          alert(
+            `The file was saved as ${handle.name}, but Studio could not remember ` +
+            'its file handle. Press R again and save the recording to relink it.'
+          );
+        } else {
+          console.error('[recorder] save failed:', err);
+          alert(`Could not save recordedMoves.json: ${err.message}`);
+        }
+      } finally {
+        recorder.saving = false;
+      }
+    }
 		// ─── Replay engine ────────────────────────────────────────────────
     const replay = {
+			events: [],
       running: false,
       index: 0,
       rafHandle: null,
@@ -456,7 +654,7 @@
 
     function replayTick() {
       if (!replay.running) return;
-      const events = recorder.events;
+      const events = replay.events;
       const now = audio.currentTime;
       while (replay.index < events.length && events[replay.index].audioTime <= now) {
         dispatchRecordedEvent(events[replay.index]);
@@ -472,7 +670,7 @@
 
     function startReplay() {
       if (replay.running) return;
-      if (!recorder.events.length) {
+      if (!replay.events.length) {
         console.warn('[replay] no events to replay — press R to record first');
         return;
       }
@@ -481,7 +679,7 @@
       replay.index = 0;
 			if (recorder.recording) { console.warn('[replay] stop recording first (R)'); return; }
       replay.running = true;
-      console.log(`[replay] preparing: ${recorder.events.length} events`);
+      console.log(`[replay] preparing: ${replay.events.length} events`);
 
       const onLoadOnce = () => {
         iframe.removeEventListener('load', onLoadOnce);
@@ -489,6 +687,7 @@
         setTimeout(() => {
           if (!replay.running) return;
           audio.playbackRate = 1.0;
+					replayBootPending = false;
           const p = audio.play();
           if (p) p.catch(err => console.warn('[replay] audio play blocked:', err.message));
           replay.rafHandle = requestAnimationFrame(replayTick);
@@ -506,7 +705,115 @@
       replay.rafHandle = null;
       audio.pause();
 			clearReplayHover();
-      console.log(`[replay] stopped at index ${replay.index}/${recorder.events.length}`);
+      console.log(`[replay] stopped at index ${replay.index}/${replay.events.length}`);
+    }
+	
+    async function loadSavedRecordingAndReplay() {
+      // Preserve P's existing toggle behaviour: press it during replay to stop.
+      if (replay.running) {
+        stopReplay();
+        return;
+      }
+
+      if (recorder.recording) {
+        alert('Stop and save the current recording with R before replaying.');
+        return;
+      }
+
+      if (recorder.pendingSave || recorder.saving) {
+        alert('Save the completed recording before replaying it.');
+        return;
+      }
+
+      if (replayLoadInProgress) return;
+      replayLoadInProgress = true;
+
+      try {
+        const handle = recordedMovesHandle || await recordedMovesHandleReady;
+
+        if (!handle) {
+          throw new Error(
+            'No recordedMoves.json file is linked. Press R twice to save a recording first.'
+          );
+        }
+
+        // Re-request access when the browser no longer remembers permission.
+        let permission = await handle.queryPermission({ mode: 'read' });
+
+        if (permission !== 'granted') {
+          permission = await handle.requestPermission({ mode: 'read' });
+        }
+
+        if (permission !== 'granted') {
+          throw new Error('Permission to read recordedMoves.json was not granted.');
+        }
+
+        const file = await handle.getFile();
+        const recordingData = JSON.parse(await file.text());
+
+        if (
+          !recordingData ||
+          recordingData.version !== 1 ||
+          !Array.isArray(recordingData.events)
+        ) {
+          throw new Error('Invalid recording file or unsupported file version.');
+        }
+
+        if (!recordingData.events.length) {
+          throw new Error('The recording file contains no events.');
+        }
+
+        // Temporarily carry the events through the full Studio reload.
+        // The JSON file remains the permanent source of the recording.
+        sessionStorage.setItem(
+          REPLAY_EVENTS_KEY,
+          JSON.stringify(recordingData.events)
+        );
+
+        console.log(
+          `[replay] loaded ${recordingData.events.length} events from ${handle.name}`
+        );
+
+        // Reload the entire Studio shell, not just the Lichess iframe.
+        window.location.reload();
+      } catch (err) {
+        if (err.name === 'AbortError') {
+          console.log('[replay] file access cancelled');
+        } else {
+          console.error('[replay] could not load saved recording:', err);
+          alert(`[replay] ${err.message}`);
+        }
+      } finally {
+        replayLoadInProgress = false;
+      }
+    }
+
+    function restorePendingReplayAfterShellReload() {
+      const raw = sessionStorage.getItem(REPLAY_EVENTS_KEY);
+      if (raw === null) return;
+
+      try {
+        const events = JSON.parse(raw);
+
+        if (!Array.isArray(events) || !events.length) {
+          throw new Error('The pending replay data is empty or invalid.');
+        }
+
+        replay.events = events;
+        sessionStorage.removeItem(REPLAY_EVENTS_KEY);
+
+        console.log(`[replay] restored ${events.length} events after shell reload`);
+
+        // Existing startReplay() handles iframe reload, audio reset,
+        // iframe readiness and timed event dispatch.
+        startReplay();
+      } catch (err) {
+        sessionStorage.removeItem(REPLAY_EVENTS_KEY);
+        replayBootPending = false;
+
+        console.error('[replay] could not restore pending events:', err);
+        alert(`[replay] Could not restore the saved events: ${err.message}`);
+      }
     }
     window.startReplay = startReplay;
     window.stopReplay = stopReplay;
@@ -555,6 +862,7 @@
 
     // ─── Play / pause ─────────────────────────────────────────────────
     function attemptPlay(source) {
+			if (replayBootPending) return;
       if (!audio.paused) return;
       if (audio.error || !audio.src) return;
       const p = audio.play();
@@ -702,7 +1010,7 @@
         case '3': e.preventDefault(); setRate(0.25, 'key 3'); break;
         case '4': e.preventDefault(); togglePause(); break;
 				case 'r': case 'R': e.preventDefault(); recorder.toggle(); break;
-				case 'p': case 'P': e.preventDefault(); replay.running ? stopReplay() : startReplay(); break;
+				case 'p': case 'P': e.preventDefault(); void loadSavedRecordingAndReplay(); break;
       }
     }
 
@@ -749,10 +1057,10 @@
 
 
     iframe.addEventListener('load', () => {
-		clearReplayHover();
-		installStudioHoverCss(iframe.contentDocument);
-		attachKeysToIframe();
-		attachRecorderToIframe();
+      clearReplayHover();
+      installStudioHoverCss(iframe.contentDocument);
+			attachKeysToIframe();
+			attachRecorderToIframe();
       syncIframeRate();
     });
 
@@ -765,6 +1073,10 @@
     window.togglePause = togglePause;
 
     console.log('[studio] shell ready. Exposed: narrationAudio, getNarrationTime(), resetAudio(), reloadIframe(), startNarration(), togglePause()');
+    
+		if (replayBootPending) {
+      restorePendingReplayAfterShellReload();
+    }
   </script>
 </body>
 </html>
