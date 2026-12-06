@@ -1076,21 +1076,62 @@
       }
     }    
 
+    
     function replayTick() {
       if (!replay.running) return;
+
       const events = replay.events;
       const now = audio.currentTime;
-      while (replay.index < events.length && events[replay.index].audioTime <= now) {
-        dispatchRecordedEvent(events[replay.index]);
+      const due = [];
+
+      // Collect events whose audio timestamps have arrived.
+      while (
+        replay.index < events.length &&
+        events[replay.index].audioTime <= now
+      ) {
+        due.push({
+          event: events[replay.index],
+          index: replay.index
+        });
         replay.index++;
       }
+
+      // Keep the latest pointer and mouse position for this frame.
+      // The browser can then render that position before the next frame.
+      const lastMove = new Map();
+
+      for (const item of due) {
+        if (
+          item.event.type === 'pointermove' ||
+          item.event.type === 'mousemove'
+        ) {
+          lastMove.set(item.event.type, item.index);
+        }
+      }
+
+      // Preserve the original event order and never skip down/up events.
+      for (const item of due) {
+        const type = item.event.type;
+
+        if (
+          (type === 'pointermove' || type === 'mousemove') &&
+          lastMove.get(type) !== item.index
+        ) {
+          continue;
+        }
+
+        dispatchRecordedEvent(item.event);
+      }
+
       if (replay.index >= events.length) {
         console.log('[replay] all events dispatched');
         stopReplay();
         return;
       }
+
       replay.rafHandle = requestAnimationFrame(replayTick);
     }
+
 
     function startReplay() {
 			leelaTimingController.stopRecording();
