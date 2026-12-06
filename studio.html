@@ -234,6 +234,7 @@
         this.pendingSave = false;
         this.startedAt = audio.currentTime;
         this.recording = true;
+				window.leelaTimingController?.startRecording();
         console.log(`[recorder] started at audioTime=${this.startedAt.toFixed(2)}`);
 
         if (audio.paused) {
@@ -242,6 +243,7 @@
       },
 
       stop() {
+				window.leelaTimingController?.stopRecording();
         this.recording = false;
         this.pendingSave = this.events.length > 0;
 
@@ -328,6 +330,7 @@
 
     const leelaTimingController = {
       active: false,
+			recording: false,
       playerColor: null,
       current: null,
       raf: 0,
@@ -341,7 +344,7 @@
           !!meta?.liveTiming &&
           !replayBootPending &&
           !replay.running;
-
+				this.recording = !!window.recorder?.recording && this.active;
         this.playerColor = this.active ? meta.playerColor : null;
         this.current = null;
         this.input = null;
@@ -438,7 +441,7 @@
 
         this.current = turn;
 
-        if (!waitingForOpponent) {
+        if (!waitingForOpponent && this.recording) {
           this.schedulePause(turn);
         }
       },
@@ -448,7 +451,47 @@
         this.raf = 0;
       },
 
+			startRecording() {
+				if (!this.active || replayBootPending || replay.running) return;
+	
+ 				this.recording = true;
+
+			  if (this.current?.phase === 'ready') {
+    			this.schedulePause(this.current);
+  			}
+			},
+
+			stopRecording() {
+  			this.recording = false;
+  			this.cancelSchedule();
+
+  			if (this.input?.finishTimer) {
+    			clearTimeout(this.input.finishTimer);
+  			}
+
+ 		 		this.input = null;
+		 		this.pendingAfterInput = null;
+
+ 				const turn = this.current;
+  			if (!turn) return;
+
+  			const shouldResume =
+  		  	turn.phase === 'paused' && turn.wasPlaying;
+
+ 		 		if (['scheduled', 'paused', 'input-active'].includes(turn.phase)) {
+    			turn.phase = 'ready';
+  			}
+
+  			if (shouldResume && audio.paused) {
+    			audio.play().catch(err => {
+      			console.warn('[Leela timing] resume after recording:', err);
+      			armGesture();
+    			});
+  			}
+			},
+
       schedulePause(turn) {
+				if (!this.recording || replayBootPending || replay.running) return;
         this.cancelSchedule();
 
         const waitMs = Math.max(
@@ -467,7 +510,7 @@
         turn.phase = 'scheduled';
 
         const check = () => {
-          if (!this.active || this.current !== turn || turn.submitted) return;
+          if (!this.recording || replayBootPending || replay.running || !this.active || this.current !== turn || turn.submitted) return;
 
           // Narration is the master clock. Do not schedule from wall time.
           if (audio.paused || audio.currentTime < turn.pauseAt) {
@@ -505,6 +548,7 @@
       },
 
       beginInput(kind) {
+				if (!this.recording) return;
         if (
           !this.active ||
           replayBootPending ||
@@ -550,6 +594,7 @@
       },
 
       finishInput() {
+				if (!this.recording) return;
         const interaction = this.input;
         if (!interaction) return;
 
@@ -1048,6 +1093,7 @@
     }
 
     function startReplay() {
+			leelaTimingController.stopRecording();
       if (replay.running) return;
       if (!replay.events.length) {
         console.warn('[replay] no events to replay — press R to record first');
