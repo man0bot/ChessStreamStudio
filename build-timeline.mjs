@@ -81,17 +81,22 @@ for (const node of game.moves.mainline()) {
   }
 
   let newClock;
+	for (const c of node.comments ?? []) {
+	  const cl = parseComment(c).clock;
+  	if (cl !== undefined) newClock = cl;
+	}
+
 	const isFirstGameMove = ply === 0;
 
-let rawTimeTaken = FIRST_MOVE_PAUSE;
-let timeTaken = FIRST_MOVE_PAUSE;
+	let rawTimeTaken = FIRST_MOVE_PAUSE;
+	let timeTaken = FIRST_MOVE_PAUSE;
 
-// Replay placeholder time is not charged to the first game move.
-let clockElapsed = isFirstGameMove ? 0 : FIRST_MOVE_PAUSE;
+	// Actual game-clock deduction, separate from replay timing.
+	let clockElapsed = 0;
 
-if (newClock !== undefined) {
-  if (!isFirstGameMove) {
-    rawTimeTaken = Math.max(
+	if (newClock !== undefined) {
+  	if (!isFirstGameMove) {
+    	rawTimeTaken = Math.max(
       0,
       clocks[mover] + inc - newClock
     );
@@ -100,10 +105,10 @@ if (newClock !== undefined) {
     clockElapsed = rawTimeTaken;
   }
 
-  // Keep PGN snapshots for calculating subsequent move durations.
-  clocks[mover] = newClock;
-}
-  seen[mover] = true;
+  	// Retain the PGN snapshot as the baseline for this player's
+  	// next move, even when the first move is exempted.
+  	clocks[mover] = newClock;
+	}
 
   pos.play(move);
   ply++; lastMover = mover;
