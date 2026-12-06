@@ -86,11 +86,16 @@ for (const node of game.moves.mainline()) {
     const cl = parseComment(c).clock;
     if (cl !== undefined) newClock = cl;
   }
-  let timeTaken = FIRST_MOVE_PAUSE;
-  if (newClock !== undefined) {
-    if (seen[mover]) timeTaken = Math.max(MIN_DELAY, clocks[mover] + inc - newClock);
-    clocks[mover] = newClock;
+let rawTimeTaken = FIRST_MOVE_PAUSE;
+let timeTaken = FIRST_MOVE_PAUSE;
+
+if (newClock !== undefined) {
+  if (seen[mover]) {
+    rawTimeTaken = Math.max(0, clocks[mover] + inc - newClock);
+    timeTaken = Math.max(MIN_DELAY, rawTimeTaken);
   }
+  clocks[mover] = newClock;
+}  
   seen[mover] = true;
 
   pos.play(move);
@@ -102,7 +107,7 @@ for (const node of game.moves.mainline()) {
 		fullFen: makeFen(pos.toSetup()),	
     dests: mover === playerColor ? undefined : destsOf(pos),
     clock: { white: clocks.white, black: clocks.black },
-    timeTaken, ...extra,
+    timeTaken, rawTimeTaken, ...extra,
   });
 }
 
@@ -128,6 +133,8 @@ fs.mkdirSync('public', { recursive: true });
 fs.writeFileSync('public/timeline.json', JSON.stringify({
   meta: {
     playerColor,
+  	liveTiming: isLeelaW || isLeelaB,
+  	clock: { initial: base, increment: inc },
     end,
     white: h.get('White'),
     black: h.get('Black'),
