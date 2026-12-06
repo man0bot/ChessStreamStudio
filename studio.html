@@ -317,6 +317,385 @@
       },
     };    
     window.recorder = recorder;
+    // ─── Leela Live Timing Controller ────────────────────────────────
+
+    const LEELA_REACTION_MS = 1000;
+    const LEELA_PREMOVE_WINDOW_MS = 30;
+
+    const LEELA_SKIP_KEYS = new Set([
+      '1', '2', '3', '4', 'r', 'R', 'p', 'P',
+    ]);
+
+    const leelaTimingController = {
+      active: false,
+      playerColor: null,
+      current: null,
+      raf: 0,
+      input: null,
+      pendingAfterInput: null,
+
+      initialize(meta, firstPly, secondPly) {
+        this.cancelSchedule();
+
+        this.active =
+          !!meta?.liveTiming &&
+          !replayBootPending &&
+          !replay.running;
+
+        this.playerColor = this.active ? meta.playerColor : null;
+        this.current = null;
+        this.input = null;
+        this.pendingAfterInput = null;
+
+        if (!this.active) return;
+
+        console.log('[Leela timing] active for', this.playerColor);
+
+        // If Leela moves first, schedule that first move.
+        // Otherwise, allow an early premove while the opponent thinks.
+        if (firstPly?.mover === this.playerColor) {
+          this.prepare(firstPly, false);
+        } else {
+          this.prepare(secondPly, true);
+        }
+      },
+
+      onPly({ lastMover, nextLeelaMove, opponentMoveJustOccurred }) {
+        if (!this.active || replayBootPending || replay.running) return;
+
+        // Leela has just moved. Prepare the next Leela move, but wait
+        // for the opponent's move before scheduling its pause.
+        if (lastMover === this.playerColor) {
+          if (this.input?.active && this.input.turn === this.current) {
+            this.pendingAfterInput = {
+              move: nextLeelaMove,
+              opponentArrived: false,
+            };
+            return;
+          }
+
+          this.prepare(nextLeelaMove, true);
+          return;
+        }
+
+        if (!opponentMoveJustOccurred) return;
+
+        if (
+          this.pendingAfterInput &&
+          this.pendingAfterInput.move?.ply === nextLeelaMove?.ply
+        ) {
+          this.pendingAfterInput.opponentArrived = true;
+          return;
+        }
+
+        if (!nextLeelaMove) {
+          this.cancelSchedule();
+          this.current = null;
+          return;
+        }
+
+        if (!this.current || this.current.ply !== nextLeelaMove.ply) {
+          this.prepare(nextLeelaMove, true);
+        }
+
+        const turn = this.current;
+        if (!turn || turn.submitted) return;
+
+        // An interaction already underway must be allowed to finish.
+        if (this.input?.active && this.input.turn === turn) return;
+
+        this.schedulePause(turn);
+      },
+
+      prepare(move, waitingForOpponent) {
+        this.cancelSchedule();
+        this.input = null;
+        this.pendingAfterInput = null;
+
+        if (!move) {
+          this.current = null;
+          return;
+        }
+
+        const seconds = Number(
+          move.rawTimeTaken ?? move.timeTaken ?? 0
+        );
+
+        const turn = {
+          ply: move.ply,
+          moveMs: Number.isFinite(seconds)
+            ? Math.max(0, seconds * 1000)
+            : 0,
+          phase: waitingForOpponent ? 'waiting-opponent' : 'ready',
+          submitted: false,
+          windowMs: 0,
+          pauseAt: 0,
+          pauseRealTime: 0,
+          audioStart: 0,
+          eventStartIndex: 0,
+          wasPlaying: false,
+        };
+
+        this.current = turn;
+
+        if (!waitingForOpponent) {
+          this.schedulePause(turn);
+        }
+      },
+
+      cancelSchedule() {
+        if (this.raf) cancelAnimationFrame(this.raf);
+        this.raf = 0;
+      },
+
+      schedulePause(turn) {
+        this.cancelSchedule();
+
+        const waitMs = Math.max(
+          0,
+          turn.moveMs - LEELA_REACTION_MS
+        );
+
+        turn.windowMs =
+          turn.moveMs > LEELA_REACTION_MS
+            ? LEELA_REACTION_MS
+            : turn.moveMs > 0
+              ? turn.moveMs
+              : LEELA_PREMOVE_WINDOW_MS;
+
+        turn.pauseAt = audio.currentTime + waitMs / 1000;
+        turn.phase = 'scheduled';
+
+        const check = () => {
+          if (!this.active || this.current !== turn || turn.submitted) return;
+
+          // Narration is the master clock. Do not schedule from wall time.
+          if (audio.paused || audio.currentTime < turn.pauseAt) {
+            this.raf = requestAnimationFrame(check);
+            return;
+          }
+
+          this.raf = 0;
+          this.startPause(turn);
+        };
+
+        this.raf = requestAnimationFrame(check);
+      },
+
+      startPause(turn) {
+        if (this.input?.active && this.input.turn === turn) {
+          turn.phase = 'input-active';
+          return;
+        }
+
+        if (audio.paused) return;
+
+        turn.phase = 'paused';
+        turn.pauseRealTime = performance.now();
+        turn.audioStart = audio.currentTime;
+        turn.eventStartIndex = recorder.events.length;
+        turn.wasPlaying = !audio.paused;
+
+        console.log(
+          `[Leela timing] paused for ply ${turn.ply}; ` +
+          `${turn.windowMs}ms interaction window`
+        );
+
+        audio.pause();
+      },
+
+      beginInput(kind) {
+        if (
+          !this.active ||
+          replayBootPending ||
+          replay.running ||
+          !this.current ||
+          this.current.submitted ||
+          this.input?.active
+        ) {
+          return;
+        }
+
+        this.input = {
+          active: true,
+          kind,
+          turn: this.current,
+          finishTimer: 0,
+        };
+      },
+
+      finishPointerSoon() {
+        const input = this.input;
+
+        if (
+          !input?.active ||
+          input.kind !== 'pointer' ||
+          input.finishTimer
+        ) {
+          return;
+        }
+
+        // Let pointerup, mouseup and the associated click finish first.
+        input.finishTimer = setTimeout(() => this.finishInput(), 0);
+      },
+
+      finishKeyboardSoon(e) {
+        const input = this.input;
+        if (!input?.active || input.kind !== 'keyboard') return;
+
+        clearTimeout(input.finishTimer);
+
+        const delay = e.key === 'Enter' ? 0 : 120;
+        input.finishTimer = setTimeout(() => this.finishInput(), delay);
+      },
+
+      finishInput() {
+        const interaction = this.input;
+        if (!interaction) return;
+
+        clearTimeout(interaction.finishTimer);
+        this.input = null;
+
+        const turn = interaction.turn;
+        if (this.current !== turn || turn.submitted) return;
+
+        if (turn.phase === 'paused') {
+          const endRealTime = performance.now();
+          const actualDuration = Math.max(
+            1,
+            endRealTime - turn.pauseRealTime
+          );
+
+          // Normalize the entire interval, including time before the
+          // first physical input event, into the allotted audio window.
+          if (recorder.recording) {
+            for (
+              let i = turn.eventStartIndex;
+              i < recorder.events.length;
+              i++
+            ) {
+              const event = recorder.events[i];
+              const eventRealTime = Number(event.realTime);
+
+              const progress = Math.max(
+                0,
+                Math.min(
+                  1,
+                  (eventRealTime - turn.pauseRealTime) / actualDuration
+                )
+              );
+
+              event.audioTime = Number(
+                (
+                  turn.audioStart +
+                  progress * (turn.windowMs / 1000)
+                ).toFixed(3)
+              );
+            }
+          }
+
+          turn.submitted = true;
+          turn.phase = 'submitted';
+
+          if (turn.wasPlaying && audio.paused) {
+            const playPromise = audio.play();
+
+            if (playPromise) {
+              playPromise.catch(err => {
+                console.warn('[Leela timing] audio resume blocked:', err);
+                armGesture();
+              });
+            }
+          }
+        } else {
+          // Early premove, or an interaction that began before the
+          // scheduled pause. Keep its original narration timestamps.
+          turn.submitted = true;
+          turn.phase = 'submitted';
+          this.cancelSchedule();
+        }
+
+        // A keyboard move can be reported by FakeSocket before the
+        // keyboard idle debounce finishes. Apply the queued transition now.
+        const queued = this.pendingAfterInput;
+
+        if (queued) {
+          this.pendingAfterInput = null;
+          this.prepare(queued.move, !queued.opponentArrived);
+        }
+      },
+
+      attach(doc, page) {
+        if (page !== 'round' || doc.__leelaTimingAttached) return;
+        doc.__leelaTimingAttached = true;
+
+        const trusted = e => e.isTrusted && !e.__synthetic;
+
+        doc.addEventListener('pointerdown', e => {
+          if (!trusted(e) || !e.target?.closest?.('.cg-wrap')) return;
+          this.beginInput('pointer');
+        }, true);
+
+        doc.addEventListener('pointerup', e => {
+          if (trusted(e)) this.finishPointerSoon();
+        }, true);
+
+        doc.addEventListener('mouseup', e => {
+          if (trusted(e)) this.finishPointerSoon();
+        }, true);
+
+        // Mouse fallback for browsers without Pointer Events.
+        if (!doc.defaultView?.PointerEvent) {
+          doc.addEventListener('mousedown', e => {
+            if (!trusted(e) || !e.target?.closest?.('.cg-wrap')) return;
+            this.beginInput('pointer');
+          }, true);
+        }
+
+        doc.addEventListener('keydown', e => {
+          if (
+            !trusted(e) ||
+            e.repeat ||
+            LEELA_SKIP_KEYS.has(e.key) ||
+            ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)
+          ) {
+            return;
+          }
+
+          const target = e.target;
+          if (
+            target?.isContentEditable ||
+            ['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName)
+          ) {
+            return;
+          }
+
+          if (this.input?.active && this.input.kind === 'keyboard') {
+            clearTimeout(this.input.finishTimer);
+            this.input.finishTimer = 0;
+            return;
+          }
+
+          this.beginInput('keyboard');
+        }, true);
+
+        doc.addEventListener('keyup', e => {
+          if (
+            !trusted(e) ||
+            LEELA_SKIP_KEYS.has(e.key) ||
+            ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)
+          ) {
+            return;
+          }
+
+          this.finishKeyboardSoon(e);
+        }, true);
+
+        console.log('[Leela timing] input listeners attached');
+      },
+    };
+
+    window.leelaTimingController = leelaTimingController;
     async function saveRecordedMoves() {
       if (recorder.saving || !recorder.pendingSave) return;
 
@@ -359,7 +738,7 @@
         writable = await handle.createWritable();
         await writable.write(contents);
         await writable.close();
-        writable = null;target the current GitHub main source and deliberately leav
+        writable = null;
         fileWritten = true;
 
         // Remember the selected file so P can open it without a picker.
@@ -370,7 +749,7 @@
         console.log(
           `[recorder] saved ${eventsToSave.length} events to ${handle.name}`
         );
-      } catch (err) {target the current GitHub main source and deliberately leav
+      } catch (err) {
         if (writable) {
           try {
             await writable.abort();
@@ -1049,6 +1428,7 @@
            	recorder.capture(e, page);
          	}, true);
         }
+        leelaTimingController.attach(d, page);
         console.log(`[recorder] listeners attached to iframe (page=${page})`);
       } catch (e) {
         console.warn('[recorder] cannot attach:', e.message);
