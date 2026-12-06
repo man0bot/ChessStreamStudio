@@ -144,11 +144,28 @@ _afterPly(lastPly) {
 
   const next = this.plies[this.i];
 
-  if (!next) {
-    const end = this.meta.end;
-    if (end) setTimeout(() => this._receive({ t: 'endData', d: end }), 1500);
+ 	  if (!next) {
+   	 const end = this.meta.end;
+
+    	if (end) {
+      	setTimeout(() => {
+        	const endData = { ...end };
+
+        	// Send the actual live clock values so Lichess
+        	// freezes both clocks when the game ends.
+        	if (this.meta.liveTiming && this.liveClock) {
+          	endData.clock = {
+            	wc: Math.round(this.liveClock.white * 100),
+            	bc: Math.round(this.liveClock.black * 100),
+          	};
+        	}
+
+        		this._receive({ t: 'endData', d: endData });
+      		}, 1500);
+    	}
+
     return;
-  }
+  } 
 
   if (next.mover !== this.meta.playerColor) {
     const delaySeconds = this.meta.liveTiming
