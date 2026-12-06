@@ -18,6 +18,7 @@ export class FakeSocket extends EventTarget {
 		this._url = url;
 		this.onmessage = this.onopen = this.onclose = null;
 		this.plies = []; this.meta = null; this.i = 0;
+		this.clockRemaining = null; this.clockIncrement = 0;
 		this.opened = false; this.loaded = false; this.scheduled = false;
 		this.timer = null; this.bornAt = performance.now();
 		// If main.js already fetched before we were constructed, load now
@@ -41,6 +42,36 @@ export class FakeSocket extends EventTarget {
 		this.meta = data.meta;
 		this.plies = data.plies;
 		this.i = 0;
+		const initial = Number(this.meta.clock?.initial);
+		const initialSeconds = Number.isFinite(initial) ? initial : 180;
+
+		this.liveClock = this.meta.liveTiming
+  		? {
+      		white: initialSeconds,
+      		black: initialSeconds,
+    		}
+  		: null;
+		const initialClock = Number(this.meta?.clock?.initial);
+
+		this.clockIncrement = Number(this.meta?.clock?.increment) || 0;
+
+		this.clockRemaining =
+  	this.meta?.liveTiming && Number.isFinite(initialClock)
+    ? { white: initialClock, black: initialClock }
+    : null;
+
+		// Initialize the parent Studio's Leela timing controller.
+		if (this.meta?.liveTiming) {
+  		try {
+    	window.parent?.leelaTimingController?.initialize(
+    	  this.meta,
+      	this.plies[0] ?? null,
+      	this.plies[1] ?? null
+    	);
+  	} catch (err) {
+    		console.warn('[Leela timing] initialization failed:', err);
+  		}
+		}
 		this.scheduled = false;
 		this.loaded = true;
 		console.log(`Timeline: ${this.plies.length} plies, you are ${this.meta.playerColor}`);
@@ -51,7 +82,14 @@ export class FakeSocket extends EventTarget {
 		if (!this.opened || !this.loaded || this.scheduled || this.i !== 0) return;
 		if (this.meta.playerColor === 'white') return;
 		this.scheduled = true;
-		const delay = Math.max(0, 3000 - (performance.now() - this.bornAt));
+		const initialDelay = this.meta.liveTiming
+  		? (this.plies[0]?.rawTimeTaken ?? this.plies[0]?.timeTaken ?? 0) * 1000
+  		: 3000;
+
+		const delay = Math.max(
+  		0,
+  		initialDelay - (performance.now() - this.bornAt)
+		);
 		this._opponentMove(delay);
 	}
 
@@ -74,9 +112,9 @@ export class FakeSocket extends EventTarget {
 		this._receive({ t: 'ack', d: data.d.a });
 
 		setTimeout(() => {
-    	this._emit(p, false);
+    	this._emit(p, false, data.d);
     	this.i++;
-    	this._afterPly();
+    	this._afterPly(p);
 		}, 0);
 	}
 
@@ -90,7 +128,7 @@ _opponentMove(delayMs) {
             if (!p || p.mover === self.meta.playerColor) return;
             self._emit(p, true);
             self.i++;
-            self._afterPly();
+            self._afterPly(p);
         } else {
             self.timer = requestAnimationFrame(tick);
         }
@@ -99,23 +137,89 @@ _opponentMove(delayMs) {
     this.timer = requestAnimationFrame(tick);
 }	
 
-	_afterPly() {
-		const next = this.plies[this.i];
-		if (!next) {
-			const end = this.meta.end;
-			if (end) setTimeout(() => this._receive({ t: 'endData', d: end }), 1500);
-			return;
-		}
-		if (next.mover !== this.meta.playerColor) this._opponentMove(next.timeTaken * 1000);
-	}
+_afterPly(lastPly) {
+  if (this.meta?.liveTiming && lastPly) {
+    this._notifyLeelaTiming(lastPly);
+  }
 
-	_emit(p, fromOpponent) {
-		const d = { uci: p.uci, san: p.san, fen: p.fen, ply: p.ply };
-		for (const k of ['castle', 'enpassant', 'promotion']) if (p[k]) d[k] = p[k];
-		if (fromOpponent) d.dests = p.dests;
-		d.clock = fromOpponent ? { ...p.clock, lag: 15 } : { ...p.clock };
-		this._receive({ t: 'move', v: p.ply, d });
-	}
+  const next = this.plies[this.i];
+
+  if (!next) {
+    const end = this.meta.end;
+    if (end) setTimeout(() => this._receive({ t: 'endData', d: end }), 1500);
+    return;
+  }
+
+  if (next.mover !== this.meta.playerColor) {
+    const delaySeconds = this.meta.liveTiming
+      ? (next.rawTimeTaken ?? next.timeTaken ?? 0)
+      : next.timeTaken;
+
+    this._opponentMove(delaySeconds * 1000);
+  }
+}
+
+_notifyLeelaTiming(lastPly) {
+  const next = this.plies[this.i];
+  const following = this.plies[this.i + 1];
+
+  const nextLeelaMove =
+    next?.mover === this.meta.playerColor
+      ? next
+      : following?.mover === this.meta.playerColor
+        ? following
+        : null;
+
+  try {
+    window.parent?.leelaTimingController?.onPly({
+      lastMover: lastPly.mover,
+      opponentMoveJustOccurred:
+        lastPly.mover !== this.meta.playerColor,
+      nextLeelaMove,
+    });
+  } catch (err) {
+    console.warn('[Leela timing] move notification failed:', err);
+  }
+}	
+
+_emit(p, fromOpponent) {
+    const d = {
+        uci: p.uci,
+        san: p.san,
+        fen: p.fen,
+        ply: p.ply,
+    };
+
+    for (const k of ['castle', 'enpassant', 'promotion']) {
+        if (p[k]) d[k] = p[k];
+    }
+
+    if (fromOpponent) d.dests = p.dests;
+
+    if (this.meta.liveTiming) {
+        const elapsed = Math.max(0, Number(p.clockElapsed) || 0);
+        const increment = Math.max(
+            0,
+            Number(this.meta.clock?.increment) || 0
+        );
+
+        this.liveClock[p.mover] = Math.max(
+            0,
+            this.liveClock[p.mover] - elapsed + increment
+        );
+
+        d.clock = { ...this.liveClock };
+
+        if (fromOpponent) d.clock.lag = 15;
+    } else {
+        // Preserve existing Stockfish/non-live clock behaviour.
+        d.clock = fromOpponent
+            ? { ...p.clock, lag: 15 }
+            : { ...p.clock };
+    }
+
+    this._receive({ t: 'move', v: p.ply, d });
+}
 
 	_receive(obj) {
 		console.log('[FakeSocket.receive]', JSON.stringify(obj));
