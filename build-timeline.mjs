@@ -19,7 +19,7 @@ const isLeelaW = /leela/i.test(h.get('White') ?? '');
 const isLeelaB = /leela/i.test(h.get('Black') ?? '');
 const playerColor = process.argv[3]
   ?? (isLeelaW ? 'white' : isLeelaB ? 'black' : 'white');
-
+const liveTiming = isLeelaW || isLeelaB;
 const side = c => ({
   color: c,
   username: h.get(c === 'white' ? 'White' : 'Black') ?? c,
@@ -54,7 +54,6 @@ const possibleMoves = pos.turn === playerColor
   : '';
 
 const clocks = { white: base, black: base };
-const seen = { white: false, black: false };
 const plies = [];
 let ply = 0, lastMover = null;
 
@@ -82,20 +81,28 @@ for (const node of game.moves.mainline()) {
   }
 
   let newClock;
-  for (const c of node.comments ?? []) {
-    const cl = parseComment(c).clock;
-    if (cl !== undefined) newClock = cl;
-  }
+	const isFirstGameMove = ply === 0;
+
 let rawTimeTaken = FIRST_MOVE_PAUSE;
 let timeTaken = FIRST_MOVE_PAUSE;
 
+// Replay placeholder time is not charged to the first game move.
+let clockElapsed = isFirstGameMove ? 0 : FIRST_MOVE_PAUSE;
+
 if (newClock !== undefined) {
-  if (seen[mover]) {
-    rawTimeTaken = Math.max(0, clocks[mover] + inc - newClock);
+  if (!isFirstGameMove) {
+    rawTimeTaken = Math.max(
+      0,
+      clocks[mover] + inc - newClock
+    );
+
     timeTaken = Math.max(MIN_DELAY, rawTimeTaken);
+    clockElapsed = rawTimeTaken;
   }
+
+  // Keep PGN snapshots for calculating subsequent move durations.
   clocks[mover] = newClock;
-}  
+}
   seen[mover] = true;
 
   pos.play(move);
@@ -107,7 +114,7 @@ if (newClock !== undefined) {
 		fullFen: makeFen(pos.toSetup()),	
     dests: mover === playerColor ? undefined : destsOf(pos),
     clock: { white: clocks.white, black: clocks.black },
-    timeTaken, rawTimeTaken, ...extra,
+    clockElapsed, timeTaken, rawTimeTaken, ...extra,
   });
 }
 
@@ -120,7 +127,7 @@ else if (/forfeit/i.test(term)) end = { status: { id: 35, name: 'outoftime' }, w
 else if (winner) end = { status: { id: 31, name: 'resign' }, winner };
 else if (result === '1/2-1/2') end = { status: { id: 34, name: 'draw' } };
 
-if (end && plies.length) {
+if (end && plies.length && !liveTiming) {
   const lastClock = plies[plies.length - 1].clock;
   end.clock = {
     wc: Math.round(lastClock.white * 100),
@@ -133,7 +140,7 @@ fs.mkdirSync('public', { recursive: true });
 fs.writeFileSync('public/timeline.json', JSON.stringify({
   meta: {
     playerColor,
-  	liveTiming: isLeelaW || isLeelaB,
+  	liveTiming,
   	clock: { initial: base, increment: inc },
     end,
     white: h.get('White'),
