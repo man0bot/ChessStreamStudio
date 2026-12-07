@@ -106,6 +106,7 @@
     }
     #show-toggle.visible { display: flex; }
   </style>
+  <script src="/src/timeAudit.js"></script>
 </head>
 <body>
   <iframe id="frame" src="/index.html" title="Chess game"></iframe>
@@ -129,7 +130,6 @@
 
   <button id="show-toggle" title="Show panel">♪</button>
 
-  <script src="/src/timeAudit.js"></script>
   <script>
     const audio = document.getElementById('narration');
     const panel = document.getElementById('audio-panel');
