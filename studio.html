@@ -129,6 +129,7 @@
 
   <button id="show-toggle" title="Show panel">♪</button>
 
+  <script src="/src/timeAudit.js"></script>
   <script>
     const audio = document.getElementById('narration');
     const panel = document.getElementById('audio-panel');
@@ -235,6 +236,7 @@
         this.startedAt = audio.currentTime;
         this.recording = true;
 				window.leelaTimingController?.startRecording();
+        window.timeAudit?.startRun('recording');
         console.log(`[recorder] started at audioTime=${this.startedAt.toFixed(2)}`);
 
         if (audio.paused) {
@@ -244,6 +246,7 @@
 
       stop() {
 				window.leelaTimingController?.stopRecording();
+        window.timeAudit?.finishRun('recording', 'recording stopped');
         this.recording = false;
         this.pendingSave = this.events.length > 0;
 
@@ -474,7 +477,19 @@
 			  }
 			},
 
-markPremoveSubmitted(turn) {
+getAuditInteraction(ply) {
+        const turn = this.current;
+        if (
+          !turn ||
+          Number(turn.ply) !== Number(ply) ||
+          !turn.auditInteraction
+        ) {
+          return null;
+        }
+        return { ...turn.auditInteraction };
+      },
+
+      markPremoveSubmitted(turn) {
   if (
     !turn ||
     this.current !== turn ||
@@ -607,6 +622,12 @@ markPremoveSubmitted(turn) {
         turn.audioStart = audio.currentTime;
         turn.eventStartIndex = recorder.events.length;
         turn.wasPlaying = !audio.paused;
+        turn.auditInteraction = {
+          ply: turn.ply,
+          pauseRealTime: turn.pauseRealTime,
+          audioStart: turn.audioStart,
+          windowMs: turn.windowMs,
+        };
 
         console.log(
           `[Leela timing] paused for ply ${turn.ply}; ` +
@@ -679,6 +700,15 @@ markPremoveSubmitted(turn) {
             1,
             endRealTime - turn.pauseRealTime
           );
+
+          const auditInteraction = {
+            ...turn.auditInteraction,
+            ply: turn.ply,
+            interactionEndRealTime: endRealTime,
+            interactionDurationMs: actualDuration,
+          };
+          turn.auditInteraction = auditInteraction;
+          window.timeAudit?.setInteractionWindow(turn.ply, auditInteraction);
 
           // Normalize the entire interval, including time before the
           // first physical input event, into the allotted audio window.
@@ -817,6 +847,7 @@ markPremoveSubmitted(turn) {
 
       const eventsToSave = recorder.events.slice();
 			const terminalAudioTime = leelaTimingController.terminalAudioTime;
+      const timeAuditData = window.timeAudit?.exportRun('recording') || null;
       if (!eventsToSave.length) return;
 
       recorder.saving = true;
@@ -841,7 +872,8 @@ markPremoveSubmitted(turn) {
         const contents = JSON.stringify({
           version: 1,
           events: eventsToSave,
-					terminalAudioTime
+					terminalAudioTime,
+          timeAudit: timeAuditData
         });
 
         writable = await handle.createWritable();
@@ -888,6 +920,7 @@ markPremoveSubmitted(turn) {
       index: 0,
       rafHandle: null,
 			terminalAudioTime: null,
+      recordingAudit: null,
     };
 
     // ── NEW: isTrusted override ──────────────────────────────────
@@ -1240,6 +1273,7 @@ markPremoveSubmitted(turn) {
           if (!replay.running) return;
           audio.playbackRate = 1.0;
 					replayBootPending = false;
+          window.timeAudit?.startRun('replay', replay.recordingAudit);
           const p = audio.play();
           if (p) p.catch(err => console.warn('[replay] audio play blocked:', err.message));
           replay.rafHandle = requestAnimationFrame(replayTick);
@@ -1253,6 +1287,7 @@ markPremoveSubmitted(turn) {
     function stopReplay() {
       if (!replay.running) return;
       replay.running = false;
+      window.timeAudit?.finishRun('replay', 'replay stopped');
       if (replay.rafHandle) cancelAnimationFrame(replay.rafHandle);
       replay.rafHandle = null;
       audio.pause();
@@ -1321,6 +1356,7 @@ markPremoveSubmitted(turn) {
   				REPLAY_EVENTS_KEY,
   				JSON.stringify({
     				events: recordingData.events,
+        timeAudit: recordingData.timeAudit || null,
     				terminalAudioTime: Number.isFinite(recordingData.terminalAudioTime)
       				? recordingData.terminalAudioTime
       				: null
@@ -1365,6 +1401,7 @@ markPremoveSubmitted(turn) {
 				}
 
 				replay.events = events;
+        replay.recordingAudit = Array.isArray(pending) ? null : pending?.timeAudit || null;
 				replay.terminalAudioTime = Number.isFinite(terminalAudioTime)
   				? terminalAudioTime
   				: null;
