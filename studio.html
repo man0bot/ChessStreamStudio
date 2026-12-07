@@ -632,6 +632,7 @@ getAuditInteraction(ply) {
           ply: turn.ply,
           pauseRealTime: turn.pauseRealTime,
           audioStart: turn.audioStart,
+          scheduledPauseAudioTime: turn.pauseAt,
           windowMs: turn.windowMs,
         };
 
@@ -737,7 +738,7 @@ getAuditInteraction(ply) {
 
               event.normalizedAudioTime = Number(
                 (
-                  turn.audioStart +
+                  turn.pauseAt +
                   progress * (turn.windowMs / 1000)
                 ).toFixed(3)
               );
