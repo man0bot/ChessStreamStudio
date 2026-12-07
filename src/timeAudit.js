@@ -311,7 +311,7 @@
     exportResults() {
       return cloneJson({
         reference: [...this.reference.values()],
-        recording: this.exportRun('recording'),
+        recording: this.recordingComparison || this.exportRun('recording'),
         replay: this.exportRun('replay'),
       });
     }
