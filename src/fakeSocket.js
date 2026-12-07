@@ -259,7 +259,7 @@ _notifyLeelaTiming(lastPly) {
 
 _readDisplayedClock(color) {
     try {
-        const element = window.parent.document.querySelector(
+        const element = document.querySelector(
             `.rclock-${color} .time`
         );
         const text = (element?.textContent || '').replace(/\s+/g, '');
