@@ -301,8 +301,14 @@
           }
         } catch (_) {}
 
+        const rawAudioTime = audio.currentTime;
+        const normalizedAudioTime = Number(rawAudioTime.toFixed(3));
+
         this.events.push({
-          audioTime: +audio.currentTime.toFixed(3),
+          rawAudioTime,
+          normalizedAudioTime,
+          // Keep audioTime as the compatibility field used by older replays.
+          audioTime: normalizedAudioTime,
           realTime: +performance.now().toFixed(1),
           type: e.type,
           x: e.clientX ?? null,
@@ -729,12 +735,14 @@ getAuditInteraction(ply) {
                 )
               );
 
-              event.audioTime = Number(
+              event.normalizedAudioTime = Number(
                 (
                   turn.audioStart +
                   progress * (turn.windowMs / 1000)
                 ).toFixed(3)
               );
+              // Legacy replay field mirrors the normalized timeline value.
+              event.audioTime = event.normalizedAudioTime;
             }
           }
 
@@ -870,7 +878,7 @@ getAuditInteraction(ply) {
         });
 
         const contents = JSON.stringify({
-          version: 1,
+          version: 2,
           events: eventsToSave,
 					terminalAudioTime,
           timeAudit: timeAuditData
@@ -1175,6 +1183,18 @@ getAuditInteraction(ply) {
     }    
 
     
+    function replayEventAudioTime(evt) {
+      const normalized = evt?.normalizedAudioTime;
+      if (normalized != null && Number.isFinite(Number(normalized))) {
+        return Number(normalized);
+      }
+
+      const legacy = evt?.audioTime;
+      return legacy != null && Number.isFinite(Number(legacy))
+        ? Number(legacy)
+        : Number.POSITIVE_INFINITY;
+    }
+
     function replayTick() {
       if (!replay.running) return;
 
@@ -1190,7 +1210,7 @@ getAuditInteraction(ply) {
       // Collect events whose audio timestamps have arrived.
       while (
         replay.index < events.length &&
-        events[replay.index].audioTime <= dispatchTime
+        replayEventAudioTime(events[replay.index]) <= dispatchTime
       ) {
         due.push({
           event: events[replay.index],
@@ -1340,10 +1360,10 @@ getAuditInteraction(ply) {
 
         if (
           !recordingData ||
-          recordingData.version !== 1 ||
+          ![1, 2].includes(recordingData.version) ||
           !Array.isArray(recordingData.events)
         ) {
-          throw new Error('Invalid recording file or unsupported file version.');
+          throw new Error('Invalid recording file or unsupported file version (expected 1 or 2).');
         }
 
         if (!recordingData.events.length) {
