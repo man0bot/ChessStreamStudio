@@ -42,6 +42,17 @@ export class FakeSocket extends EventTarget {
 		this.meta = data.meta;
 		this.plies = data.plies;
 		this.i = 0;
+		try {
+ 			 window.parent.__studioHasTerminalEvent = !!(
+    			this.meta.liveTiming &&
+    			this.meta.end &&
+    			Number.isFinite(this.meta.terminalAtMs)
+  			);
+
+  			window.parent.__studioGameEnded = false;
+			} catch (err) {
+  			console.warn('[FakeSocket] Could not publish terminal state:', err);
+			}
 		const initial = Number(this.meta.clock?.initial);
 		const initialSeconds = Number.isFinite(initial) ? initial : 180;
 
@@ -79,18 +90,13 @@ export class FakeSocket extends EventTarget {
 	}
 
 	_maybeStart() {
-		if (!this.opened || !this.loaded || this.scheduled || this.i !== 0) return;
-		if (this.meta.playerColor === 'white') return;
-		this.scheduled = true;
-		const initialDelay = this.meta.liveTiming
-  		? (this.plies[0]?.rawTimeTaken ?? this.plies[0]?.timeTaken ?? 0) * 1000
-  		: 3000;
+    if (!this.opened || !this.loaded || this.scheduled || this.i !== 0) return;
+    if (this.meta.playerColor === 'white') return;
 
-		const delay = Math.max(
-  		0,
-  		initialDelay - (performance.now() - this.bornAt)
-		);
-		this._opponentMove(delay);
+    this.scheduled = true;
+
+    const firstMove = this.plies[this.i];
+    if (firstMove) this._opponentMove(firstMove);
 	}
 
 	send(raw) {
@@ -118,63 +124,107 @@ export class FakeSocket extends EventTarget {
 		}, 0);
 	}
 
-_opponentMove(delayMs) {
-    const fireAt = performance.now() + delayMs;
-    const self = this;
-    function tick() {
-        if (performance.now() >= fireAt) {
-            self.timer = null;
-            const p = self.plies[self.i];
-            if (!p || p.mover === self.meta.playerColor) return;
-            self._emit(p, true);
-            self.i++;
-            self._afterPly(p);
-        } else {
-            self.timer = requestAnimationFrame(tick);
-        }
+_scheduleAt(audioTimeMs, callback) {
+    const targetMs = Number(audioTimeMs);
+
+    if (!Number.isFinite(targetMs)) {
+        throw new Error(`Invalid absolute narration timestamp: ${audioTimeMs}`);
     }
+
     if (this.timer) cancelAnimationFrame(this.timer);
-    this.timer = requestAnimationFrame(tick);
-}	
+
+    const check = () => {
+        let currentTime;
+
+        try {
+            currentTime = window.parent
+                .document
+                .getElementById('narration')
+                ?.currentTime;
+        } catch (err) {
+            console.warn('[FakeSocket] Cannot read narration clock:', err);
+        }
+
+        if (!Number.isFinite(currentTime) || currentTime * 1000 < targetMs) {
+            this.timer = requestAnimationFrame(check);
+            return;
+        }
+
+        this.timer = null;
+        callback();
+    };
+
+    this.timer = requestAnimationFrame(check);
+}
+
+_opponentMove(p) {
+    if (!p) return;
+
+    this._scheduleAt(p.moveAtMs, () => {
+        // Ignore a stale callback if the timeline has advanced.
+        if (this.plies[this.i] !== p) return;
+        if (p.mover === this.meta.playerColor) return;
+
+        this._emit(p, true);
+        this.i++;
+        this._afterPly(p);
+    });
+}
 
 _afterPly(lastPly) {
-  if (this.meta?.liveTiming && lastPly) {
-    this._notifyLeelaTiming(lastPly);
-  }
+    if (this.meta?.liveTiming && lastPly) {
+        this._notifyLeelaTiming(lastPly);
+    }
 
-  const next = this.plies[this.i];
+    const next = this.plies[this.i];
 
- 	  if (!next) {
-   	 const end = this.meta.end;
+    if (!next) {
+        const end = this.meta.end;
+        if (!end) return;
 
-    	if (end) {
-      	setTimeout(() => {
-        	const endData = { ...end };
+        const finishGame = () => {
+            const endData = { ...end };
 
-        	// Send the actual live clock values so Lichess
-        	// freezes both clocks when the game ends.
-        	if (this.meta.liveTiming && this.liveClock) {
-          	endData.clock = {
-            	wc: Math.round(this.liveClock.white * 100),
-            	bc: Math.round(this.liveClock.black * 100),
-          	};
-        	}
+            if (this.meta.liveTiming && this.liveClock) {
+                const finalClock = { ...this.liveClock };
 
-        		this._receive({ t: 'endData', d: endData });
-      		}, 1500);
-    	}
+                // The terminal side continues thinking after the
+                // final move. No increment is awarded for resignation.
+                if (this.meta.terminalColor) {
+                    finalClock[this.meta.terminalColor] = Math.max(
+                        0,
+                        finalClock[this.meta.terminalColor] -
+                            this.meta.terminalThinkMs / 1000
+                    );
+                }
 
-    return;
-  } 
+                endData.clock = {
+                    wc: Math.round(finalClock.white * 100),
+                    bc: Math.round(finalClock.black * 100),
+                };
+            }
 
-  if (next.mover !== this.meta.playerColor) {
-    const delaySeconds = this.meta.liveTiming
-      ? (next.rawTimeTaken ?? next.timeTaken ?? 0)
-      : next.timeTaken;
+            this._receive({ t: 'endData', d: endData });
 
-    this._opponentMove(delaySeconds * 1000);
-  }
-}
+            if (this.meta.liveTiming) {
+                window.parent.__studioGameEnded = true;
+            }
+        };
+
+        if (this.meta.liveTiming) {
+            this._scheduleAt(this.meta.terminalAtMs, finishGame);
+        } else {
+            // Preserve the existing non-live/Stockfish behaviour.
+            setTimeout(finishGame, 1500);
+        }
+
+        return;
+    }
+
+    if (next.mover !== this.meta.playerColor) {
+        this._opponentMove(next);
+    }
+}	
 
 _notifyLeelaTiming(lastPly) {
   const next = this.plies[this.i];
