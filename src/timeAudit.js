@@ -1,0 +1,433 @@
+(() => {
+  'use strict';
+
+  const isFiniteNumber = Number.isFinite;
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const round = (value, places = 3) => {
+    const scale = 10 ** places;
+    return Math.round(value * scale) / scale;
+  };
+
+  function metric(values) {
+    const clean = values.filter(isFiniteNumber).sort((a, b) => a - b);
+    if (!clean.length) {
+      return { count: 0, mean: null, mae: null, medianAbs: null, maxAbs: null, p95Abs: null };
+    }
+
+    const abs = clean.map(Math.abs).sort((a, b) => a - b);
+    const sum = clean.reduce((total, value) => total + value, 0);
+    const medianAt = (arr) => {
+      const mid = Math.floor(arr.length / 2);
+      return arr.length % 2 ? arr[mid] : (arr[mid - 1] + arr[mid]) / 2;
+    };
+
+    return {
+      count: clean.length,
+      mean: sum / clean.length,
+      mae: abs.reduce((total, value) => total + value, 0) / abs.length,
+      medianAbs: medianAt(abs),
+      maxAbs: abs[abs.length - 1],
+      p95Abs: abs[Math.max(0, Math.ceil(abs.length * 0.95) - 1)],
+    };
+  }
+
+  function copyClock(clock) {
+    if (!clock || typeof clock !== 'object') return null;
+    const white = Number(clock.white);
+    const black = Number(clock.black);
+    if (!isFiniteNumber(white) || !isFiniteNumber(black)) return null;
+    return { white, black };
+  }
+
+  function cloneJson(value) {
+    if (value == null) return value;
+    return JSON.parse(JSON.stringify(value));
+  }
+
+  class TimeAudit {
+    constructor() {
+      this.meta = null;
+      this.enabled = false;
+      this.reference = new Map();
+      this.run = null;
+      this.runs = { recording: null, replay: null };
+      this.recordingComparison = null;
+    }
+
+    setReference(timeline) {
+      if (!timeline || !Array.isArray(timeline.plies)) return false;
+
+      this.meta = timeline.meta || {};
+      this.enabled = this.meta.liveTiming === true;
+      this.reference.clear();
+
+      if (!this.enabled) {
+        if (this.run) this.run = null;
+        console.log('[TimeAudit] disabled: timeline is not marked liveTiming');
+        return false;
+      }
+
+      const initial = Number(this.meta.clock?.initial);
+      const increment = Number(this.meta.clock?.increment) || 0;
+
+      if (!isFiniteNumber(initial) || initial < 0) {
+        console.warn('[TimeAudit] missing valid initial clock; reference not loaded');
+        return false;
+      }
+
+      const expectedClock = { white: initial, black: initial };
+
+      for (const ply of timeline.plies) {
+        const mover = ply?.mover;
+        if (mover !== 'white' && mover !== 'black') continue;
+
+        const elapsed = Number(ply.clockElapsed ?? (Number(ply.moveDurationMs) / 1000));
+        const expectedMs = Number(ply.moveAtMs);
+
+        if (!isFiniteNumber(elapsed) || elapsed < 0 || !isFiniteNumber(expectedMs)) {
+          console.warn('[TimeAudit] incomplete reference timing at ply', ply.ply);
+          continue;
+        }
+
+        expectedClock[mover] = Math.max(
+          0,
+          expectedClock[mover] - elapsed + increment
+        );
+
+        this.reference.set(Number(ply.ply), {
+          ply: Number(ply.ply),
+          mover,
+          uci: String(ply.uci || ''),
+          san: String(ply.san || ''),
+          expectedAudioTime: expectedMs / 1000,
+          expectedClock: { ...expectedClock },
+        });
+      }
+
+      console.log(
+        '[TimeAudit] reference loaded:',
+        this.reference.size,
+        'plies; clock',
+        initial,
+        '+',
+        increment
+      );
+
+      return this.reference.size > 0;
+    }
+
+    startRun(mode, recordingSnapshot = null) {
+      if (mode !== 'recording' && mode !== 'replay') {
+        console.warn('[TimeAudit] unsupported run mode:', mode);
+        return false;
+      }
+
+      if (this.run) this.finishRun(this.run.mode, 'replaced by a new run');
+
+      if (mode === 'replay') {
+        this.recordingComparison =
+          recordingSnapshot && recordingSnapshot.version === 1
+            ? cloneJson(recordingSnapshot)
+            : null;
+      }
+
+      this.run = {
+        version: 1,
+        mode,
+        startedAtAudioTime: this._audioTime(),
+        startedAtWallTime: performance.now(),
+        moves: new Map(),
+      };
+
+      console.log('[TimeAudit] started', mode);
+      return true;
+    }
+
+    recordMove(ply, observation = {}) {
+      if (!this.enabled || !this.run) return false;
+
+      const plyNumber = Number(ply?.ply);
+      const reference = this.reference.get(plyNumber);
+
+      if (!reference) {
+        console.warn('[TimeAudit] no reference entry for ply', plyNumber);
+        return false;
+      }
+
+      if (this.run.moves.has(plyNumber)) {
+        console.warn('[TimeAudit] duplicate move observation ignored for ply', plyNumber);
+        return false;
+      }
+
+      const wallTime = Number(observation.wallTime);
+      const audioTime = Number(observation.audioTime);
+      const interaction = observation.interaction;
+      const move = {
+        ply: plyNumber,
+        mover: reference.mover,
+        uci: reference.uci,
+        san: reference.san,
+        source: observation.fromOpponent ? 'opponent' : 'leela',
+        expectedAudioTime: reference.expectedAudioTime,
+        actualAudioTime: isFiniteNumber(audioTime) ? audioTime : null,
+        rawAudioTime: isFiniteNumber(audioTime) ? audioTime : null,
+        observedWallTime: isFiniteNumber(wallTime) ? wallTime : null,
+        timingBasis: 'direct-audio-clock',
+        expectedClock: { ...reference.expectedClock },
+        actualClock: copyClock(observation.clock),
+        interaction: null,
+      };
+
+      if (
+        !observation.fromOpponent &&
+        interaction &&
+        Number(interaction.ply) === plyNumber &&
+        isFiniteNumber(Number(interaction.pauseRealTime)) &&
+        isFiniteNumber(Number(interaction.audioStart)) &&
+        isFiniteNumber(Number(interaction.windowMs))
+      ) {
+        move.interaction = {
+          ply: plyNumber,
+          pauseRealTime: Number(interaction.pauseRealTime),
+          audioStart: Number(interaction.audioStart),
+          windowMs: Number(interaction.windowMs),
+          interactionEndRealTime: Number(interaction.interactionEndRealTime),
+          interactionDurationMs: Number(interaction.interactionDurationMs),
+        };
+
+        if (this._applyInteractionTime(move)) {
+          // The pause-window mapping is complete already.
+        } else {
+          move.actualAudioTime = null;
+          move.timingBasis = 'awaiting-pause-window-normalization';
+        }
+      }
+
+      this.run.moves.set(plyNumber, move);
+      return true;
+    }
+
+    normalizeInteraction(ply, interaction) {
+      if (!this.run) return false;
+
+      const move = this.run.moves.get(Number(ply));
+      if (!move || !move.interaction) return false;
+
+      move.interaction = {
+        ...move.interaction,
+        interactionEndRealTime: Number(interaction.interactionEndRealTime),
+        interactionDurationMs: Number(interaction.interactionDurationMs),
+      };
+
+      return this._applyInteractionTime(move);
+    }
+
+    _applyInteractionTime(move) {
+      const interaction = move.interaction;
+      const duration = Number(interaction?.interactionDurationMs);
+      const endTime = Number(interaction?.interactionEndRealTime);
+      const pauseTime = Number(interaction?.pauseRealTime);
+
+      if (
+        !isFiniteNumber(duration) ||
+        duration <= 0 ||
+        !isFiniteNumber(endTime) ||
+        !isFiniteNumber(pauseTime) ||
+        !isFiniteNumber(move.observedWallTime)
+      ) {
+        return false;
+      }
+
+      const progress = clamp(
+        (move.observedWallTime - pauseTime) / duration,
+        0,
+        1
+      );
+
+      move.actualAudioTime = round(
+        Number(interaction.audioStart) +
+        progress * (Number(interaction.windowMs) / 1000)
+      );
+      move.timingBasis = 'normalized-pause-window';
+      return true;
+    }
+
+    finishRun(mode, reason = 'finished') {
+      if (!this.run || this.run.mode !== mode) return null;
+
+      const run = this.run;
+      const snapshot = {
+        version: 1,
+        mode: run.mode,
+        startedAtAudioTime: run.startedAtAudioTime,
+        startedAtWallTime: run.startedAtWallTime,
+        finishedAtAudioTime: this._audioTime(),
+        finishedAtWallTime: performance.now(),
+        finishReason: reason,
+        expectedPlies: [...this.reference.keys()].sort((a, b) => a - b),
+        moves: [...run.moves.values()]
+          .sort((a, b) => a.ply - b.ply)
+          .map(move => cloneJson(move)),
+      };
+
+      this.runs[mode] = snapshot;
+      this.run = null;
+      this._report(snapshot);
+
+      return cloneJson(snapshot);
+    }
+
+    exportRun(mode) {
+      const snapshot =
+        this.run?.mode === mode
+          ? {
+              version: 1,
+              mode,
+              startedAtAudioTime: this.run.startedAtAudioTime,
+              startedAtWallTime: this.run.startedAtWallTime,
+              expectedPlies: [...this.reference.keys()].sort((a, b) => a - b),
+              moves: [...this.run.moves.values()]
+                .sort((a, b) => a.ply - b.ply)
+                .map(move => cloneJson(move)),
+            }
+          : this.runs[mode];
+
+      return snapshot ? cloneJson(snapshot) : null;
+    }
+
+    reset() {
+      this.run = null;
+      this.runs = { recording: null, replay: null };
+      this.recordingComparison = null;
+      console.log('[TimeAudit] reset');
+    }
+
+    _audioTime() {
+      return Number(document.getElementById('narration')?.currentTime) || 0;
+    }
+
+    _report(snapshot) {
+      const expectedPlySet = new Set(snapshot.expectedPlies || []);
+      const observedPlySet = new Set(snapshot.moves.map(move => move.ply));
+      const missing = [...expectedPlySet]
+        .filter(ply => !observedPlySet.has(ply))
+        .sort((a, b) => a - b);
+
+      const rows = snapshot.moves.map(move => {
+        const errorMs =
+          isFiniteNumber(move.actualAudioTime) &&
+          isFiniteNumber(move.expectedAudioTime)
+            ? (move.actualAudioTime - move.expectedAudioTime) * 1000
+            : null;
+
+        const whiteClockError =
+          move.actualClock && move.expectedClock
+            ? (move.actualClock.white - move.expectedClock.white) * 1000
+            : null;
+        const blackClockError =
+          move.actualClock && move.expectedClock
+            ? (move.actualClock.black - move.expectedClock.black) * 1000
+            : null;
+
+        return {
+          ply: move.ply,
+          side: move.mover,
+          move: move.san + ' (' + move.uci + ')',
+          expected_s: move.expectedAudioTime,
+          actual_s: move.actualAudioTime,
+          error_ms: errorMs == null ? 'pending' : round(errorMs, 1),
+          white_clock_error_ms: whiteClockError == null ? '' : round(whiteClockError, 1),
+          black_clock_error_ms: blackClockError == null ? '' : round(blackClockError, 1),
+          timestamp_basis: move.timingBasis,
+        };
+      });
+
+      const timingErrors = rows
+        .map(row => row.error_ms)
+        .filter(isFiniteNumber);
+      const clockErrors = [];
+      for (const move of snapshot.moves) {
+        if (!move.actualClock || !move.expectedClock) continue;
+        clockErrors.push(move.actualClock.white - move.expectedClock.white);
+        clockErrors.push(move.actualClock.black - move.expectedClock.black);
+      }
+
+      const timingStats = metric(timingErrors);
+      const clockStats = metric(clockErrors);
+
+      console.groupCollapsed(
+        '[TimeAudit] ' + snapshot.mode + ' — ' + snapshot.moves.length +
+        '/' + expectedPlySet.size + ' moves observed'
+      );
+      console.log('Finish reason:', snapshot.finishReason || 'not finished');
+      console.log('Timing error statistics (milliseconds):', {
+        samples: timingStats.count,
+        meanSignedError: timingStats.mean == null ? null : round(timingStats.mean, 1),
+        meanAbsoluteError: timingStats.mae == null ? null : round(timingStats.mae, 1),
+        medianAbsoluteError: timingStats.medianAbs == null ? null : round(timingStats.medianAbs, 1),
+        maximumAbsoluteError: timingStats.maxAbs == null ? null : round(timingStats.maxAbs, 1),
+        percentile95AbsoluteError: timingStats.p95Abs == null ? null : round(timingStats.p95Abs, 1),
+      });
+      console.log('Clock difference statistics (milliseconds):', {
+        samples: clockStats.count,
+        meanSignedDifference: clockStats.mean == null ? null : round(clockStats.mean, 1),
+        meanAbsoluteDifference: clockStats.mae == null ? null : round(clockStats.mae, 1),
+        maximumAbsoluteDifference: clockStats.maxAbs == null ? null : round(clockStats.maxAbs, 1),
+      });
+      console.table(rows);
+
+      if (missing.length) {
+        console.warn('[TimeAudit] expected plies not observed:', missing);
+      }
+
+      if (snapshot.mode === 'replay' && this.recordingComparison) {
+        this._reportReplayComparison(snapshot, this.recordingComparison);
+      }
+
+      console.groupEnd();
+    }
+
+    _reportReplayComparison(replaySnapshot, recordingSnapshot) {
+      const originalByPly = new Map(
+        (recordingSnapshot.moves || []).map(move => [Number(move.ply), move])
+      );
+      const rows = [];
+
+      for (const replayMove of replaySnapshot.moves) {
+        const original = originalByPly.get(Number(replayMove.ply));
+        if (
+          !original ||
+          !isFiniteNumber(original.actualAudioTime) ||
+          !isFiniteNumber(replayMove.actualAudioTime)
+        ) {
+          continue;
+        }
+
+        rows.push({
+          ply: replayMove.ply,
+          move: replayMove.san + ' (' + replayMove.uci + ')',
+          original_s: original.actualAudioTime,
+          replay_s: replayMove.actualAudioTime,
+          replay_minus_original_ms: round(
+            (replayMove.actualAudioTime - original.actualAudioTime) * 1000,
+            1
+          ),
+        });
+      }
+
+      const stats = metric(rows.map(row => row.replay_minus_original_ms));
+      console.log('Replay versus original recording (milliseconds):', {
+        samples: stats.count,
+        meanSignedDifference: stats.mean == null ? null : round(stats.mean, 1),
+        meanAbsoluteDifference: stats.mae == null ? null : round(stats.mae, 1),
+        medianAbsoluteDifference: stats.medianAbs == null ? null : round(stats.medianAbs, 1),
+        maximumAbsoluteDifference: stats.maxAbs == null ? null : round(stats.maxAbs, 1),
+        percentile95AbsoluteDifference: stats.p95Abs == null ? null : round(stats.p95Abs, 1),
+      });
+      console.table(rows);
+    }
+  }
+
+  window.timeAudit = new TimeAudit();
+  console.log('[TimeAudit] module ready');
+})();
