@@ -354,9 +354,12 @@
         return {
           ply: move.ply,
           side: move.mover,
+          source: move.source,
           move: move.san + ' (' + move.uci + ')',
           expected_s: move.expectedAudioTime,
           actual_s: move.actualAudioTime,
+          raw_audio_s: move.rawAudioTime,
+          observed_wall_ms: move.observedWallTime,
           error_ms: errorMs == null ? 'pending' : round(errorMs, 1),
           expected_white_s: move.expectedClock.white,
           displayed_white_s: move.actualClock?.white ?? '',
