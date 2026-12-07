@@ -405,8 +405,8 @@
         const turn = this.current;
         if (!turn || turn.submitted) return;
 
-        // An interaction already underway must be allowed to finish.
-        if (this.input?.active && this.input.turn === turn) return;
+				// Only an actual queued Chessground premove skips the pause.
+				if (this.markPremoveSubmitted(turn)) return;
 
         this.schedulePause(turn);
       },
@@ -461,6 +461,42 @@
         if (this.raf) cancelAnimationFrame(this.raf);
         this.raf = 0;
       },
+			
+			hasPremove() {
+  try {
+    return !!iframe.contentDocument?.querySelector(
+      '.cg-wrap .current-premove'
+    );
+  } catch {
+    return false;
+  }
+},
+
+markPremoveSubmitted(turn) {
+  if (
+    !turn ||
+    this.current !== turn ||
+    turn.submitted ||
+    !this.hasPremove()
+  ) {
+    return false;
+  }
+
+  turn.submitted = true;
+  turn.phase = 'submitted';
+  this.cancelSchedule();
+
+  if (this.input?.turn === turn) {
+    clearTimeout(this.input.finishTimer);
+    this.input = null;
+  }
+
+  console.log(
+    `[Leela timing] premove detected for ply ${turn.ply}; skipping pause`
+  );
+
+  return true;
+},
 
 			startRecording() {
 				if (!this.active || replayBootPending || replay.running) return;
@@ -561,10 +597,6 @@
 		},
 
       startPause(turn) {
-        if (this.input?.active && this.input.turn === turn) {
-          turn.phase = 'input-active';
-          return;
-        }
 
         if (audio.paused) return;
 
@@ -687,14 +719,7 @@
               });
             }
           }
-        } else {
-          // Early premove, or an interaction that began before the
-          // scheduled pause. Keep its original narration timestamps.
-          turn.submitted = true;
-          turn.phase = 'submitted';
-          this.cancelSchedule();
-        }
-
+					}
         // A keyboard move can be reported by FakeSocket before the
         // keyboard idle debounce finishes. Apply the queued transition now.
         const queued = this.pendingAfterInput;
@@ -1597,12 +1622,44 @@
       }
     }
 
+    // ─── Temporary premove diagnostic ─────────────────────────
+    function attachPremoveDiagnostic() {
+      const d = iframe.contentDocument;
+
+      if (!d || d.__studioPremoveDiagnosticAttached) return;
+      d.__studioPremoveDiagnosticAttached = true;
+
+      let wasQueued = false;
+
+      function hasPremove() {
+        return !!d.querySelector('.cg-wrap .current-premove');
+      }
+
+      function checkPremove() {
+        // Stop monitoring an old document after iframe reload.
+        if (iframe.contentDocument !== d) return;
+
+        const queued = hasPremove();
+
+        if (queued && !wasQueued) {
+          console.log('YOU PREMOVED');
+        }
+
+        wasQueued = queued;
+        requestAnimationFrame(checkPremove);
+      }
+
+      console.log('[premove test] monitoring Chessground');
+      requestAnimationFrame(checkPremove);
+    }
+
 
     iframe.addEventListener('load', () => {
       clearReplayHover();
       installStudioHoverCss(iframe.contentDocument);
 			attachKeysToIframe();
 			attachRecorderToIframe();
+			attachPremoveDiagnostic();
       syncIframeRate();
     });
 
