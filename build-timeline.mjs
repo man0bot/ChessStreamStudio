@@ -187,18 +187,19 @@ for (const node of pgnNodes) {
     timeTaken = Math.max(MIN_DELAY, rawTimeTaken);
   }
 
-	// Actual game-clock deduction always comes from Lichess JSON.
-	const clockElapsed = moveDurationMs / 1000;
-
-	if (liveTiming) {
-  	rawTimeTaken = moveDurationMs / 1000;
-  	timeTaken = Math.max(MIN_DELAY, rawTimeTaken);
-	}
-
   	// Retain the PGN snapshot as the baseline for this player's
   	// next move, even when the first move is exempted.
   	clocks[mover] = newClock;
 	}
+
+	// Actual elapsed time always comes from Lichess JSON,
+	// independently of whether the PGN contains clock annotations.
+	const clockElapsed = moveDurationMs / 1000;
+
+	if (liveTiming) {
+ 	 	rawTimeTaken = clockElapsed;
+  	timeTaken = Math.max(MIN_DELAY, rawTimeTaken);
+	}	
 
   pos.play(move);
   ply++; lastMover = mover;
@@ -209,7 +210,7 @@ for (const node of pgnNodes) {
 		fullFen: makeFen(pos.toSetup()),	
     dests: mover === playerColor ? undefined : destsOf(pos),
     clock: { white: clocks.white, black: clocks.black },
-    //clockElapsed,
+    clockElapsed,
 		timeTaken,
 		rawTimeTaken,
 		moveDurationMs,
