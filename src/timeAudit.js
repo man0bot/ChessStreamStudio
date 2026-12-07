@@ -125,11 +125,15 @@
 
       if (this.run) this.finishRun(this.run.mode, 'replaced by a new run');
 
-      if (mode === 'replay') {
+      if (mode === 'recording') {
+        this.recordingComparison = null;
+        this.runs = { recording: null, replay: null };
+      } else {
         this.recordingComparison =
           recordingSnapshot && recordingSnapshot.version === 1
             ? cloneJson(recordingSnapshot)
             : null;
+        this.runs.replay = null;
       }
 
       this.interactionWindows.clear();
