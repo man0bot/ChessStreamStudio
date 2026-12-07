@@ -306,6 +306,14 @@
       return snapshot ? cloneJson(snapshot) : null;
     }
 
+    exportResults() {
+      return cloneJson({
+        reference: [...this.reference.values()],
+        recording: this.exportRun('recording'),
+        replay: this.exportRun('replay'),
+      });
+    }
+
     reset() {
       this.run = null;
       this.runs = { recording: null, replay: null };
@@ -360,8 +368,8 @@
       const clockErrors = [];
       for (const move of snapshot.moves) {
         if (!move.actualClock || !move.expectedClock) continue;
-        clockErrors.push(move.actualClock.white - move.expectedClock.white);
-        clockErrors.push(move.actualClock.black - move.expectedClock.black);
+        clockErrors.push((move.actualClock.white - move.expectedClock.white) * 1000);
+        clockErrors.push((move.actualClock.black - move.expectedClock.black) * 1000);
       }
 
       const timingStats = metric(timingErrors);
@@ -393,7 +401,9 @@
         samples: clockStats.count,
         meanSignedDifference: clockStats.mean == null ? null : round(clockStats.mean, 1),
         meanAbsoluteDifference: clockStats.mae == null ? null : round(clockStats.mae, 1),
+        medianAbsoluteDifference: clockStats.medianAbs == null ? null : round(clockStats.medianAbs, 1),
         maximumAbsoluteDifference: clockStats.maxAbs == null ? null : round(clockStats.maxAbs, 1),
+        percentile95AbsoluteDifference: clockStats.p95Abs == null ? null : round(clockStats.p95Abs, 1),
       });
       console.log('Timing error statistics by mover (milliseconds):', {
         white: {
