@@ -463,14 +463,16 @@
       },
 			
 			hasPremove() {
-  try {
-    return !!iframe.contentDocument?.querySelector(
-      '.cg-wrap .current-premove'
-    );
-  } catch {
-    return false;
-  }
-},
+  			try {
+			    const board = iframe.contentDocument?.querySelector('.cg-wrap');
+			    if (!board) return false;
+
+			    return [...board.querySelectorAll('.current-premove')]
+			      .some(square => square.getClientRects().length > 0);
+			  } catch {
+			    return false;
+			  }
+			},
 
 markPremoveSubmitted(turn) {
   if (
@@ -1632,7 +1634,8 @@ markPremoveSubmitted(turn) {
       let wasQueued = false;
 
       function hasPremove() {
-        return !!d.querySelector('.cg-wrap .current-premove');
+				  return [...d.querySelectorAll('.cg-wrap .current-premove')]
+				    .some(square => square.getClientRects().length > 0);
       }
 
       function checkPremove() {
