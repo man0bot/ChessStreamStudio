@@ -178,6 +178,8 @@
         timingBasis: 'direct-audio-clock',
         expectedClock: { ...reference.expectedClock },
         actualClock: copyClock(observation.clock),
+        displayedClockText: cloneJson(observation.displayedClockText || null),
+        wireClock: copyClock(observation.wireClock),
         interaction: null,
       };
 
@@ -356,6 +358,15 @@
           expected_s: move.expectedAudioTime,
           actual_s: move.actualAudioTime,
           error_ms: errorMs == null ? 'pending' : round(errorMs, 1),
+          expected_white_s: move.expectedClock.white,
+          displayed_white_s: move.actualClock?.white ?? '',
+          expected_black_s: move.expectedClock.black,
+          displayed_black_s: move.actualClock?.black ?? '',
+          displayed_clock_text: move.displayedClockText
+            ? `W ${move.displayedClockText.white || '—'} / B ${move.displayedClockText.black || '—'}`
+            : 'unavailable',
+          fake_socket_white_s: move.wireClock?.white ?? '',
+          fake_socket_black_s: move.wireClock?.black ?? '',
           white_clock_error_ms: whiteClockError == null ? '' : round(whiteClockError, 1),
           black_clock_error_ms: blackClockError == null ? '' : round(blackClockError, 1),
           timestamp_basis: move.timingBasis,
@@ -397,7 +408,7 @@
         maximumAbsoluteError: timingStats.maxAbs == null ? null : round(timingStats.maxAbs, 1),
         percentile95AbsoluteError: timingStats.p95Abs == null ? null : round(timingStats.p95Abs, 1),
       });
-      console.log('Clock difference statistics (milliseconds):', {
+      console.log('Displayed clock difference statistics (milliseconds):', {
         samples: clockStats.count,
         meanSignedDifference: clockStats.mean == null ? null : round(clockStats.mean, 1),
         meanAbsoluteDifference: clockStats.mae == null ? null : round(clockStats.mae, 1),
