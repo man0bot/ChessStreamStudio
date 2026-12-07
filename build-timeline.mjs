@@ -209,7 +209,7 @@ for (const node of pgnNodes) {
 		fullFen: makeFen(pos.toSetup()),	
     dests: mover === playerColor ? undefined : destsOf(pos),
     clock: { white: clocks.white, black: clocks.black },
-    clockElapsed,
+    //clockElapsed,
 		timeTaken,
 		rawTimeTaken,
 		moveDurationMs,
