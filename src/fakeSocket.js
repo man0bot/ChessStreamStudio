@@ -257,6 +257,36 @@ _notifyLeelaTiming(lastPly) {
   }
 }	
 
+_readDisplayedClock(color) {
+    try {
+        const element = window.parent.document.querySelector(
+            `.rclock-${color} .time`
+        );
+        const text = (element?.textContent || '').replace(/\s+/g, '');
+        if (!text) return null;
+
+        const parts = text.split(':');
+        if (parts.length !== 2 && parts.length !== 3) return null;
+
+        const secondsMatch = parts.pop().match(/^(\d{2})(?:\.(\d{1,2}))?$/);
+        if (!secondsMatch) return null;
+
+        const minutes = Number(parts.pop());
+        const hours = parts.length ? Number(parts.pop()) : 0;
+        const seconds = Number(secondsMatch[1]);
+        const fraction = secondsMatch[2] ? Number('0.' + secondsMatch[2]) : 0;
+
+        if (![hours, minutes, seconds, fraction].every(Number.isFinite)) return null;
+
+        return {
+            seconds: hours * 3600 + minutes * 60 + seconds + fraction,
+            text,
+        };
+    } catch {
+        return null;
+    }
+}
+
 _emit(p, fromOpponent) {
     const d = {
         uci: p.uci,
@@ -302,12 +332,26 @@ _emit(p, fromOpponent) {
             const audioTime = parent.document
                 ?.getElementById('narration')
                 ?.currentTime;
+            const whiteDisplayed = this._readDisplayedClock('white');
+            const blackDisplayed = this._readDisplayedClock('black');
+            const displayedClock =
+                whiteDisplayed && blackDisplayed
+                    ? {
+                        white: whiteDisplayed.seconds,
+                        black: blackDisplayed.seconds,
+                    }
+                    : null;
 
             parent.timeAudit?.recordMove(p, {
                 fromOpponent: !!fromOpponent,
                 audioTime,
                 wallTime: parent.performance.now(),
-                clock: this.liveClock,
+                clock: displayedClock,
+                displayedClockText: {
+                    white: whiteDisplayed?.text ?? null,
+                    black: blackDisplayed?.text ?? null,
+                },
+                wireClock: this.liveClock,
                 interaction: parent.leelaTimingController
                     ?.getAuditInteraction?.(p.ply),
             });
