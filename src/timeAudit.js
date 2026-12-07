@@ -199,6 +199,9 @@
           ply: plyNumber,
           pauseRealTime: Number(interaction.pauseRealTime),
           audioStart: Number(interaction.audioStart),
+          scheduledPauseAudioTime: Number(
+            interaction.scheduledPauseAudioTime
+          ),
           windowMs: Number(interaction.windowMs),
           interactionEndRealTime: Number(interaction.interactionEndRealTime),
           interactionDurationMs: Number(interaction.interactionDurationMs),
@@ -260,8 +263,16 @@
         1
       );
 
+      // Use the intended narration anchor, not the browser's late pause
+      // execution time. Fall back to audioStart for older audit snapshots.
+      const timelineStart = isFiniteNumber(
+        Number(interaction.scheduledPauseAudioTime)
+      )
+        ? Number(interaction.scheduledPauseAudioTime)
+        : Number(interaction.audioStart);
+
       move.actualAudioTime = round(
-        Number(interaction.audioStart) +
+        timelineStart +
         progress * (Number(interaction.windowMs) / 1000)
       );
       move.timingBasis = 'normalized-pause-window';
