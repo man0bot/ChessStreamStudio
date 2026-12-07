@@ -70,10 +70,10 @@
   "recording": {
     "version": 1,
     "mode": "recording",
-    "startedAtAudioTime": 0.470975,
-    "startedAtWallTime": 4691.4000000059605,
-    "finishedAtAudioTime": 30.845029,
-    "finishedAtWallTime": 56974.60000000894,
+    "startedAtAudioTime": 1.308378,
+    "startedAtWallTime": 2250.9000000059605,
+    "finishedAtAudioTime": 36.3827,
+    "finishedAtWallTime": 45818.80000001192,
     "finishReason": "recording stopped",
     "expectedPlies": [
       1,
@@ -91,9 +91,9 @@
         "san": "e4",
         "source": "opponent",
         "expectedAudioTime": 2,
-        "actualAudioTime": 2.012367,
-        "rawAudioTime": 2.012367,
-        "observedWallTime": 6245.4000000059605,
+        "actualAudioTime": 2.008481,
+        "rawAudioTime": 2.008481,
+        "observedWallTime": 2960.7000000029802,
         "timingBasis": "direct-audio-clock",
         "expectedClock": {
           "white": 900,
@@ -120,9 +120,9 @@
         "san": "e6",
         "source": "leela",
         "expectedAudioTime": 2,
-        "actualAudioTime": 2.066,
-        "rawAudioTime": 2.154667,
-        "observedWallTime": 14463.79999999702,
+        "actualAudioTime": 2.06,
+        "rawAudioTime": 2.113756,
+        "observedWallTime": 5829,
         "timingBasis": "normalized-pause-window",
         "expectedClock": {
           "white": 900,
@@ -142,11 +142,11 @@
         },
         "interaction": {
           "ply": 2,
-          "pauseRealTime": 6261.9000000059605,
-          "audioStart": 2.035671,
+          "pauseRealTime": 2971.6000000089407,
+          "audioStart": 2.030459,
           "windowMs": 30,
-          "interactionEndRealTime": 14454,
-          "interactionDurationMs": 8192.09999999404
+          "interactionEndRealTime": 5818.20000000298,
+          "interactionDurationMs": 2846.5999999940395
         }
       },
       {
@@ -156,9 +156,9 @@
         "san": "Nf3",
         "source": "opponent",
         "expectedAudioTime": 3.76,
-        "actualAudioTime": 3.776677,
-        "rawAudioTime": 3.776677,
-        "observedWallTime": 16155.60000000894,
+        "actualAudioTime": 3.770136,
+        "rawAudioTime": 3.770136,
+        "observedWallTime": 7532.70000000298,
         "timingBasis": "direct-audio-clock",
         "expectedClock": {
           "white": 898.24,
@@ -185,9 +185,9 @@
         "san": "g6",
         "source": "leela",
         "expectedAudioTime": 13.52,
-        "actualAudioTime": 13.522,
-        "rawAudioTime": 12.634425,
-        "observedWallTime": 35377.29999999702,
+        "actualAudioTime": 13.529,
+        "rawAudioTime": 12.608,
+        "observedWallTime": 19048.90000000596,
         "timingBasis": "normalized-pause-window",
         "expectedClock": {
           "white": 898.24,
@@ -207,11 +207,11 @@
         },
         "interaction": {
           "ply": 4,
-          "pauseRealTime": 24887.5,
-          "audioStart": 12.521902,
+          "pauseRealTime": 16291.5,
+          "audioStart": 12.529046,
           "windowMs": 1000,
-          "interactionEndRealTime": 35370.90000000596,
-          "interactionDurationMs": 10483.40000000596
+          "interactionEndRealTime": 19043.40000000596,
+          "interactionDurationMs": 2751.9000000059605
         }
       },
       {
@@ -221,9 +221,9 @@
         "san": "Nc3",
         "source": "opponent",
         "expectedAudioTime": 17.84,
-        "actualAudioTime": 17.848132,
-        "rawAudioTime": 17.848132,
-        "observedWallTime": 40663,
+        "actualAudioTime": 17.840425,
+        "rawAudioTime": 17.840425,
+        "observedWallTime": 24339.20000000298,
         "timingBasis": "direct-audio-clock",
         "expectedClock": {
           "white": 893.92,
@@ -250,9 +250,9 @@
         "san": "Bg7",
         "source": "leela",
         "expectedAudioTime": 19.81,
-        "actualAudioTime": 19.822,
+        "actualAudioTime": 19.826,
         "rawAudioTime": 18.901333,
-        "observedWallTime": 44969.79999999702,
+        "observedWallTime": 28278.60000000894,
         "timingBasis": "normalized-pause-window",
         "expectedClock": {
           "white": 893.92,
@@ -272,11 +272,11 @@
         },
         "interaction": {
           "ply": 6,
-          "pauseRealTime": 41626.90000000596,
-          "audioStart": 18.821639,
+          "pauseRealTime": 25319.5,
+          "audioStart": 18.825618,
           "windowMs": 1000,
-          "interactionEndRealTime": 44963.10000000894,
-          "interactionDurationMs": 3336.2000000029802
+          "interactionEndRealTime": 28272.60000000894,
+          "interactionDurationMs": 2953.1000000089407
         }
       }
     ]
@@ -285,9 +285,9 @@
     "version": 1,
     "mode": "replay",
     "startedAtAudioTime": 0,
-    "startedAtWallTime": 1411.5,
-    "finishedAtAudioTime": 25.656929,
-    "finishedAtWallTime": 27127.70000000298,
+    "startedAtWallTime": 1399.7999999970198,
+    "finishedAtAudioTime": 25.64753,
+    "finishedAtWallTime": 27111.40000000596,
     "finishReason": "replay stopped",
     "expectedPlies": [
       1,
@@ -305,9 +305,9 @@
         "san": "e4",
         "source": "opponent",
         "expectedAudioTime": 2,
-        "actualAudioTime": 2.014404,
-        "rawAudioTime": 2.014404,
-        "observedWallTime": 3497.1000000089407,
+        "actualAudioTime": 2.002677,
+        "rawAudioTime": 2.002677,
+        "observedWallTime": 3480.6000000089407,
         "timingBasis": "direct-audio-clock",
         "expectedClock": {
           "white": 900,
@@ -334,9 +334,9 @@
         "san": "e6",
         "source": "leela",
         "expectedAudioTime": 2,
-        "actualAudioTime": 2.160947,
-        "rawAudioTime": 2.160947,
-        "observedWallTime": 3634.9000000059605,
+        "actualAudioTime": 2.098338,
+        "rawAudioTime": 2.098338,
+        "observedWallTime": 3572,
         "timingBasis": "direct-audio-clock",
         "expectedClock": {
           "white": 900,
@@ -363,9 +363,9 @@
         "san": "Nf3",
         "source": "opponent",
         "expectedAudioTime": 3.76,
-        "actualAudioTime": 3.761225,
-        "rawAudioTime": 3.761225,
-        "observedWallTime": 5243,
+        "actualAudioTime": 3.772526,
+        "rawAudioTime": 3.772526,
+        "observedWallTime": 5260,
         "timingBasis": "direct-audio-clock",
         "expectedClock": {
           "white": 898.24,
@@ -392,9 +392,9 @@
         "san": "g6",
         "source": "leela",
         "expectedAudioTime": 13.52,
-        "actualAudioTime": 13.559071,
-        "rawAudioTime": 13.559071,
-        "observedWallTime": 15032.40000000596,
+        "actualAudioTime": 13.548306,
+        "rawAudioTime": 13.548306,
+        "observedWallTime": 15014.90000000596,
         "timingBasis": "direct-audio-clock",
         "expectedClock": {
           "white": 898.24,
@@ -421,9 +421,9 @@
         "san": "Nc3",
         "source": "opponent",
         "expectedAudioTime": 17.84,
-        "actualAudioTime": 17.849478,
-        "rawAudioTime": 17.849478,
-        "observedWallTime": 19325.30000001192,
+        "actualAudioTime": 17.853135,
+        "rawAudioTime": 17.853135,
+        "observedWallTime": 19318.10000000894,
         "timingBasis": "direct-audio-clock",
         "expectedClock": {
           "white": 893.92,
@@ -450,9 +450,9 @@
         "san": "Bg7",
         "source": "leela",
         "expectedAudioTime": 19.81,
-        "actualAudioTime": 19.846783,
-        "rawAudioTime": 19.846783,
-        "observedWallTime": 21319.30000001192,
+        "actualAudioTime": 19.848925,
+        "rawAudioTime": 19.848925,
+        "observedWallTime": 21309.5,
         "timingBasis": "direct-audio-clock",
         "expectedClock": {
           "white": 893.92,
