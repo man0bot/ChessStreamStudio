@@ -236,7 +236,6 @@
         this.startedAt = audio.currentTime;
         this.recording = true;
 				window.leelaTimingController?.startRecording();
-        window.timeAudit?.startRun('recording');
         console.log(`[recorder] started at audioTime=${this.startedAt.toFixed(2)}`);
 
         if (audio.paused) {
@@ -246,7 +245,6 @@
 
       stop() {
 				window.leelaTimingController?.stopRecording();
-        window.timeAudit?.finishRun('recording', 'recording stopped');
         this.recording = false;
         this.pendingSave = this.events.length > 0;
 
@@ -520,6 +518,7 @@ getAuditInteraction(ply) {
 	
 				this.terminalAudioTime = null;
  				this.recording = true;
+        window.timeAudit?.startRun('recording');
 
 			  if (this.current?.phase === 'ready') {
     			this.schedulePause(this.current);
@@ -550,6 +549,7 @@ getAuditInteraction(ply) {
 
  		 		this.input = null;
 		 		this.pendingAfterInput = null;
+        window.timeAudit?.finishRun('recording', 'recording stopped');
 
  				const turn = this.current;
   			if (!turn) return;
