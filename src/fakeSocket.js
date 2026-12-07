@@ -42,6 +42,14 @@ export class FakeSocket extends EventTarget {
 		this.meta = data.meta;
 		this.plies = data.plies;
 		this.i = 0;
+
+		if (this.meta?.liveTiming) {
+			try {
+				window.parent?.timeAudit?.setReference(data);
+			} catch (err) {
+				console.warn('[TimeAudit] could not load reference timeline:', err);
+			}
+		}
 		try {
  			 window.parent.__studioHasTerminalEvent = !!(
     			this.meta.liveTiming &&
@@ -286,6 +294,27 @@ _emit(p, fromOpponent) {
     }
 
     this._receive({ t: 'move', v: p.ply, d });
+
+    // Passive timing observation after Lichess has received the accepted move.
+    if (this.meta.liveTiming) {
+        try {
+            const parent = window.parent;
+            const audioTime = parent.document
+                ?.getElementById('narration')
+                ?.currentTime;
+
+            parent.timeAudit?.recordMove(p, {
+                fromOpponent: !!fromOpponent,
+                audioTime,
+                wallTime: parent.performance.now(),
+                clock: this.liveClock,
+                interaction: parent.leelaTimingController
+                    ?.getAuditInteraction?.(p.ply),
+            });
+        } catch (err) {
+            console.warn('[TimeAudit] move observation failed:', err);
+        }
+    }
 }
 
 	_receive(obj) {
