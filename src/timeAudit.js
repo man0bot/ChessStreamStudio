@@ -52,6 +52,7 @@
       this.run = null;
       this.runs = { recording: null, replay: null };
       this.recordingComparison = null;
+      this.interactionWindows = new Map();
     }
 
     setReference(timeline) {
@@ -131,6 +132,7 @@
             : null;
       }
 
+      this.interactionWindows.clear();
       this.run = {
         version: 1,
         mode,
@@ -161,7 +163,8 @@
 
       const wallTime = Number(observation.wallTime);
       const audioTime = Number(observation.audioTime);
-      const interaction = observation.interaction;
+      const interaction =
+        observation.interaction || this.interactionWindows.get(plyNumber) || null;
       const move = {
         ply: plyNumber,
         mover: reference.mover,
@@ -207,19 +210,26 @@
       return true;
     }
 
-    normalizeInteraction(ply, interaction) {
-      if (!this.run) return false;
+    setInteractionWindow(ply, interaction) {
+      const plyNumber = Number(ply);
+      if (!Number.isFinite(plyNumber) || !interaction) return false;
 
-      const move = this.run.moves.get(Number(ply));
-      if (!move || !move.interaction) return false;
-
-      move.interaction = {
-        ...move.interaction,
-        interactionEndRealTime: Number(interaction.interactionEndRealTime),
-        interactionDurationMs: Number(interaction.interactionDurationMs),
+      const saved = {
+        ...this.interactionWindows.get(plyNumber),
+        ...cloneJson(interaction),
+        ply: plyNumber,
       };
+      this.interactionWindows.set(plyNumber, saved);
 
+      const move = this.run?.moves.get(plyNumber);
+      if (!move) return true;
+
+      move.interaction = { ...saved };
       return this._applyInteractionTime(move);
+    }
+
+    normalizeInteraction(ply, interaction) {
+      return this.setInteractionWindow(ply, interaction);
     }
 
     _applyInteractionTime(move) {
@@ -272,6 +282,7 @@
 
       this.runs[mode] = snapshot;
       this.run = null;
+      this.interactionWindows.clear();
       this._report(snapshot);
 
       return cloneJson(snapshot);
@@ -299,6 +310,7 @@
       this.run = null;
       this.runs = { recording: null, replay: null };
       this.recordingComparison = null;
+      this.interactionWindows.clear();
       console.log('[TimeAudit] reset');
     }
 
@@ -354,6 +366,15 @@
 
       const timingStats = metric(timingErrors);
       const clockStats = metric(clockErrors);
+      const sideStats = {};
+
+      for (const side of ['white', 'black']) {
+        const sideErrors = rows
+          .filter(row => row.side === side)
+          .map(row => row.error_ms)
+          .filter(isFiniteNumber);
+        sideStats[side] = metric(sideErrors);
+      }
 
       console.groupCollapsed(
         '[TimeAudit] ' + snapshot.mode + ' — ' + snapshot.moves.length +
@@ -373,6 +394,20 @@
         meanSignedDifference: clockStats.mean == null ? null : round(clockStats.mean, 1),
         meanAbsoluteDifference: clockStats.mae == null ? null : round(clockStats.mae, 1),
         maximumAbsoluteDifference: clockStats.maxAbs == null ? null : round(clockStats.maxAbs, 1),
+      });
+      console.log('Timing error statistics by mover (milliseconds):', {
+        white: {
+          samples: sideStats.white.count,
+          meanSignedError: sideStats.white.mean == null ? null : round(sideStats.white.mean, 1),
+          meanAbsoluteError: sideStats.white.mae == null ? null : round(sideStats.white.mae, 1),
+          p95AbsoluteError: sideStats.white.p95Abs == null ? null : round(sideStats.white.p95Abs, 1),
+        },
+        black: {
+          samples: sideStats.black.count,
+          meanSignedError: sideStats.black.mean == null ? null : round(sideStats.black.mean, 1),
+          meanAbsoluteError: sideStats.black.mae == null ? null : round(sideStats.black.mae, 1),
+          p95AbsoluteError: sideStats.black.p95Abs == null ? null : round(sideStats.black.p95Abs, 1),
+        },
       });
       console.table(rows);
 
