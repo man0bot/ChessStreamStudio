@@ -420,15 +420,25 @@
           return;
         }
 
-        const seconds = Number(
-          move.rawTimeTaken ?? move.timeTaken ?? 0
-        );
+        const moveMs = Number(move.moveDurationMs);
+				const pauseAtMs = Number(move.pauseAtMs);
+				const interactionWindowMs = Number(move.interactionWindowMs);
+
+				if (
+  				!Number.isFinite(moveMs) ||
+  				!Number.isFinite(pauseAtMs) ||
+  				!Number.isFinite(interactionWindowMs)
+				) {
+  				throw new Error(
+    				`[Leela timing] Missing precomputed timing for ply ${move.ply}`
+  				);
+				}
 
         const turn = {
           ply: move.ply,
-          moveMs: Number.isFinite(seconds)
-            ? Math.max(0, seconds * 1000)
-            : 0,
+          moveMs,
+					pauseAtMs,
+					interactionWindowMs,
           phase: waitingForOpponent ? 'waiting-opponent' : 'ready',
           submitted: false,
           windowMs: 0,
@@ -491,39 +501,48 @@
 			},
 
       schedulePause(turn) {
-				if (!this.recording || replayBootPending || replay.running) return;
-        this.cancelSchedule();
+    		if (!this.recording || replayBootPending || replay.running) return;
 
-        const waitMs = Math.max(
-          0,
-          turn.moveMs - LEELA_REACTION_MS
-        );
+    		this.cancelSchedule();
 
-        turn.windowMs =
-          turn.moveMs > LEELA_REACTION_MS
-            ? LEELA_REACTION_MS
-            : turn.moveMs > 0
-              ? turn.moveMs
-              : LEELA_PREMOVE_WINDOW_MS;
+    		if (
+      		!Number.isFinite(turn.pauseAtMs) ||
+      		!Number.isFinite(turn.interactionWindowMs)
+    		) {
+      		throw new Error(
+        		`[Leela timing] Invalid scheduled pause for ply ${turn.ply}`
+      		);
+    		}
 
-        turn.pauseAt = audio.currentTime + waitMs / 1000;
-        turn.phase = 'scheduled';
+    		// Both values were calculated by build-timeline.mjs.
+    		turn.windowMs = turn.interactionWindowMs;
+    		turn.pauseAt = turn.pauseAtMs / 1000;
+    		turn.phase = 'scheduled';
 
-        const check = () => {
-          if (!this.recording || replayBootPending || replay.running || !this.active || this.current !== turn || turn.submitted) return;
+    		const check = () => {
+        		if (
+            		!this.recording ||
+            		replayBootPending ||
+            		replay.running ||
+            		!this.active ||
+            		this.current !== turn ||
+            		turn.submitted
+        		) {
+            		return;
+        		}
 
-          // Narration is the master clock. Do not schedule from wall time.
-          if (audio.paused || audio.currentTime < turn.pauseAt) {
-            this.raf = requestAnimationFrame(check);
-            return;
-          }
+        		// Wait for the precomputed absolute narration timestamp.
+        		if (audio.paused || audio.currentTime < turn.pauseAt) {
+            		this.raf = requestAnimationFrame(check);
+            		return;
+        		}
 
-          this.raf = 0;
-          this.startPause(turn);
-        };
+        		this.raf = 0;
+        		this.startPause(turn);
+    		};
 
-        this.raf = requestAnimationFrame(check);
-      },
+    		this.raf = requestAnimationFrame(check);
+		},
 
       startPause(turn) {
         if (this.input?.active && this.input.turn === turn) {
@@ -823,6 +842,7 @@
       running: false,
       index: 0,
       rafHandle: null,
+			waitForGameEnd: false,
     };
 
     // ── NEW: isTrusted override ──────────────────────────────────
@@ -1124,10 +1144,17 @@
       }
 
       if (replay.index >= events.length) {
-        console.log('[replay] all events dispatched');
-        stopReplay();
-        return;
-      }
+ 			 if (replay.waitForGameEnd && !window.__studioGameEnded) {
+    			// All physical interactions are replayed, but the narration
+    			// must continue through the opponent's terminal thinking time.
+    			replay.rafHandle = requestAnimationFrame(replayTick);
+    			return;
+  			}
+
+  			console.log('[replay] all events dispatched and game ended');
+  			stopReplay();
+  			return;
+			}
 
       replay.rafHandle = requestAnimationFrame(replayTick);
     }
@@ -1144,6 +1171,8 @@
       audio.currentTime = 0;
       replay.index = 0;
 			if (recorder.recording) { console.warn('[replay] stop recording first (R)'); return; }
+			replay.waitForGameEnd = !!window.__studioHasTerminalEvent;
+			window.__studioGameEnded = false;
       replay.running = true;
       console.log(`[replay] preparing: ${replay.events.length} events`);
 
@@ -1167,6 +1196,7 @@
     function stopReplay() {
       if (!replay.running) return;
       replay.running = false;
+			replay.waitForGameEnd = false;
       if (replay.rafHandle) cancelAnimationFrame(replay.rafHandle);
       replay.rafHandle = null;
       audio.pause();
