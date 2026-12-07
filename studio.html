@@ -331,6 +331,7 @@
     const leelaTimingController = {
       active: false,
 			recording: false,
+			terminalAudioTime: null,
       playerColor: null,
       current: null,
       raf: 0,
@@ -462,6 +463,15 @@
       },
 
 			startRecording() {
+				if (!this.active || replayBootPending || replay.running) return;
+	
+				this.terminalAudioTime = null;
+ 				this.recording = true;
+
+			  if (this.current?.phase === 'ready') {
+    			this.schedulePause(this.current);
+  			}
+			},
 				recordTermination() {
   				if (
     				!this.active ||
@@ -475,15 +485,6 @@
   				console.log(
     				`[Leela timing] recorded terminal time: ${this.terminalAudioTime.toFixed(3)}s`
   				);
-			},
-				if (!this.active || replayBootPending || replay.running) return;
-	
-				this.terminalAudioTime = null;
- 				this.recording = true;
-
-			  if (this.current?.phase === 'ready') {
-    			this.schedulePause(this.current);
-  			}
 			},
 
 			stopRecording() {
@@ -812,7 +813,7 @@
 
         const contents = JSON.stringify({
           version: 1,
-          events: eventsToSave
+          events: eventsToSave,
 					terminalAudioTime
         });
 
