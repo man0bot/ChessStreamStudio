@@ -9,17 +9,64 @@ import { chessgroundDests } from 'chessops/compat';
 const FIRST_MOVE_PAUSE = 2;
 const MIN_DELAY = 0.3;
 
-const game = parsePgn(fs.readFileSync(process.argv[2], 'utf8'))[0];
-const h = game.headers;
-const [base, inc] = (h.get('TimeControl') ?? '180+0').split('+').map(Number);
+const pgnPath = process.argv[2];
+const lichessJsonPath = process.argv[3];
 
-// Detect which side Leela plays. Explicit argv[3] wins.
-// Otherwise check White header first, then Black.
+if (!pgnPath || !lichessJsonPath) {
+  throw new Error(
+    'Usage: node build-timeline.mjs <game.pgn> <lichess-game.json> [white|black]'
+  );
+}
+
+const game = parsePgn(fs.readFileSync(pgnPath, 'utf8'))[0];
+if (!game) throw new Error('Could not parse PGN.');
+
+const h = game.headers;
+const lichessGame = JSON.parse(
+  fs.readFileSync(lichessJsonPath, 'utf8')
+);
+
+const base = Number(lichessGame.clock?.initial);
+const inc = Number(lichessGame.clock?.increment);
+
+if (!Number.isFinite(base) || !Number.isFinite(inc)) {
+  throw new Error('Lichess JSON is missing valid clock.initial or clock.increment.');
+}
+
+const pgnNodes = [...game.moves.mainline()];
+const pgnMoveText = pgnNodes.map(node => node.san).join(' ');
+const apiMoveText = String(lichessGame.moves ?? '').trim();
+
+if (!apiMoveText || apiMoveText !== pgnMoveText) {
+  throw new Error(
+    'The Lichess JSON moves do not exactly match the supplied PGN.'
+  );
+}
+
+if (Number(lichessGame.turns) !== pgnNodes.length) {
+  throw new Error('Lichess JSON turn count does not match the PGN.');
+}
+
+for (const color of ['white', 'black']) {
+  const times = lichessGame.players?.[color]?.moveCentis;
+
+  if (
+    !Array.isArray(times) ||
+    times.some(value => !Number.isInteger(value) || value < 0)
+  ) {
+    throw new Error(`Missing or invalid ${color}.moveCentis in Lichess JSON.`);
+  }
+}
+
+// Detect which side Leela plays. Explicit argv[4] wins.
 const isLeelaW = /leela/i.test(h.get('White') ?? '');
 const isLeelaB = /leela/i.test(h.get('Black') ?? '');
-const playerColor = process.argv[3]
+
+const playerColor = process.argv[4]
   ?? (isLeelaW ? 'white' : isLeelaB ? 'black' : 'white');
+
 const liveTiming = isLeelaW || isLeelaB;
+
 const side = c => ({
   color: c,
   username: h.get(c === 'white' ? 'White' : 'Black') ?? c,
@@ -55,12 +102,49 @@ const possibleMoves = pos.turn === playerColor
 
 const clocks = { white: base, black: base };
 const plies = [];
+const moveOrdinal = { white: 0, black: 0 };
+let timelineMs = 0;
 let ply = 0, lastMover = null;
 
-for (const node of game.moves.mainline()) {
+for (const node of pgnNodes) {
   const move = parseSan(pos, node.san);
   if (!move) throw new Error(`Illegal SAN ${node.san} at ply ${ply + 1}`);
   const mover = pos.turn;
+	// The API arrays are indexed separately for each player.
+	// Values are centiseconds, so multiply by 10 for milliseconds.
+	const ordinal = moveOrdinal[mover]++;
+	const moveCentis = lichessGame.players[mover].moveCentis[ordinal];
+
+	if (!Number.isInteger(moveCentis) || moveCentis < 0) {
+  	throw new Error(
+    	`Missing ${mover} move-time entry at move ${ordinal + 1}.`
+  	);
+	}
+
+	const moveDurationMs = moveCentis * 10;
+
+	// The first game move has no preceding clock sample.
+	// Preserve the existing 2-second visual lead-in, but never charge
+	// it to the game clock. All subsequent durations come from the API.
+	const replayDurationMs =
+  	ply === 0 && moveDurationMs === 0
+    	? FIRST_MOVE_PAUSE * 1000
+    	: moveDurationMs;
+
+	const moveStartMs = timelineMs;
+	const moveAtMs = moveStartMs + replayDurationMs;
+
+	const interactionWindowMs =
+  	replayDurationMs > 1000
+    	? 1000
+    	: replayDurationMs > 0
+      ? replayDurationMs
+      : 30;
+
+	const pauseAtMs =
+  	moveStartMs + Math.max(0, replayDurationMs - interactionWindowMs);
+
+	timelineMs = moveAtMs;
   const extra = {};
   let uci = makeUci(move);
 
@@ -92,7 +176,6 @@ for (const node of game.moves.mainline()) {
 	let timeTaken = FIRST_MOVE_PAUSE;
 
 	// Actual game-clock deduction, separate from replay timing.
-	let clockElapsed = 0;
 
 	if (newClock !== undefined) {
   	if (!isFirstGameMove) {
@@ -102,8 +185,15 @@ for (const node of game.moves.mainline()) {
     );
 
     timeTaken = Math.max(MIN_DELAY, rawTimeTaken);
-    clockElapsed = rawTimeTaken;
   }
+
+	// Actual game-clock deduction always comes from Lichess JSON.
+	const clockElapsed = moveDurationMs / 1000;
+
+	if (liveTiming) {
+  	rawTimeTaken = moveDurationMs / 1000;
+  	timeTaken = Math.max(MIN_DELAY, rawTimeTaken);
+	}
 
   	// Retain the PGN snapshot as the baseline for this player's
   	// next move, even when the first move is exempted.
@@ -119,9 +209,49 @@ for (const node of game.moves.mainline()) {
 		fullFen: makeFen(pos.toSetup()),	
     dests: mover === playerColor ? undefined : destsOf(pos),
     clock: { white: clocks.white, black: clocks.black },
-    clockElapsed, timeTaken, rawTimeTaken, ...extra,
+    clockElapsed,
+		timeTaken,
+		rawTimeTaken,
+		moveDurationMs,
+		moveStartMs,
+		moveAtMs,
+		pauseAtMs,
+		interactionWindowMs,
+		...extra,
   });
 }
+
+const terminalColor = lichessGame.color;
+
+let terminalThinkMs = 0;
+
+if (lichessGame.status === 'resign') {
+  if (!['white', 'black'].includes(terminalColor)) {
+    throw new Error('Resignation game has no valid terminal side-to-move.');
+  }
+
+  if (terminalColor !== pos.turn) {
+    throw new Error(
+      `Terminal color mismatch: API says ${terminalColor}, PGN position says ${pos.turn}.`
+    );
+  }
+
+  // The next array entry after that player's actual moves is
+  // the additional terminal thinking interval.
+  const terminalIndex = moveOrdinal[terminalColor];
+  const terminalTimes =
+    lichessGame.players[terminalColor].moveCentis;
+
+  if (terminalTimes.length <= terminalIndex) {
+    throw new Error(
+      `Missing terminal thinking-time entry for ${terminalColor}.`
+    );
+  }
+
+  terminalThinkMs = terminalTimes[terminalIndex] * 10;
+}
+
+const terminalAtMs = timelineMs + terminalThinkMs;
 
 const result = h.get('Result'), term = h.get('Termination') ?? '';
 const winner = result === '1-0' ? 'white' : result === '0-1' ? 'black' : undefined;
@@ -151,6 +281,9 @@ fs.writeFileSync('public/timeline.json', JSON.stringify({
     white: h.get('White'),
     black: h.get('Black'),
     setup: `${base / 60}+${inc} • Casual • Blitz`,
+		terminalColor: lichessGame.status === 'resign' ? terminalColor: null,
+		terminalThinkMs,
+		terminalAtMs: end ? terminalAtMs : null,
   },
   plies,
 }));
@@ -218,7 +351,7 @@ for (const p of plies) {
         clock: Math.round(moverClock),
     });
     sidelines.push([]);
-    moveCentis.push(Math.round(p.timeTaken * 100));
+    moveCentis.push(Math.round(p.moveDurationMs / 10));
 }
 
 const finalPly = plies[plies.length - 1];
