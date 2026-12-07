@@ -462,8 +462,23 @@
       },
 
 			startRecording() {
+				recordTermination() {
+  				if (
+    				!this.active ||
+    				!this.recording ||
+    				!recorder.recording ||
+    				Number.isFinite(this.terminalAudioTime)
+  				) return;
+
+  				this.terminalAudioTime = Number(audio.currentTime.toFixed(3));
+
+  				console.log(
+    				`[Leela timing] recorded terminal time: ${this.terminalAudioTime.toFixed(3)}s`
+  				);
+			},
 				if (!this.active || replayBootPending || replay.running) return;
 	
+				this.terminalAudioTime = null;
  				this.recording = true;
 
 			  if (this.current?.phase === 'ready') {
@@ -773,6 +788,7 @@
       }
 
       const eventsToSave = recorder.events.slice();
+			const terminalAudioTime = leelaTimingController.terminalAudioTime;
       if (!eventsToSave.length) return;
 
       recorder.saving = true;
@@ -797,6 +813,7 @@
         const contents = JSON.stringify({
           version: 1,
           events: eventsToSave
+					terminalAudioTime
         });
 
         writable = await handle.createWritable();
@@ -842,7 +859,7 @@
       running: false,
       index: 0,
       rafHandle: null,
-			waitForGameEnd: false,
+			terminalAudioTime: null,
     };
 
     // ── NEW: isTrusted override ──────────────────────────────────
@@ -1103,11 +1120,16 @@
       const events = replay.events;
       const now = audio.currentTime;
       const due = [];
+			const terminalTime = replay.terminalAudioTime;
+			const hasTerminalTime = Number.isFinite(terminalTime);
 
+			const dispatchTime = hasTerminalTime
+			  ? Math.min(now, terminalTime)
+			  : now;
       // Collect events whose audio timestamps have arrived.
       while (
         replay.index < events.length &&
-        events[replay.index].audioTime <= now
+        events[replay.index].audioTime <= dispatchTime
       ) {
         due.push({
           event: events[replay.index],
@@ -1143,17 +1165,26 @@
         dispatchRecordedEvent(item.event);
       }
 
-      if (replay.index >= events.length) {
- 			 if (replay.waitForGameEnd && !window.__studioGameEnded) {
-    			// All physical interactions are replayed, but the narration
-    			// must continue through the opponent's terminal thinking time.
-    			replay.rafHandle = requestAnimationFrame(replayTick);
-    			return;
-  			}
+			// A recorded terminal timestamp is the authoritative replay boundary.
+			if (hasTerminalTime && now >= terminalTime) {
+			  console.log(
+			    `[replay] recorded terminal time reached: ${terminalTime.toFixed(3)}s`
+			  );
+			  stopReplay();
+			  return;
+			}
 
-  			console.log('[replay] all events dispatched and game ended');
-  			stopReplay();
-  			return;
+			// All interactions may finish before the game itself terminates.
+			// Keep the narration running until the recorded terminal timestamp.
+			if (replay.index >= events.length) {
+			  if (hasTerminalTime) {
+			    replay.rafHandle = requestAnimationFrame(replayTick);
+			    return;
+			  }
+
+			  console.log('[replay] all events dispatched; no terminal marker');
+			  stopReplay();
+			  return;
 			}
 
       replay.rafHandle = requestAnimationFrame(replayTick);
@@ -1171,8 +1202,6 @@
       audio.currentTime = 0;
       replay.index = 0;
 			if (recorder.recording) { console.warn('[replay] stop recording first (R)'); return; }
-			replay.waitForGameEnd = !!window.__studioHasTerminalEvent;
-			window.__studioGameEnded = false;
       replay.running = true;
       console.log(`[replay] preparing: ${replay.events.length} events`);
 
@@ -1196,7 +1225,6 @@
     function stopReplay() {
       if (!replay.running) return;
       replay.running = false;
-			replay.waitForGameEnd = false;
       if (replay.rafHandle) cancelAnimationFrame(replay.rafHandle);
       replay.rafHandle = null;
       audio.pause();
@@ -1262,9 +1290,14 @@
         // Temporarily carry the events through the full Studio reload.
         // The JSON file remains the permanent source of the recording.
         sessionStorage.setItem(
-          REPLAY_EVENTS_KEY,
-          JSON.stringify(recordingData.events)
-        );
+  				REPLAY_EVENTS_KEY,
+  				JSON.stringify({
+    				events: recordingData.events,
+    				terminalAudioTime: Number.isFinite(recordingData.terminalAudioTime)
+      				? recordingData.terminalAudioTime
+      				: null
+  				})
+				);
 
         console.log(
           `[replay] loaded ${recordingData.events.length} events from ${handle.name}`
@@ -1289,13 +1322,24 @@
       if (raw === null) return;
 
       try {
-        const events = JSON.parse(raw);
+				const pending = JSON.parse(raw);
 
-        if (!Array.isArray(events) || !events.length) {
-          throw new Error('The pending replay data is empty or invalid.');
-        }
+				const events = Array.isArray(pending)
+  				? pending
+  				: pending?.events;
 
-        replay.events = events;
+				const terminalAudioTime = Array.isArray(pending)
+  				? null
+  				: pending?.terminalAudioTime;
+
+				if (!Array.isArray(events) || !events.length) {
+  				throw new Error('The pending replay data is empty or invalid.');
+				}
+
+				replay.events = events;
+				replay.terminalAudioTime = Number.isFinite(terminalAudioTime)
+  				? terminalAudioTime
+  				: null;
         sessionStorage.removeItem(REPLAY_EVENTS_KEY);
 
         console.log(`[replay] restored ${events.length} events after shell reload`);
