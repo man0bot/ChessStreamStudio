@@ -207,7 +207,7 @@ _afterPly(lastPly) {
             this._receive({ t: 'endData', d: endData });
 
             if (this.meta.liveTiming) {
-                window.parent.__studioGameEnded = true;
+                window.parent?.leelaTimingController?.recordTermination();
             }
         };
 
