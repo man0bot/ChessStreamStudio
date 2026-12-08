@@ -202,10 +202,11 @@ for (const node of pgnNodes) {
 	}	
 
   pos.play(move);
+  const check = pos.isCheck();
   ply++; lastMover = mover;
 
   plies.push({
-    ply, mover, uci, san: node.san,
+    ply, mover, uci, san: node.san, check,
     fen: makeFen(pos.toSetup()).split(' ')[0],
 		fullFen: makeFen(pos.toSetup()),	
     dests: mover === playerColor ? undefined : destsOf(pos),
