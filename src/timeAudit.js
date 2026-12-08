@@ -396,18 +396,32 @@
         .filter(ply => !observed.has(Number(ply)))
         .sort((a, b) => a - b);
 
+      const clockDeltaMs = (left, right) => {
+        if (!left || !right) return null;
+        return {
+          white: round((left.white - right.white) * 1000, 1),
+          black: round((left.black - right.black) * 1000, 1),
+        };
+      };
+
       const moveRows = moves.map(move => {
         const errorMs =
           isFiniteNumber(move.actualAudioTime) &&
           isFiniteNumber(move.expectedAudioTime)
             ? (move.actualAudioTime - move.expectedAudioTime) * 1000
             : null;
-        const clockErrorMs = move.actualClock && move.expectedClock
-          ? {
-              white: round((move.actualClock.white - move.expectedClock.white) * 1000, 1),
-              black: round((move.actualClock.black - move.expectedClock.black) * 1000, 1),
-            }
-          : null;
+        const expectedVsInternal = clockDeltaMs(
+          move.expectedClock,
+          move.wireClock
+        );
+        const internalVsDisplayed = clockDeltaMs(
+          move.wireClock,
+          move.actualClock
+        );
+        const expectedVsDisplayed = clockDeltaMs(
+          move.expectedClock,
+          move.actualClock
+        );
 
         return {
           ply: move.ply,
@@ -419,7 +433,13 @@
             : null,
           timingErrorMs: errorMs == null ? null : round(errorMs, 2),
           timingBasis: move.timingBasis,
-          clockDifferenceMs: clockErrorMs,
+          // Keep the original field as an alias for expected vs displayed.
+          clockDifferenceMs: expectedVsDisplayed,
+          clockComparisonsMs: {
+            expectedVsInternal,
+            internalVsDisplayed,
+            expectedVsDisplayed,
+          },
         };
       });
 
@@ -434,10 +454,33 @@
       }
 
       const clockErrors = [];
+      const clockComparisonValues = {
+        expectedVsInternal: [],
+        internalVsDisplayed: [],
+        expectedVsDisplayed: [],
+      };
       for (const row of moveRows) {
-        if (!row.clockDifferenceMs) continue;
-        clockErrors.push(row.clockDifferenceMs.white, row.clockDifferenceMs.black);
+        if (row.clockDifferenceMs) {
+          clockErrors.push(
+            row.clockDifferenceMs.white,
+            row.clockDifferenceMs.black
+          );
+        }
+        for (const name of Object.keys(clockComparisonValues)) {
+          const comparison = row.clockComparisonsMs?.[name];
+          if (!comparison) continue;
+          clockComparisonValues[name].push(
+            comparison.white,
+            comparison.black
+          );
+        }
       }
+      const clockComparisonsMs = Object.fromEntries(
+        Object.entries(clockComparisonValues).map(([name, values]) => [
+          name,
+          this._compactMetric(values),
+        ])
+      );
 
       const opponentMoves = moves.filter(move => move.source === 'opponent');
       const leelaMoves = moves.filter(move => move.source === 'leela');
@@ -484,6 +527,7 @@
           timingErrorMs: this._compactMetric(timingValues),
           timingErrorByMoverMs: timingByMover,
           clockDifferenceMs: this._compactMetric(clockErrors),
+          clockComparisonsMs,
           rows: moveRows,
         },
         schedulerLatenessMs: this._compactMetric(
