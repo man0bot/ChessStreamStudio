@@ -382,7 +382,7 @@ _emit(p, fromOpponent, clientData = null, scheduleTiming = null) {
     // Passive timing observation after Lichess has received the move.
     if (this.meta.liveTiming) {
         try {
-            const audioTime = receiveCompletedAudioTime;
+            const audioTime = readAudioTime();
             const whiteDisplayed = this._readDisplayedClock('white');
             const blackDisplayed = this._readDisplayedClock('black');
             const displayedClock =
@@ -396,7 +396,7 @@ _emit(p, fromOpponent, clientData = null, scheduleTiming = null) {
             parent.timeAudit?.recordMove(p, {
                 fromOpponent: !!fromOpponent,
                 audioTime,
-                wallTime: receiveCompletedWallTime,
+                wallTime: readWallTime(),
                 scheduler: scheduleTiming
                     ? {
                         targetAudioTime: scheduleTiming.targetAudioTime,
