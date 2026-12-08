@@ -225,6 +225,13 @@
           windowMs: Number(interaction.windowMs),
           interactionEndRealTime: Number(interaction.interactionEndRealTime),
           interactionDurationMs: Number(interaction.interactionDurationMs),
+          pauseDispatchAudioTime: optionalNumber(interaction.pauseDispatchAudioTime),
+          pauseDispatchLatenessMs: optionalNumber(interaction.pauseDispatchLatenessMs),
+          audioAdvancedTo: optionalNumber(interaction.audioAdvancedTo),
+          audioAdvanceDeltaMs: optionalNumber(interaction.audioAdvanceDeltaMs),
+          audioAdvanceError: interaction.audioAdvanceError == null
+            ? null
+            : String(interaction.audioAdvanceError),
         };
 
         if (this._applyInteractionTime(move)) {
@@ -418,6 +425,11 @@
           white_clock_error_ms: whiteClockError == null ? '' : round(whiteClockError, 1),
           black_clock_error_ms: blackClockError == null ? '' : round(blackClockError, 1),
           timestamp_basis: move.timingBasis,
+          pause_dispatch_audio_s: move.interaction?.pauseDispatchAudioTime ?? '',
+          pause_dispatch_lateness_ms: move.interaction?.pauseDispatchLatenessMs ?? '',
+          audio_advanced_to_s: move.interaction?.audioAdvancedTo ?? '',
+          audio_advance_delta_ms: move.interaction?.audioAdvanceDeltaMs ?? '',
+          audio_advance_error: move.interaction?.audioAdvanceError ?? '',
         };
       });
 
@@ -442,6 +454,12 @@
       const receiveProcessingStats = metric(
         snapshot.moves
           .map(move => move.receiveProcessingMs)
+          .filter(isFiniteNumber)
+      );
+      const pauseDispatchLatenessStats = metric(
+        snapshot.moves
+          .filter(move => move.source === 'leela')
+          .map(move => move.interaction?.pauseDispatchLatenessMs)
           .filter(isFiniteNumber)
       );
       const sideStats = {};
@@ -480,6 +498,13 @@
         median: receiveProcessingStats.medianAbs == null ? null : round(receiveProcessingStats.medianAbs, 2),
         p95: receiveProcessingStats.p95Abs == null ? null : round(receiveProcessingStats.p95Abs, 2),
         max: receiveProcessingStats.maxAbs == null ? null : round(receiveProcessingStats.maxAbs, 2),
+      });
+      console.log('Leela pause deadline-to-dispatch lateness (milliseconds):', {
+        samples: pauseDispatchLatenessStats.count,
+        mean: pauseDispatchLatenessStats.mean == null ? null : round(pauseDispatchLatenessStats.mean, 2),
+        median: pauseDispatchLatenessStats.medianAbs == null ? null : round(pauseDispatchLatenessStats.medianAbs, 2),
+        p95: pauseDispatchLatenessStats.p95Abs == null ? null : round(pauseDispatchLatenessStats.p95Abs, 2),
+        max: pauseDispatchLatenessStats.maxAbs == null ? null : round(pauseDispatchLatenessStats.maxAbs, 2),
       });
       console.log('Displayed clock difference statistics (milliseconds):', {
         samples: clockStats.count,
