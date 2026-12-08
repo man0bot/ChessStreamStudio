@@ -327,6 +327,7 @@ _emit(p, fromOpponent, clientData = null, scheduleTiming = null) {
         san: p.san,
         fen: p.fen,
         ply: p.ply,
+        check: !!p.check,
     };
 
     for (const k of ['castle', 'enpassant', 'promotion']) {
