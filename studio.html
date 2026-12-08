@@ -1192,10 +1192,10 @@ getAuditInteraction(ply) {
       try {
         const W = iframe.contentWindow;
         const D = iframe.contentDocument;
-        if (!W || !D) return;
+        if (!W || !D) return false;
 
         const el = D.elementFromPoint(evt.x, evt.y) || D.body;
-        if (!el) return;
+        if (!el) return false;
 				
 				if (evt.type === 'pointermove' || evt.type === 'mousemove') {
           installStudioHoverCss(D);
@@ -1243,8 +1243,10 @@ getAuditInteraction(ply) {
 
         ev.__synthetic = true;
         target.dispatchEvent(ev);
+        return true;
       } catch (err) {
         console.warn('[replay] dispatch failed:', evt.type, err.message);
+        return false;
       }
     }    
 
@@ -1350,10 +1352,36 @@ getAuditInteraction(ply) {
           (type === 'pointermove' || type === 'mousemove') &&
           lastMove.get(type) !== item.index
         ) {
+          window.timeAudit?.recordReplayEvent({
+            eventIndex: item.index,
+            type,
+            intendedAudioTime: replayEventAudioTime(item.event),
+            observedAudioTime: audio.currentTime,
+            dispatched: false,
+            reason: 'coalesced',
+          });
           continue;
         }
 
-        dispatchRecordedEvent(item.event);
+        // Capture the event's actual dispatch boundary, not merely the
+        // scheduler wake that caused this batch to be processed.
+        const dispatchAudioTime = audio.currentTime;
+        const dispatchWallTime = performance.now();
+        const dispatchSucceeded = dispatchRecordedEvent(item.event);
+        const dispatchCompletedWallTime = performance.now();
+
+        window.timeAudit?.recordReplayEvent({
+          eventIndex: item.index,
+          type,
+          intendedAudioTime: replayEventAudioTime(item.event),
+          observedAudioTime: dispatchAudioTime,
+          dispatchAudioTime,
+          dispatchWallTime,
+          dispatchCompletedWallTime,
+          dispatchDurationMs: dispatchCompletedWallTime - dispatchWallTime,
+          dispatched: true,
+          dispatchSucceeded,
+        });
       }
     }
 
