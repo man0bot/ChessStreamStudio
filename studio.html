@@ -466,11 +466,18 @@
       },
 
       cancelSchedule() {
-        if (this.raf) cancelAnimationFrame(this.raf);
+        if (!this.raf) return;
+
+        if (this.raf.scheduler === 'master-timeline') {
+          window.masterScheduler?.cancel(this.raf);
+        } else {
+          cancelAnimationFrame(this.raf);
+        }
+
         this.raf = 0;
       },
-			
-			hasPremove() {
+
+      hasPremove() {
   			try {
 			    const board = iframe.contentDocument?.querySelector('.cg-wrap');
 			    if (!board) return false;
@@ -595,32 +602,66 @@ getAuditInteraction(ply) {
     		turn.pauseAt = turn.pauseAtMs / 1000;
     		turn.phase = 'scheduled';
 
-    		const check = () => {
-        		if (
-            		!this.recording ||
-            		replayBootPending ||
-            		replay.running ||
-            		!this.active ||
-            		this.current !== turn ||
-            		turn.submitted
-        		) {
-            		return;
-        		}
+    		const dispatchPause = timing => {
+          this.raf = 0;
 
-        		// Wait for the precomputed absolute narration timestamp.
-        		if (audio.paused || audio.currentTime < turn.pauseAt) {
-            		this.raf = requestAnimationFrame(check);
-            		return;
-        		}
+          if (
+            !this.recording ||
+            replayBootPending ||
+            replay.running ||
+            !this.active ||
+            this.current !== turn ||
+            turn.submitted ||
+            audio.paused
+          ) {
+            return;
+          }
 
-        		this.raf = 0;
-        		this.startPause(turn);
-    		};
+          this.startPause(turn, timing);
+        };
 
-    		this.raf = requestAnimationFrame(check);
+        const scheduler = window.masterScheduler;
+        if (scheduler && typeof scheduler.scheduleAt === 'function') {
+          this.raf = scheduler.scheduleAt(
+            turn.pauseAtMs,
+            dispatchPause,
+            { source: 'LeelaPause' }
+          );
+          return;
+        }
+
+        // Compatibility fallback for pages without the Studio scheduler.
+        const check = () => {
+          if (
+            !this.recording ||
+            replayBootPending ||
+            replay.running ||
+            !this.active ||
+            this.current !== turn ||
+            turn.submitted
+          ) {
+            return;
+          }
+
+          if (audio.paused || audio.currentTime < turn.pauseAt) {
+            this.raf = requestAnimationFrame(check);
+            return;
+          }
+
+          this.raf = 0;
+          dispatchPause({
+            targetAudioTime: turn.pauseAt,
+            dispatchAudioTime: audio.currentTime,
+            dispatchWallTime: performance.now(),
+            latenessMs: Math.max(0, (audio.currentTime - turn.pauseAt) * 1000),
+            source: 'legacy-raf-fallback',
+          });
+        };
+
+        this.raf = requestAnimationFrame(check);
 		},
 
-      startPause(turn) {
+      startPause(turn, scheduleTiming = null) {
 
         if (audio.paused) return;
 
@@ -629,20 +670,42 @@ getAuditInteraction(ply) {
         turn.audioStart = audio.currentTime;
         turn.eventStartIndex = recorder.events.length;
         turn.wasPlaying = !audio.paused;
+
+        // Reserve the interaction's audio window immediately when pausing.
+        // Finishing the move only resumes narration; it does not seek later.
+        audio.pause();
+        const pausedAudioTime = Number(audio.currentTime);
+        const targetAudioTime = turn.pauseAt + (turn.windowMs / 1000);
+        const advanceToAudioTime = Math.max(pausedAudioTime, targetAudioTime);
+        let audioAdvanceError = null;
+
+        if (advanceToAudioTime > pausedAudioTime) {
+          try {
+            audio.currentTime = advanceToAudioTime;
+          } catch (error) {
+            audioAdvanceError = error?.message || String(error);
+            console.warn('[Leela timing] could not advance narration at pause:', error);
+          }
+        }
+
         turn.auditInteraction = {
           ply: turn.ply,
           pauseRealTime: turn.pauseRealTime,
           audioStart: turn.audioStart,
           scheduledPauseAudioTime: turn.pauseAt,
           windowMs: turn.windowMs,
+          pauseDispatchAudioTime: scheduleTiming?.dispatchAudioTime ?? null,
+          pauseDispatchLatenessMs: scheduleTiming?.latenessMs ?? null,
+          audioAdvancedTo: advanceToAudioTime,
+          audioAdvanceDeltaMs: Math.max(0, (advanceToAudioTime - pausedAudioTime) * 1000),
+          audioAdvanceError,
         };
 
         console.log(
           `[Leela timing] paused for ply ${turn.ply}; ` +
-          `${turn.windowMs}ms interaction window`
+          `${turn.windowMs}ms interaction window; narration advanced to ` +
+          `${advanceToAudioTime.toFixed(3)}s`
         );
-
-        audio.pause();
       },
 
       beginInput(kind) {
