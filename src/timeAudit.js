@@ -396,11 +396,12 @@
         .filter(ply => !observed.has(Number(ply)))
         .sort((a, b) => a - b);
 
-      const clockDeltaMs = (left, right) => {
-        if (!left || !right) return null;
+      // Signed differences consistently use observed minus baseline.
+      const clockDeltaMs = (baseline, observed) => {
+        if (!baseline || !observed) return null;
         return {
-          white: round((left.white - right.white) * 1000, 1),
-          black: round((left.black - right.black) * 1000, 1),
+          white: round((observed.white - baseline.white) * 1000, 1),
+          black: round((observed.black - baseline.black) * 1000, 1),
         };
       };
 
