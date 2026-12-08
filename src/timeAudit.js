@@ -7,6 +7,11 @@
     const scale = 10 ** places;
     return Math.round(value * scale) / scale;
   };
+  const optionalNumber = (value) => {
+    if (value === null || value === undefined || value === '') return null;
+    const number = Number(value);
+    return isFiniteNumber(number) ? number : null;
+  };
 
   function metric(values) {
     const clean = values.filter(isFiniteNumber).sort((a, b) => a - b);
@@ -169,6 +174,9 @@
       const audioTime = Number(observation.audioTime);
       const interaction =
         observation.interaction || this.interactionWindows.get(plyNumber) || null;
+      const scheduler = observation.scheduler || null;
+      const socketSubmitWallTime = optionalNumber(observation.socketSubmitWallTime);
+      const receiveCompletedWallTime = optionalNumber(observation.receiveCompletedWallTime);
       const move = {
         ply: plyNumber,
         mover: reference.mover,
@@ -179,6 +187,18 @@
         actualAudioTime: isFiniteNumber(audioTime) ? audioTime : null,
         rawAudioTime: isFiniteNumber(audioTime) ? audioTime : null,
         observedWallTime: isFiniteNumber(wallTime) ? wallTime : null,
+        scheduledAudioTime: optionalNumber(scheduler?.targetAudioTime),
+        schedulerDispatchAudioTime: optionalNumber(scheduler?.dispatchAudioTime),
+        schedulerDispatchWallTime: optionalNumber(scheduler?.dispatchWallTime),
+        schedulerLatenessMs: optionalNumber(scheduler?.latenessMs),
+        socketSubmitAudioTime: optionalNumber(observation.socketSubmitAudioTime),
+        socketSubmitWallTime,
+        receiveCompletedAudioTime: optionalNumber(observation.receiveCompletedAudioTime),
+        receiveCompletedWallTime,
+        receiveProcessingMs:
+          socketSubmitWallTime !== null && receiveCompletedWallTime !== null
+            ? receiveCompletedWallTime - socketSubmitWallTime
+            : null,
         timingBasis: 'direct-audio-clock',
         expectedClock: { ...reference.expectedClock },
         actualClock: copyClock(observation.clock),
@@ -375,6 +395,16 @@
           actual_s: move.actualAudioTime,
           raw_audio_s: move.rawAudioTime,
           observed_wall_ms: move.observedWallTime,
+          scheduled_s: move.scheduledAudioTime ?? '',
+          scheduler_dispatch_s: move.schedulerDispatchAudioTime ?? '',
+          scheduler_late_ms: move.schedulerLatenessMs == null
+            ? ''
+            : round(move.schedulerLatenessMs, 2),
+          socket_submit_s: move.socketSubmitAudioTime ?? '',
+          receive_complete_s: move.receiveCompletedAudioTime ?? '',
+          receive_processing_ms: move.receiveProcessingMs == null
+            ? ''
+            : round(move.receiveProcessingMs, 2),
           error_ms: errorMs == null ? 'pending' : round(errorMs, 1),
           expected_white_s: move.expectedClock.white,
           displayed_white_s: move.actualClock?.white ?? '',
@@ -403,6 +433,17 @@
 
       const timingStats = metric(timingErrors);
       const clockStats = metric(clockErrors);
+      const schedulerLatenessStats = metric(
+        snapshot.moves
+          .filter(move => move.source === 'opponent')
+          .map(move => move.schedulerLatenessMs)
+          .filter(isFiniteNumber)
+      );
+      const receiveProcessingStats = metric(
+        snapshot.moves
+          .map(move => move.receiveProcessingMs)
+          .filter(isFiniteNumber)
+      );
       const sideStats = {};
 
       for (const side of ['white', 'black']) {
@@ -425,6 +466,20 @@
         medianAbsoluteError: timingStats.medianAbs == null ? null : round(timingStats.medianAbs, 1),
         maximumAbsoluteError: timingStats.maxAbs == null ? null : round(timingStats.maxAbs, 1),
         percentile95AbsoluteError: timingStats.p95Abs == null ? null : round(timingStats.p95Abs, 1),
+      });
+      console.log('Master scheduler deadline-to-dispatch lateness (milliseconds):', {
+        samples: schedulerLatenessStats.count,
+        mean: schedulerLatenessStats.mean == null ? null : round(schedulerLatenessStats.mean, 2),
+        median: schedulerLatenessStats.medianAbs == null ? null : round(schedulerLatenessStats.medianAbs, 2),
+        p95: schedulerLatenessStats.p95Abs == null ? null : round(schedulerLatenessStats.p95Abs, 2),
+        max: schedulerLatenessStats.maxAbs == null ? null : round(schedulerLatenessStats.maxAbs, 2),
+      });
+      console.log('FakeSocket-to-Lichess synchronous handoff duration (milliseconds):', {
+        samples: receiveProcessingStats.count,
+        mean: receiveProcessingStats.mean == null ? null : round(receiveProcessingStats.mean, 2),
+        median: receiveProcessingStats.medianAbs == null ? null : round(receiveProcessingStats.medianAbs, 2),
+        p95: receiveProcessingStats.p95Abs == null ? null : round(receiveProcessingStats.p95Abs, 2),
+        max: receiveProcessingStats.maxAbs == null ? null : round(receiveProcessingStats.maxAbs, 2),
       });
       console.log('Displayed clock difference statistics (milliseconds):', {
         samples: clockStats.count,
