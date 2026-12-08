@@ -1311,6 +1311,10 @@ getAuditInteraction(ply) {
       return { scheduler: 'replay-raf-fallback', id: rafId };
     }
 
+    // Small fixed lead compensates for the measured average replay
+    // dispatch lateness (~2.9 ms). Keep this isolated to replay inputs.
+    const REPLAY_EARLY_DISPATCH_MS = 2;
+
     function dispatchReplayDueEvents(limitAudioTime = audio.currentTime) {
       if (!replay.running) return;
 
@@ -1417,13 +1421,17 @@ getAuditInteraction(ply) {
         return;
       }
 
+      const earlyDispatchSeconds = REPLAY_EARLY_DISPATCH_MS / 1000;
       replay.scheduleHandle = scheduleReplayAt(
-        eventTime,
+        Math.max(0, eventTime - earlyDispatchSeconds),
         () => {
           replay.scheduleHandle = null;
           if (!replay.running) return;
 
-          dispatchReplayDueEvents(audio.currentTime);
+          // The scheduler wakes 2 ms early; include events whose original
+          // timestamps fall within that lead window. Audit still records the
+          // actual audio clock at each individual dispatch.
+          dispatchReplayDueEvents(audio.currentTime + earlyDispatchSeconds);
 
           if (!replay.running) return;
           if (
