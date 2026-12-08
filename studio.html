@@ -498,6 +498,7 @@
           moveMs,
 					pauseAtMs,
 					interactionWindowMs,
+          acceptanceTimeout: 0,
           phase: waitingForOpponent ? 'waiting-opponent' : 'ready',
           submitted: false,
           windowMs: 0,
@@ -747,6 +748,32 @@ getAuditInteraction(ply) {
           audioAdvanceError,
         };
 
+        // Safety timeout also covers the case where the user never releases
+        // the pointer or never starts an input after the pause.
+        clearTimeout(turn.acceptanceTimeout);
+        turn.acceptanceTimeout = setTimeout(() => {
+          if (
+            this.current !== turn ||
+            turn.submitted ||
+            turn.phase !== 'paused'
+          ) return;
+
+          console.warn(
+            `[Leela timing] move ${turn.ply} was not accepted within 60s; releasing narration`
+          );
+          if (!this.input || this.input.turn !== turn) {
+            this.input = {
+              active: true,
+              kind: 'timeout',
+              turn,
+              accepted: false,
+              released: true,
+              finishTimer: 0,
+            };
+          }
+          this.finishInput(true);
+        }, 60000);
+
         console.log(
           `[Leela timing] paused for ply ${turn.ply}; ` +
           `${turn.windowMs}ms interaction window; narration advanced to ` +
@@ -837,6 +864,8 @@ getAuditInteraction(ply) {
 
         const turn = interaction.turn;
         if (this.current !== turn || turn.submitted) return;
+        clearTimeout(turn.acceptanceTimeout);
+        turn.acceptanceTimeout = 0;
 
         if (turn.phase === 'paused') {
           const endRealTime = performance.now();
