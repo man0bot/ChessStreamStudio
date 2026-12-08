@@ -37,8 +37,7 @@ export class FakeSocket extends EventTarget {
 	}
 
 	load(data) {
-		if (this.timer) cancelAnimationFrame(this.timer);
-    this.timer = null;
+		this._cancelScheduledEvent();
 		this.meta = data.meta;
 		this.plies = data.plies;
 		this.i = 0;
@@ -132,18 +131,48 @@ export class FakeSocket extends EventTarget {
 		}, 0);
 	}
 
+_cancelScheduledEvent() {
+    if (!this.timer) return;
+
+    if (this.timer.scheduler === 'master-timeline') {
+        window.parent?.masterScheduler?.cancel(this.timer);
+    } else {
+        cancelAnimationFrame(this.timer);
+    }
+    this.timer = null;
+}
+
 _scheduleAt(audioTimeMs, callback) {
     const targetMs = Number(audioTimeMs);
-
     if (!Number.isFinite(targetMs)) {
         throw new Error(`Invalid absolute narration timestamp: ${audioTimeMs}`);
     }
 
-    if (this.timer) cancelAnimationFrame(this.timer);
+    this._cancelScheduledEvent();
+
+    const scheduler = window.parent?.masterScheduler;
+    if (scheduler && typeof scheduler.scheduleAt === 'function') {
+        this.timer = scheduler.scheduleAt(
+            targetMs,
+            timing => {
+                this.timer = null;
+                callback(timing);
+            },
+            { source: 'FakeSocket' }
+        );
+        return;
+    }
+
+    // Compatibility path for pages opened without the Studio shell.
+    if (!window.__warnedLegacyMoveScheduler) {
+        console.warn(
+            '[FakeSocket] Master scheduler unavailable; using legacy RAF timing fallback'
+        );
+        window.__warnedLegacyMoveScheduler = true;
+    }
 
     const check = () => {
         let currentTime;
-
         try {
             currentTime = window.parent
                 .document
@@ -159,9 +188,14 @@ _scheduleAt(audioTimeMs, callback) {
         }
 
         this.timer = null;
-        callback();
+        callback({
+            targetAudioTime: targetMs / 1000,
+            dispatchAudioTime: currentTime,
+            dispatchWallTime: window.parent?.performance?.now?.() ?? performance.now(),
+            latenessMs: Math.max(0, currentTime * 1000 - targetMs),
+            source: 'legacy-raf-fallback',
+        });
     };
-
     this.timer = requestAnimationFrame(check);
 }
 
@@ -173,7 +207,7 @@ _opponentMove(p) {
         if (this.plies[this.i] !== p) return;
         if (p.mover === this.meta.playerColor) return;
 
-        this._emit(p, true);
+        this._emit(p, true, null, timing);
         this.i++;
         this._afterPly(p);
     });
@@ -287,7 +321,7 @@ _readDisplayedClock(color) {
     }
 }
 
-_emit(p, fromOpponent) {
+_emit(p, fromOpponent, clientData = null, scheduleTiming = null) {
     const d = {
         uci: p.uci,
         san: p.san,
@@ -323,15 +357,32 @@ _emit(p, fromOpponent) {
             : { ...p.clock };
     }
 
+    const parent = window.parent;
+    const readAudioTime = () => {
+        const value = parent.document
+            ?.getElementById('narration')
+            ?.currentTime;
+        return Number.isFinite(value) ? value : null;
+    };
+    const readWallTime = () => {
+        const value = parent.performance?.now?.();
+        return Number.isFinite(value) ? value : null;
+    };
+
+    const socketSubmitAudioTime = this.meta.liveTiming ? readAudioTime() : null;
+    const socketSubmitWallTime = this.meta.liveTiming ? readWallTime() : null;
+
     this._receive({ t: 'move', v: p.ply, d });
 
-    // Passive timing observation after Lichess has received the accepted move.
+    // These bracket the synchronous FakeSocket -> Lichess message handoff;
+    // they do not claim to measure the later visual animation or painted frame.
+    const receiveCompletedAudioTime = this.meta.liveTiming ? readAudioTime() : null;
+    const receiveCompletedWallTime = this.meta.liveTiming ? readWallTime() : null;
+
+    // Passive timing observation after Lichess has received the move.
     if (this.meta.liveTiming) {
         try {
-            const parent = window.parent;
-            const audioTime = parent.document
-                ?.getElementById('narration')
-                ?.currentTime;
+            const audioTime = receiveCompletedAudioTime;
             const whiteDisplayed = this._readDisplayedClock('white');
             const blackDisplayed = this._readDisplayedClock('black');
             const displayedClock =
@@ -345,7 +396,20 @@ _emit(p, fromOpponent) {
             parent.timeAudit?.recordMove(p, {
                 fromOpponent: !!fromOpponent,
                 audioTime,
-                wallTime: parent.performance.now(),
+                wallTime: receiveCompletedWallTime,
+                scheduler: scheduleTiming
+                    ? {
+                        targetAudioTime: scheduleTiming.targetAudioTime,
+                        dispatchAudioTime: scheduleTiming.dispatchAudioTime,
+                        dispatchWallTime: scheduleTiming.dispatchWallTime,
+                        latenessMs: scheduleTiming.latenessMs,
+                        source: scheduleTiming.source,
+                    }
+                    : null,
+                socketSubmitAudioTime,
+                socketSubmitWallTime,
+                receiveCompletedAudioTime,
+                receiveCompletedWallTime,
                 clock: displayedClock,
                 displayedClockText: {
                     white: whiteDisplayed?.text ?? null,
