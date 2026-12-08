@@ -148,9 +148,43 @@
         startedAtAudioTime: this._audioTime(),
         startedAtWallTime: performance.now(),
         moves: new Map(),
+        replayEvents: [],
       };
 
       console.log('[TimeAudit] started', mode);
+      return true;
+    }
+
+    recordReplayEvent(observation = {}) {
+      if (!this.enabled || !this.run || this.run.mode !== 'replay') return false;
+
+      const intendedAudioTime = optionalNumber(observation.intendedAudioTime);
+      const dispatchAudioTime = optionalNumber(observation.dispatchAudioTime);
+      const latenessMs =
+        observation.dispatched === true &&
+        intendedAudioTime !== null &&
+        dispatchAudioTime !== null
+          ? (dispatchAudioTime - intendedAudioTime) * 1000
+          : null;
+
+      this.run.replayEvents.push({
+        eventIndex: Number.isInteger(Number(observation.eventIndex))
+          ? Number(observation.eventIndex)
+          : null,
+        type: String(observation.type || 'unknown'),
+        intendedAudioTime,
+        observedAudioTime: optionalNumber(observation.observedAudioTime),
+        dispatchAudioTime,
+        dispatchWallTime: optionalNumber(observation.dispatchWallTime),
+        dispatchCompletedWallTime: optionalNumber(observation.dispatchCompletedWallTime),
+        dispatchDurationMs: optionalNumber(observation.dispatchDurationMs),
+        latenessMs,
+        dispatched: observation.dispatched === true,
+        reason: observation.reason == null ? null : String(observation.reason),
+        dispatchSucceeded: observation.dispatchSucceeded == null
+          ? null
+          : observation.dispatchSucceeded === true,
+      });
       return true;
     }
 
@@ -322,6 +356,7 @@
         moves: [...run.moves.values()]
           .sort((a, b) => a.ply - b.ply)
           .map(move => cloneJson(move)),
+        replayEvents: (run.replayEvents || []).map(event => cloneJson(event)),
       };
 
       this.runs[mode] = snapshot;
@@ -344,6 +379,7 @@
               moves: [...this.run.moves.values()]
                 .sort((a, b) => a.ply - b.ply)
                 .map(move => cloneJson(move)),
+              replayEvents: (this.run.replayEvents || []).map(event => cloneJson(event)),
             }
           : this.runs[mode];
 
@@ -529,6 +565,53 @@
         },
       });
       console.table(rows);
+
+      if (snapshot.mode === 'replay') {
+        const eventGroups = new Map();
+        for (const event of snapshot.replayEvents || []) {
+          if (!eventGroups.has(event.type)) {
+            eventGroups.set(event.type, { count: 0, dispatched: 0, coalesced: 0, lateness: [] });
+          }
+          const group = eventGroups.get(event.type);
+          group.count++;
+          if (event.dispatched) {
+            group.dispatched++;
+            if (isFiniteNumber(event.latenessMs)) group.lateness.push(event.latenessMs);
+          } else if (event.reason === 'coalesced') {
+            group.coalesced++;
+          }
+        }
+
+        const eventSummary = [...eventGroups.entries()].map(([type, group]) => {
+          const stats = metric(group.lateness);
+          return {
+            type,
+            recordedEvents: group.count,
+            dispatched: group.dispatched,
+            coalesced: group.coalesced,
+            meanLatenessMs: stats.mean == null ? null : round(stats.mean, 2),
+            medianAbsLatenessMs: stats.medianAbs == null ? null : round(stats.medianAbs, 2),
+            p95AbsLatenessMs: stats.p95Abs == null ? null : round(stats.p95Abs, 2),
+            maxAbsLatenessMs: stats.maxAbs == null ? null : round(stats.maxAbs, 2),
+          };
+        });
+
+        const allEventLateness = (snapshot.replayEvents || [])
+          .filter(event => event.dispatched)
+          .map(event => event.latenessMs)
+          .filter(isFiniteNumber);
+        const eventStats = metric(allEventLateness);
+        console.log('Replay input-event dispatch timing (milliseconds):', {
+          recordedEvents: (snapshot.replayEvents || []).length,
+          dispatchedEvents: allEventLateness.length,
+          meanSignedLateness: eventStats.mean == null ? null : round(eventStats.mean, 2),
+          meanAbsoluteLateness: eventStats.mae == null ? null : round(eventStats.mae, 2),
+          medianAbsoluteLateness: eventStats.medianAbs == null ? null : round(eventStats.medianAbs, 2),
+          p95AbsoluteLateness: eventStats.p95Abs == null ? null : round(eventStats.p95Abs, 2),
+          maximumAbsoluteLateness: eventStats.maxAbs == null ? null : round(eventStats.maxAbs, 2),
+        });
+        console.table(eventSummary);
+      }
 
       if (missing.length) {
         console.warn('[TimeAudit] expected plies not observed:', missing);
