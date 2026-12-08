@@ -429,12 +429,11 @@
         // Leela has just moved. Prepare the next Leela move, but wait
         // for the opponent's move before scheduling its pause.
         if (lastMover === this.playerColor) {
+          // FakeSocket reports this ply only after Lichess submits and
+          // accepts the completed move, including any promotion choice.
           if (this.input?.active && this.input.turn === this.current) {
-            this.pendingAfterInput = {
-              move: nextLeelaMove,
-              opponentArrived: false,
-            };
-            return;
+            this.input.accepted = true;
+            this.finishInput();
           }
 
           this.prepare(nextLeelaMove, true);
@@ -562,17 +561,13 @@ getAuditInteraction(ply) {
     return false;
   }
 
-  turn.submitted = true;
-  turn.phase = 'submitted';
+  turn.phase = 'premove-queued';
   this.cancelSchedule();
 
-  if (this.input?.turn === turn) {
-    clearTimeout(this.input.finishTimer);
-    this.input = null;
-  }
-
+  // Keep the interaction open until FakeSocket reports the actual
+  // accepted Leela ply. The queued marker only tells us to skip the pause.
   console.log(
-    `[Leela timing] premove detected for ply ${turn.ply}; skipping pause`
+    `[Leela timing] premove queued for ply ${turn.ply}; skipping pause until submission`
   );
 
   return true;
@@ -776,6 +771,8 @@ getAuditInteraction(ply) {
           active: true,
           kind,
           turn: this.current,
+          accepted: false,
+          released: false,
           finishTimer: 0,
         };
       },
@@ -792,7 +789,10 @@ getAuditInteraction(ply) {
         }
 
         // Let pointerup, mouseup and the associated click finish first.
-        input.finishTimer = setTimeout(() => this.finishInput(), 0);
+        input.finishTimer = setTimeout(
+          () => this.waitForMoveAcceptance(input),
+          0
+        );
       },
 
       finishKeyboardSoon(e) {
@@ -802,13 +802,35 @@ getAuditInteraction(ply) {
         clearTimeout(input.finishTimer);
 
         const delay = e.key === 'Enter' ? 0 : 120;
-        input.finishTimer = setTimeout(() => this.finishInput(), delay);
+        input.finishTimer = setTimeout(
+          () => this.waitForMoveAcceptance(input),
+          delay
+        );
       },
 
-      finishInput() {
+      waitForMoveAcceptance(input) {
+        if (this.input !== input || !input?.active) return;
+        input.released = true;
+
+        if (input.accepted) {
+          this.finishInput();
+          return;
+        }
+
+        clearTimeout(input.finishTimer);
+        input.finishTimer = setTimeout(() => {
+          if (this.input !== input || input.accepted) return;
+          console.warn(
+            '[Leela timing] move ' + input.turn.ply + ' was not accepted within 30s; releasing narration'
+          );
+          this.finishInput(true);
+        }, 30000);
+      },
+
+      finishInput(force = false) {
 				if (!this.recording) return;
         const interaction = this.input;
-        if (!interaction) return;
+        if (!interaction || (!interaction.accepted && !force)) return;
 
         clearTimeout(interaction.finishTimer);
         this.input = null;
@@ -862,8 +884,14 @@ getAuditInteraction(ply) {
             }
           }
 
-          turn.submitted = true;
-          turn.phase = 'submitted';
+          if (interaction.accepted) {
+            turn.submitted = true;
+            turn.phase = 'submitted';
+          } else {
+            // Timeout is a fail-safe only: leave the ply available for
+            // another attempt, but do not keep narration paused forever.
+            turn.phase = 'ready';
+          }
 
           if (turn.wasPlaying && audio.paused) {
             const playPromise = audio.play();
