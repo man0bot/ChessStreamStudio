@@ -386,7 +386,189 @@
       return snapshot ? cloneJson(snapshot) : null;
     }
 
+    _summarizeRun(snapshot) {
+      if (!snapshot) return null;
+
+      const moves = snapshot.moves || [];
+      const expected = new Set(snapshot.expectedPlies || []);
+      const observed = new Set(moves.map(move => Number(move.ply)));
+      const missingPlies = [...expected]
+        .filter(ply => !observed.has(Number(ply)))
+        .sort((a, b) => a - b);
+
+      const moveRows = moves.map(move => {
+        const errorMs =
+          isFiniteNumber(move.actualAudioTime) &&
+          isFiniteNumber(move.expectedAudioTime)
+            ? (move.actualAudioTime - move.expectedAudioTime) * 1000
+            : null;
+        const clockErrorMs = move.actualClock && move.expectedClock
+          ? {
+              white: round((move.actualClock.white - move.expectedClock.white) * 1000, 1),
+              black: round((move.actualClock.black - move.expectedClock.black) * 1000, 1),
+            }
+          : null;
+
+        return {
+          ply: move.ply,
+          mover: move.mover,
+          move: move.san,
+          expectedAudioTime: round(move.expectedAudioTime, 3),
+          actualAudioTime: isFiniteNumber(move.actualAudioTime)
+            ? round(move.actualAudioTime, 3)
+            : null,
+          timingErrorMs: errorMs == null ? null : round(errorMs, 2),
+          timingBasis: move.timingBasis,
+          clockDifferenceMs: clockErrorMs,
+        };
+      });
+
+      const timingValues = moveRows
+        .map(row => row.timingErrorMs)
+        .filter(isFiniteNumber);
+      const timingByMover = {};
+      for (const mover of ['white', 'black']) {
+        timingByMover[mover] = this._compactMetric(
+          moveRows.filter(row => row.mover === mover).map(row => row.timingErrorMs)
+        );
+      }
+
+      const clockErrors = [];
+      for (const row of moveRows) {
+        if (!row.clockDifferenceMs) continue;
+        clockErrors.push(row.clockDifferenceMs.white, row.clockDifferenceMs.black);
+      }
+
+      const opponentMoves = moves.filter(move => move.source === 'opponent');
+      const leelaMoves = moves.filter(move => move.source === 'leela');
+      const replayEvents = snapshot.replayEvents || [];
+      const dispatchedEvents = replayEvents.filter(event => event.dispatched);
+      const eventTypes = new Map();
+
+      for (const event of replayEvents) {
+        if (!eventTypes.has(event.type)) eventTypes.set(event.type, []);
+        eventTypes.get(event.type).push(event);
+      }
+
+      const eventTypeSummary = [...eventTypes.entries()].map(([type, events]) => {
+        const dispatched = events.filter(event => event.dispatched);
+        const lateness = dispatched.map(event => event.latenessMs).filter(isFiniteNumber);
+        const duration = dispatched
+          .map(event => event.dispatchDurationMs)
+          .filter(isFiniteNumber);
+        return {
+          type,
+          recorded: events.length,
+          dispatched: dispatched.length,
+          coalesced: events.filter(event => event.reason === 'coalesced').length,
+          failed: dispatched.filter(event => event.dispatchSucceeded === false).length,
+          latenessMs: this._compactMetric(lateness),
+          dispatchDurationMs: this._compactMetric(duration),
+        };
+      }).sort((a, b) => a.type.localeCompare(b.type));
+
+      const dispatchDurations = dispatchedEvents
+        .map(event => event.dispatchDurationMs)
+        .filter(isFiniteNumber);
+      const eventLateness = dispatchedEvents
+        .map(event => event.latenessMs)
+        .filter(isFiniteNumber);
+
+      return {
+        mode: snapshot.mode,
+        finishReason: snapshot.finishReason || null,
+        moves: {
+          expected: expected.size,
+          observed: moves.length,
+          missingPlies,
+          timingErrorMs: this._compactMetric(timingValues),
+          timingErrorByMoverMs: timingByMover,
+          clockDifferenceMs: this._compactMetric(clockErrors),
+          rows: moveRows,
+        },
+        schedulerLatenessMs: this._compactMetric(
+          opponentMoves.map(move => move.schedulerLatenessMs)
+        ),
+        fakeSocketHandoffMs: this._compactMetric(
+          moves.map(move => move.receiveProcessingMs)
+        ),
+        leelaPauseDispatchLatenessMs: this._compactMetric(
+          leelaMoves.map(move => move.interaction?.pauseDispatchLatenessMs)
+        ),
+        replayEvents: snapshot.mode === 'replay' ? {
+          recorded: replayEvents.length,
+          dispatched: dispatchedEvents.length,
+          coalesced: replayEvents.filter(event => event.reason === 'coalesced').length,
+          failed: dispatchedEvents.filter(event => event.dispatchSucceeded === false).length,
+          skipped: replayEvents.filter(event =>
+            !event.dispatched && event.reason !== 'coalesced'
+          ).length,
+          latenessMs: this._compactMetric(eventLateness),
+          dispatchDurationMs: this._compactMetric(dispatchDurations),
+          byType: eventTypeSummary,
+        } : null,
+      };
+    }
+
+    _compactMetric(values) {
+      const stats = metric((values || []).filter(isFiniteNumber));
+      return {
+        samples: stats.count,
+        meanSigned: stats.mean == null ? null : round(stats.mean, 2),
+        meanAbsolute: stats.mae == null ? null : round(stats.mae, 2),
+        medianAbsolute: stats.medianAbs == null ? null : round(stats.medianAbs, 2),
+        p95Absolute: stats.p95Abs == null ? null : round(stats.p95Abs, 2),
+        maximumAbsolute: stats.maxAbs == null ? null : round(stats.maxAbs, 2),
+      };
+    }
+
+    _summarizeReplayComparison(replaySnapshot, recordingSnapshot) {
+      if (!replaySnapshot || !recordingSnapshot) return null;
+      const originalByPly = new Map(
+        (recordingSnapshot.moves || []).map(move => [Number(move.ply), move])
+      );
+      const rows = [];
+
+      for (const replayMove of replaySnapshot.moves || []) {
+        const original = originalByPly.get(Number(replayMove.ply));
+        if (
+          !original ||
+          !isFiniteNumber(original.actualAudioTime) ||
+          !isFiniteNumber(replayMove.actualAudioTime)
+        ) continue;
+
+        rows.push({
+          ply: replayMove.ply,
+          move: replayMove.san,
+          differenceMs: round(
+            (replayMove.actualAudioTime - original.actualAudioTime) * 1000,
+            2
+          ),
+        });
+      }
+
+      return {
+        differenceMs: this._compactMetric(rows.map(row => row.differenceMs)),
+        rows,
+      };
+    }
+
+    // Compact, calculated report intended for sharing and review.
     exportResults() {
+      const recording = this.recordingComparison || this.exportRun('recording');
+      const replay = this.exportRun('replay');
+      return cloneJson({
+        version: 2,
+        referencePlies: this.reference.size,
+        clock: this.meta?.clock || null,
+        recording: this._summarizeRun(recording),
+        replay: this._summarizeRun(replay),
+        replayComparedWithRecording: this._summarizeReplayComparison(replay, recording),
+      });
+    }
+
+    // Full raw observations remain available when low-level debugging is needed.
+    exportDetailedResults() {
       return cloneJson({
         reference: [...this.reference.values()],
         recording: this.recordingComparison || this.exportRun('recording'),
