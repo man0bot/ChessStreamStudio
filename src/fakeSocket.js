@@ -202,7 +202,7 @@ _scheduleAt(audioTimeMs, callback) {
 _opponentMove(p) {
     if (!p) return;
 
-    this._scheduleAt(p.moveAtMs, () => {
+    this._scheduleAt(p.moveAtMs, timing => {
         // Ignore a stale callback if the timeline has advanced.
         if (this.plies[this.i] !== p) return;
         if (p.mover === this.meta.playerColor) return;
