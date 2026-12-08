@@ -144,6 +144,7 @@
     const HANDLE_STORE_NAME = 'fileHandles';
     const HANDLE_KEY = 'recordedMoves';
     const REPLAY_EVENTS_KEY = 'chessstreamstudio.pendingReplayEvents.v1';
+    const PENDING_REPLAY_DB_KEY = 'pendingReplay';
 
     let recordedMovesHandle = null;
     let replayLoadInProgress = false;
@@ -204,6 +205,56 @@
         });
 
         recordedMovesHandle = handle;
+      } finally {
+        db.close();
+      }
+    }
+
+    // Keep large replay payloads in IndexedDB instead of sessionStorage.
+    // The existing object store is a key/value store, so no schema upgrade is needed.
+    async function storePendingReplay(data) {
+      const db = await openRecordingHandleDb();
+      try {
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(HANDLE_STORE_NAME, 'readwrite');
+          tx.objectStore(HANDLE_STORE_NAME).put(data, PENDING_REPLAY_DB_KEY);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+          tx.onabort = () => reject(tx.error || new Error('Pending replay save aborted'));
+        });
+      } finally {
+        db.close();
+      }
+    }
+
+    async function loadPendingReplay() {
+      const db = await openRecordingHandleDb();
+      try {
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(HANDLE_STORE_NAME, 'readonly');
+          const request = tx.objectStore(HANDLE_STORE_NAME).get(PENDING_REPLAY_DB_KEY);
+          let data = null;
+          request.onsuccess = () => { data = request.result || null; };
+          request.onerror = () => reject(request.error);
+          tx.oncomplete = () => resolve(data);
+          tx.onerror = () => reject(tx.error);
+          tx.onabort = () => reject(tx.error || new Error('Pending replay lookup aborted'));
+        });
+      } finally {
+        db.close();
+      }
+    }
+
+    async function clearPendingReplay() {
+      const db = await openRecordingHandleDb();
+      try {
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(HANDLE_STORE_NAME, 'readwrite');
+          tx.objectStore(HANDLE_STORE_NAME).delete(PENDING_REPLAY_DB_KEY);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+          tx.onabort = () => reject(tx.error || new Error('Pending replay cleanup aborted'));
+        });
       } finally {
         db.close();
       }
@@ -1573,18 +1624,27 @@ getAuditInteraction(ply) {
           throw new Error('The recording file contains no events.');
         }
 
-        // Temporarily carry the events through the full Studio reload.
-        // The JSON file remains the permanent source of the recording.
-        sessionStorage.setItem(
-  				REPLAY_EVENTS_KEY,
-  				JSON.stringify({
-    				events: recordingData.events,
-        timeAudit: recordingData.timeAudit || null,
-    				terminalAudioTime: Number.isFinite(recordingData.terminalAudioTime)
-      				? recordingData.terminalAudioTime
-      				: null
-  				})
-				);
+        // Store the full payload in IndexedDB; sessionStorage holds only
+        // a tiny reload marker so larger games cannot exceed its quota.
+        const pendingReplay = {
+          events: recordingData.events,
+          timeAudit: recordingData.timeAudit || null,
+          terminalAudioTime: Number.isFinite(recordingData.terminalAudioTime)
+            ? recordingData.terminalAudioTime
+            : null
+        };
+        await storePendingReplay(pendingReplay);
+
+        try {
+          // Remove any legacy large payload before setting the small marker.
+          sessionStorage.removeItem(REPLAY_EVENTS_KEY);
+          sessionStorage.setItem(REPLAY_EVENTS_KEY, '1');
+        } catch (markerError) {
+          await clearPendingReplay();
+          throw new Error(
+            'Could not prepare the replay reload marker: ' + markerError.message
+          );
+        }
 
         console.log(
           `[replay] loaded ${recordingData.events.length} events from ${handle.name}`
@@ -1604,30 +1664,36 @@ getAuditInteraction(ply) {
       }
     }
 
-    function restorePendingReplayAfterShellReload() {
+    async function restorePendingReplayAfterShellReload() {
       const raw = sessionStorage.getItem(REPLAY_EVENTS_KEY);
       if (raw === null) return;
 
       try {
-				const pending = JSON.parse(raw);
+        // Support data left by the previous sessionStorage-based loader.
+        // New recordings use a one-character marker and an IndexedDB payload.
+        const pending = raw !== '1'
+          ? JSON.parse(raw)
+          : await loadPendingReplay();
 
-				const events = Array.isArray(pending)
-  				? pending
-  				: pending?.events;
+        const events = Array.isArray(pending)
+          ? pending
+          : pending?.events;
+        const terminalAudioTime = Array.isArray(pending)
+          ? null
+          : pending?.terminalAudioTime;
 
-				const terminalAudioTime = Array.isArray(pending)
-  				? null
-  				: pending?.terminalAudioTime;
+        if (!Array.isArray(events) || !events.length) {
+          throw new Error('The pending replay data is empty or invalid.');
+        }
 
-				if (!Array.isArray(events) || !events.length) {
-  				throw new Error('The pending replay data is empty or invalid.');
-				}
-
-				replay.events = events;
+        replay.events = events;
         replay.recordingAudit = Array.isArray(pending) ? null : pending?.timeAudit || null;
-				replay.terminalAudioTime = Number.isFinite(terminalAudioTime)
-  				? terminalAudioTime
-  				: null;
+        replay.terminalAudioTime = Number.isFinite(terminalAudioTime)
+          ? terminalAudioTime
+          : null;
+
+        // Data is now safely held in memory; remove the temporary transfer copy.
+        if (raw === '1') await clearPendingReplay();
         sessionStorage.removeItem(REPLAY_EVENTS_KEY);
 
         console.log(`[replay] restored ${events.length} events after shell reload`);
@@ -1638,7 +1704,6 @@ getAuditInteraction(ply) {
       } catch (err) {
         sessionStorage.removeItem(REPLAY_EVENTS_KEY);
         replayBootPending = false;
-
         console.error('[replay] could not restore pending events:', err);
         alert(`[replay] Could not restore the saved events: ${err.message}`);
       }
