@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChessStreamStudio — Time Budget</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@lichess-org/chessground@10.5.0/assets/chessground.base.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@lichess-org/chessground@10.5.0/assets/chessground.brown.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@lichess-org/chessground@10.5.0/assets/chessground.cburnett.css">
+  <style>
+    :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; background: #171614; color: #eee; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; }
+    .app { min-height: 100vh; display: grid; grid-template-columns: 230px minmax(320px, 620px); gap: 28px; justify-content: center; align-items: start; padding: 28px; }
+    aside { width: 230px; }
+    h1 { margin: 0 0 18px; font-size: 18px; font-weight: 650; }
+    .games-title { color: #9d9a91; text-transform: uppercase; font-size: 11px; letter-spacing: .12em; margin: 0 0 10px; }
+    #game-list { display: flex; flex-direction: column; gap: 6px; }
+    .game-item { border: 1px solid #37352f; background: #22211e; color: #ddd; border-radius: 7px; padding: 10px 11px; text-align: left; cursor: pointer; line-height: 1.35; }
+    .game-item:hover { background: #2b2925; }
+    .game-item.active { border-color: #b58b55; background: #342b20; }
+    .game-item small { display: block; color: #9d9a91; margin-top: 3px; }
+    main { width: min(100%, 620px); }
+    .topline { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+    #game-title { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+    #move-label { color: #aaa69d; font-size: 13px; white-space: nowrap; }
+    .timer-card { background: #22211e; border: 1px solid #39372f; border-radius: 9px; padding: 14px 16px; margin-bottom: 14px; }
+    .timer-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    #time-value { font-variant-numeric: tabular-nums; font-size: 28px; font-weight: 650; letter-spacing: -.04em; }
+    #timer-status { color: #aaa69d; font-size: 12px; }
+    .bar-track { height: 9px; border-radius: 10px; overflow: hidden; background: #49463e; margin-top: 12px; }
+    #time-bar { height: 100%; width: 0%; background: #83b66a; transition: width 70ms linear; }
+    .timer-card.paused #time-bar { background: #d0a35e; }
+    .timer-card.expired #time-bar { background: #c56c60; }
+    .board-wrap { width: 100%; aspect-ratio: 1; background: #b8a38a; border-radius: 4px; overflow: hidden; }
+    #board { width: 100%; height: 100%; }
+    .controls { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 16px; }
+    button.control { min-width: 92px; border: 1px solid #48453d; background: #292722; color: #eee; border-radius: 7px; padding: 10px 14px; font: inherit; cursor: pointer; }
+    button.control:hover:not(:disabled) { background: #39362e; }
+    button.control:disabled { opacity: .35; cursor: not-allowed; }
+    #toggle-play { min-width: 116px; border-color: #8d7048; background: #45351f; }
+    #toggle-play:hover:not(:disabled) { background: #574329; }
+    .icon { width: 15px; height: 15px; vertical-align: -2px; margin-right: 5px; fill: currentColor; }
+    #message { color: #aaa69d; font-size: 12px; min-height: 18px; margin-top: 12px; text-align: center; }
+    #error { color: #e49a8e; white-space: pre-wrap; line-height: 1.5; margin-top: 16px; }
+    @media (max-width: 760px) {
+      .app { grid-template-columns: 1fr; gap: 22px; padding: 16px; }
+      aside { width: 100%; }
+      #game-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); }
+      main { width: min(100%, 560px); margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <h1>Time Budget</h1>
+      <p class="games-title">Games</p>
+      <div id="game-list"><span style="color:#999">Loading games…</span></div>
+    </aside>
+    <main>
+      <div class="topline">
+        <div id="game-title">Choose a game</div>
+        <div id="move-label">—</div>
+      </div>
+      <section class="timer-card" id="timer-card">
+        <div class="timer-row">
+          <div id="time-value">—</div>
+          <div id="timer-status">Ready</div>
+        </div>
+        <div class="bar-track"><div id="time-bar"></div></div>
+      </section>
+      <div class="board-wrap"><div id="board" class="cg-wrap"></div></div>
+      <div class="controls">
+        <button class="control" id="previous" type="button" disabled>← Previous</button>
+        <button class="control" id="toggle-play" type="button" aria-label="Pause">
+          <svg class="icon" id="toggle-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg><span id="toggle-label">Pause</span>
+        </button>
+        <button class="control" id="next" type="button" disabled>Next →</button>
+      </div>
+      <div id="message">Load games.pgn and games.json to begin.</div>
+      <div id="error" role="alert"></div>
+    </main>
+  </div>
+  <script type="module" src="./src/timeBudget.js"></script>
+</body>
+</html>
