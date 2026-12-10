@@ -32,8 +32,9 @@ const state = {
   remainingMs: null,
   durationMs: null,
   startedAt: null,
-  raf: 0,
-  zeroTimer: 0,
+  clockBaseRemainingMs: null,
+  timeout: 0,
+  redrawInterval: 0,
   moves: [],
   positions: [STANDARD_FEN],
   lastMoves: [undefined],
@@ -137,11 +138,12 @@ function buildGame(game, api) {
 }
 
 function cancelClock() {
-  if (state.raf) cancelAnimationFrame(state.raf);
-  if (state.zeroTimer) clearTimeout(state.zeroTimer);
-  state.raf = 0;
-  state.zeroTimer = 0;
+  if (state.timeout) clearTimeout(state.timeout);
+  if (state.redrawInterval) clearInterval(state.redrawInterval);
+  state.timeout = 0;
+  state.redrawInterval = 0;
   state.startedAt = null;
+  state.clockBaseRemainingMs = null;
 }
 function renderClock() {
   const duration = state.durationMs;
@@ -196,27 +198,38 @@ function startClock() {
     return;
   }
   if (state.remainingMs <= 0) {
-    state.zeroTimer = setTimeout(() => {
-      state.zeroTimer = 0;
+    state.timeout = setTimeout(() => {
+      state.timeout = 0;
       if (!state.paused) advanceAutomatically();
     }, 0);
     updateControls();
     return;
   }
+
+  // Match Lichess: schedule each move with its own chained timeout.
+  // The interval below only refreshes the visible countdown; it never
+  // determines when the next move is played.
+  state.clockBaseRemainingMs = state.remainingMs;
   state.startedAt = performance.now();
-  const tick = now => {
+  state.timeout = setTimeout(() => {
+    state.timeout = 0;
+    if (state.paused) return;
+    state.remainingMs = 0;
+    if (state.redrawInterval) clearInterval(state.redrawInterval);
+    state.redrawInterval = 0;
+    state.startedAt = null;
+    state.clockBaseRemainingMs = null;
+    advanceAutomatically();
+  }, state.clockBaseRemainingMs);
+
+  state.redrawInterval = setInterval(() => {
     if (state.paused || state.startedAt === null) return;
-    state.remainingMs = Math.max(0, state.remainingMs - (now - state.startedAt));
-    state.startedAt = now;
+    state.remainingMs = Math.max(
+      0,
+      state.clockBaseRemainingMs - (performance.now() - state.startedAt),
+    );
     renderClock();
-    if (state.remainingMs <= 0) {
-      state.raf = 0;
-      advanceAutomatically();
-      return;
-    }
-    state.raf = requestAnimationFrame(tick);
-  };
-  state.raf = requestAnimationFrame(tick);
+  }, 100);
 }
 function getMoveDurationMs(move) {
   const duration = move?.durationMs;
@@ -327,7 +340,10 @@ function advanceAutomatically() {
 function pause() {
   if (state.paused) return;
   if (state.startedAt !== null) {
-    state.remainingMs = Math.max(0, state.remainingMs - (performance.now() - state.startedAt));
+    state.remainingMs = Math.max(
+      0,
+      state.clockBaseRemainingMs - (performance.now() - state.startedAt),
+    );
   }
   state.paused = true;
   cancelClock();
