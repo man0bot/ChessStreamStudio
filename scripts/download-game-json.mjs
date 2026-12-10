@@ -10,9 +10,9 @@ const pgn = fs.readFileSync(pgnFile, 'utf8');
 
 const ids = [];
 const seen = new Set();
-for (const match of pgn.matchAll(/^\[(?:Site|LichessId|GameId)\s+"([^"]+)"\]\s*$/gim)) {
+for (const match of pgn.matchAll(/^\\[(?:Site|LichessId|GameId)\\s+"([^"]+)"\\]\\s*$/gim)) {
   const value = match[1].trim();
-  const idMatch = value.match(/lichess\.org\/(?:game\/export\/)?([a-zA-Z0-9]{8})/i)
+  const idMatch = value.match(/lichess\\.org\\/(?:game\\/export\\/)?([a-zA-Z0-9]{8})/i)
     ?? value.match(/^([a-zA-Z0-9]{8})$/);
   const id = idMatch?.[1];
   if (id && !seen.has(id)) {
@@ -31,7 +31,7 @@ for (let i = 0; i < ids.length; i++) {
   console.log(`[${i + 1}/${ids.length}] Fetching ${id}...`);
   let response;
   while (true) {
-    response = await fetch(`https://lichess.org/game/export/${id}`, {
+    response = await fetch(`https://lichess.org/api/game/${id}?with_movetimes=true&with_moves=true`, {
       headers: { Accept: 'application/json' },
     });
     if (response.status !== 429) break;
@@ -45,8 +45,11 @@ for (let i = 0; i < ids.length; i++) {
   if (String(game.id).toLowerCase() !== id.toLowerCase()) {
     throw new Error(`Unexpected game ID in response for ${id}.`);
   }
-  if (!game.players?.white?.moveCentis || !game.players?.black?.moveCentis) {
-    throw new Error(`Game ${id} has no complete moveCentis timing data.`);
+
+  const whiteTimes = game.players?.white?.moveCentis;
+  const blackTimes = game.players?.black?.moveCentis;
+  if (!Array.isArray(whiteTimes) || !Array.isArray(blackTimes)) {
+    throw new Error(`Game ${id} response is missing moveCentis arrays. Check the Lichess API response format.`);
   }
   games.push(game);
   if (i < ids.length - 1) await wait(1100);
@@ -54,8 +57,8 @@ for (let i = 0; i < ids.length; i++) {
 
 fs.mkdirSync(path.dirname(outputFile), { recursive: true });
 fs.writeFileSync(outputFile, JSON.stringify({
-  source: 'Lichess game export',
+  source: 'Lichess API game export',
   generatedAt: new Date().toISOString(),
   games,
-}, null, 2) + '\n', 'utf8');
-console.log(`\nSaved ${games.length} game JSON record(s) to ${outputFile}`);
+}, null, 2) + '\\n', 'utf8');
+console.log(`\\nSaved ${games.length} game JSON record(s) to ${outputFile}`);
