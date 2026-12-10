@@ -41,7 +41,7 @@ The page loads Chessground and chessops as browser ES modules from esm.sh/jsDeli
 
 ## Controls
 
-- **Next:** Show the next move. The timer then loads the following move's Lichess move-time duration, so it counts down to the next board advance.
+- **Next:** Show the next move. The timer then loads the following move's Lichess move-time duration, adding the same 130 ms per-move allowance used by Lichess analysis realtime autoplay. The first two plies use a fixed 1-second delay; a falsy calculated delay falls back to 2000 ms.
 - **Pause / Resume:** Freeze or continue the countdown to the upcoming move from the exact remaining time.
 - **Previous:** Step back one move. This pauses playback and restores the countdown for the move that is now upcoming.
 - When a countdown reaches zero, the next move advances automatically. The final position remains displayed when the game is complete.
