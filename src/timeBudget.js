@@ -112,9 +112,10 @@ function buildGame(game, api) {
     moves.push({
       san: node.san,
       mover,
-      // Lichess reports 0 centiseconds for each player's first move.
-      // Give both opening moves a one-second budget so playback stays aligned.
-      durationMs: ordinal === 0 ? 1000 : centis * 10,
+      // Match Lichess analysis autoplay: the first two plies get 1 second.
+      // Later moves use the recorded centiseconds plus its 130 ms lag allowance.
+      // Keep Lichess's 2000 ms fallback for a falsy calculated delay.
+      durationMs: ordinal === 0 ? 1000 : (centis * 10 + 130 || 2000),
       from: 'from' in move ? makeSquare(move.from) : null,
       to: 'to' in move ? makeSquare(move.to) : null,
     });
