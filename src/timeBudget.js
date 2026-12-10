@@ -223,7 +223,20 @@ function advanceOne() {
   updateControls();
   return true;
 }
-function stepForward() {\n  if (state.selected < 0 || state.currentIndex >= state.moves.length) return;\n  if (!state.paused) pause();\n  cancelClock();\n  const move = state.moves[state.currentIndex];\n  state.currentIndex++;\n  state.durationMs = move.durationMs;\n  state.remainingMs = move.durationMs;\n  state.paused = true;\n  showPosition();\n  setMessage(`${move.mover === 'white' ? 'White' : 'Black'} played ${move.san}. Resume to continue.`);\n  updateControls();\n}\nfunction advanceAutomatically() {
+function stepForward() {
+  if (state.selected < 0 || state.currentIndex >= state.moves.length) return;
+  if (!state.paused) pause();
+  cancelClock();
+  const move = state.moves[state.currentIndex];
+  state.currentIndex++;
+  state.durationMs = move.durationMs;
+  state.remainingMs = move.durationMs;
+  state.paused = true;
+  showPosition();
+  setMessage(`${move.mover === 'white' ? 'White' : 'Black'} played ${move.san}. Resume to continue.`);
+  updateControls();
+}
+function advanceAutomatically() {
   cancelClock();
   if (state.paused) return;
   if (state.currentIndex >= state.moves.length) {
