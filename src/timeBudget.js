@@ -1,0 +1,324 @@
+import { Chessground } from 'https://esm.sh/@lichess-org/chessground@10.5.0';
+import { parsePgn } from 'https://esm.sh/chessops/pgn';
+import { parseFen } from 'https://esm.sh/chessops/fen';
+import { Chess } from 'https://esm.sh/chessops/chess';
+import { parseSan } from 'https://esm.sh/chessops/san';
+import { makeFen, makeSquare } from 'https://esm.sh/chessops/util';
+
+const STANDARD_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+const $ = id => document.getElementById(id);
+const elements = {
+  board: $('board'), gameList: $('game-list'), gameTitle: $('game-title'),
+  moveLabel: $('move-label'), timerCard: $('timer-card'), timeValue: $('time-value'),
+  timerStatus: $('timer-status'), timeBar: $('time-bar'), previous: $('previous'),
+  next: $('next'), toggle: $('toggle-play'), toggleIcon: $('toggle-icon'),
+  toggleLabel: $('toggle-label'), message: $('message'), error: $('error'),
+};
+
+const ground = Chessground(elements.board, {
+  fen: STANDARD_FEN,
+  orientation: 'white',
+  coordinates: true,
+  viewOnly: true,
+  animation: { enabled: true, duration: 180 },
+});
+
+const state = {
+  games: [],
+  selected: -1,
+  currentIndex: 0, // Number of moves already played on the board.
+  paused: false,
+  remainingMs: null,
+  durationMs: null,
+  startedAt: null,
+  raf: 0,
+  zeroTimer: 0,
+  moves: [],
+  positions: [STANDARD_FEN],
+  lastMoves: [undefined],
+};
+
+const PLAY_ICON = '<path d="M4 2.2v11.6L13.5 8z"/>';
+const PAUSE_ICON = '<path d="M4 2h3v12H4zM9 2h3v12H9z"/>';
+
+function setError(message) {
+  elements.error.textContent = message;
+}
+function setMessage(message) {
+  elements.message.textContent = message;
+}
+function gameIdFromHeaders(headers) {
+  const site = headers.get('Site') ?? headers.get('LichessId') ?? headers.get('GameId') ?? '';
+  const match = String(site).match(/lichess\.org\/(?:game\/export\/)?([a-zA-Z0-9]{8})/i)
+    ?? String(site).match(/^([a-zA-Z0-9]{8})$/);
+  return match?.[1] ?? null;
+}
+function gameTitle(game, index) {
+  const white = game.headers.get('White') || 'White';
+  const black = game.headers.get('Black') || 'Black';
+  const event = game.headers.get('Event');
+  return { title: `Game ${index + 1}`, detail: `${white} — ${black}${event ? ' · ' + event : ''}` };
+}
+function buildGame(game, api) {
+  const headers = game.headers;
+  const id = gameIdFromHeaders(headers);
+  if (!id) throw new Error(`PGN game is missing a Lichess game ID in its [Site] header: ${headers.get('Event') || 'unnamed game'}`);
+  if (!api || String(api.id).toLowerCase() !== id.toLowerCase()) {
+    throw new Error(`No matching JSON game found for Lichess ID ${id}.`);
+  }
+
+  const nodes = [...game.moves.mainline()];
+  const pgnSans = nodes.map(node => node.san);
+  const apiSans = String(api.moves ?? '').trim().split(/\s+/).filter(Boolean);
+  if (!apiSans.length && nodes.length) throw new Error(`JSON game ${id} has no moves.`);
+  if (pgnSans.join(' ') !== apiSans.join(' ')) {
+    throw new Error(`PGN and JSON move sequences differ for game ${id}.`);
+  }
+  if (Number(api.turns) !== nodes.length) {
+    throw new Error(`Move count mismatch for game ${id}: PGN has ${nodes.length}, JSON says ${api.turns}.`);
+  }
+
+  const startFen = headers.get('FEN') || STANDARD_FEN;
+  const setup = parseFen(startFen).unwrap();
+  const pos = Chess.fromSetup(setup).unwrap();
+  const moveOrdinal = { white: 0, black: 0 };
+  const moves = [];
+  const positions = [startFen];
+  const lastMoves = [undefined];
+
+  for (let i = 0; i < nodes.length; i++) {
+    const node = nodes[i];
+    const move = parseSan(pos, node.san);
+    if (!move) throw new Error(`Illegal move "${node.san}" in game ${id}, ply ${i + 1}.`);
+    const mover = pos.turn;
+    const ordinal = moveOrdinal[mover]++;
+    const centis = api.players?.[mover]?.moveCentis?.[ordinal];
+    if (!Number.isInteger(centis) || centis < 0) {
+      throw new Error(`Missing or invalid ${mover}.moveCentis[${ordinal}] in game ${id}.`);
+    }
+
+    pos.play(move);
+    const fen = makeFen(pos.toSetup());
+    moves.push({
+      san: node.san,
+      mover,
+      durationMs: centis * 10,
+      from: 'from' in move ? makeSquare(move.from) : null,
+      to: 'to' in move ? makeSquare(move.to) : null,
+    });
+    positions.push(fen);
+    lastMoves.push('from' in move && 'to' in move
+      ? [makeSquare(move.from), makeSquare(move.to)]
+      : undefined);
+  }
+
+  return {
+    id,
+    title: headers.get('Event') || '',
+    players: `${headers.get('White') || 'White'} — ${headers.get('Black') || 'Black'}`,
+    startFen,
+    moves,
+    positions,
+    lastMoves,
+  };
+}
+
+function cancelClock() {
+  if (state.raf) cancelAnimationFrame(state.raf);
+  if (state.zeroTimer) clearTimeout(state.zeroTimer);
+  state.raf = 0;
+  state.zeroTimer = 0;
+  state.startedAt = null;
+}
+function renderClock() {
+  const duration = state.durationMs;
+  const remaining = state.remainingMs;
+  if (remaining === null || duration === null) {
+    elements.timeValue.textContent = '—';
+    elements.timeBar.style.width = '0%';
+    elements.timerStatus.textContent = state.paused ? 'Paused' : 'Ready';
+    elements.timerCard.classList.toggle('paused', state.paused);
+    elements.timerCard.classList.remove('expired');
+    return;
+  }
+  const seconds = Math.max(0, remaining) / 1000;
+  elements.timeValue.textContent = seconds.toFixed(1) + 's';
+  elements.timeBar.style.width = (duration > 0 ? Math.max(0, Math.min(100, remaining / duration * 100)) : 0) + '%';
+  elements.timerStatus.textContent = state.paused ? 'Paused' : remaining <= 0 ? 'Time up' : 'Counting down';
+  elements.timerCard.classList.toggle('paused', state.paused);
+  elements.timerCard.classList.toggle('expired', remaining <= 0);
+}
+function updateControls() {
+  elements.previous.disabled = state.selected < 0 || state.currentIndex === 0;
+  elements.next.disabled = state.selected < 0 || state.paused || state.currentIndex >= state.moves.length;
+  elements.toggle.setAttribute('aria-label', state.paused ? 'Resume' : 'Pause');
+  elements.toggle.title = state.paused ? 'Resume' : 'Pause';
+  elements.toggleIcon.innerHTML = state.paused ? PLAY_ICON : PAUSE_ICON;
+  elements.toggleLabel.textContent = state.paused ? 'Resume' : 'Pause';
+  renderClock();
+}
+function showPosition() {
+  const fen = state.positions[state.currentIndex] || STANDARD_FEN;
+  ground.set({
+    fen,
+    lastMove: state.lastMoves[state.currentIndex],
+    turnColor: state.currentIndex > 0 ? state.moves[state.currentIndex - 1].mover === 'white' ? 'black' : 'white' : fen.split(' ')[1] === 'b' ? 'black' : 'white',
+  });
+  elements.moveLabel.textContent = state.currentIndex
+    ? `Ply ${state.currentIndex} · ${state.moves[state.currentIndex - 1].san}`
+    : 'Starting position';
+}
+function startClock() {
+  cancelClock();
+  if (state.remainingMs === null || state.paused) {
+    updateControls();
+    return;
+  }
+  if (state.remainingMs <= 0) {
+    state.zeroTimer = setTimeout(() => {
+      state.zeroTimer = 0;
+      if (!state.paused) advanceAutomatically();
+    }, 0);
+    updateControls();
+    return;
+  }
+  state.startedAt = performance.now();
+  const tick = now => {
+    if (state.paused || state.startedAt === null) return;
+    state.remainingMs = Math.max(0, state.remainingMs - (now - state.startedAt));
+    state.startedAt = now;
+    renderClock();
+    if (state.remainingMs <= 0) {
+      state.raf = 0;
+      advanceAutomatically();
+      return;
+    }
+    state.raf = requestAnimationFrame(tick);
+  };
+  state.raf = requestAnimationFrame(tick);
+}
+function setCurrentMoveClock(move) {
+  state.durationMs = move.durationMs;
+  state.remainingMs = move.durationMs;
+  renderClock();
+  startClock();
+}
+function advanceOne() {
+  if (state.selected < 0 || state.paused || state.currentIndex >= state.moves.length) return false;
+  const move = state.moves[state.currentIndex];
+  state.currentIndex++;
+  showPosition();
+  setCurrentMoveClock(move);
+  setMessage(`${move.mover === 'white' ? 'White' : 'Black'} played ${move.san}.`);
+  updateControls();
+  return true;
+}
+function advanceAutomatically() {
+  cancelClock();
+  if (state.paused) return;
+  if (state.currentIndex >= state.moves.length) {
+    state.remainingMs = 0;
+    renderClock();
+    setMessage('Game complete.');
+    updateControls();
+    return;
+  }
+  advanceOne();
+}
+function pause() {
+  if (state.paused) return;
+  if (state.startedAt !== null) {
+    state.remainingMs = Math.max(0, state.remainingMs - (performance.now() - state.startedAt));
+  }
+  state.paused = true;
+  cancelClock();
+  updateControls();
+}
+function resume() {
+  if (!state.paused) return;
+  state.paused = false;
+  if (state.currentIndex > 0 && state.remainingMs !== null) startClock();
+  updateControls();
+}
+function stepBack() {
+  if (state.selected < 0 || state.currentIndex === 0) return;
+  if (!state.paused) pause();
+  cancelClock();
+  state.currentIndex--;
+  if (state.currentIndex > 0) {
+    const previousMove = state.moves[state.currentIndex - 1];
+    state.durationMs = previousMove.durationMs;
+    state.remainingMs = previousMove.durationMs;
+  } else {
+    state.durationMs = null;
+    state.remainingMs = null;
+  }
+  showPosition();
+  setMessage(state.currentIndex ? 'Stepped back. Resume to continue.' : 'Back at the starting position.');
+  updateControls();
+}
+function selectGame(index) {
+  cancelClock();
+  state.selected = index;
+  state.currentIndex = 0;
+  state.paused = false;
+  state.durationMs = null;
+  state.remainingMs = null;
+  const game = state.games[index];
+  state.moves = game.moves;
+  state.positions = game.positions;
+  state.lastMoves = game.lastMoves;
+  showPosition();
+  elements.gameTitle.textContent = game.players;
+  [...elements.gameList.children].forEach((button, i) => button.classList.toggle('active', i === index));
+  setMessage('Ready. Press Next to show the first move.');
+  updateControls();
+}
+function renderGameList() {
+  elements.gameList.replaceChildren();
+  state.games.forEach((game, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'game-item';
+    button.innerHTML = `<span>${index + 1}. ${escapeHtml(game.players)}</span><small>${game.moves.length} plies</small>`;
+    button.addEventListener('click', () => selectGame(index));
+    elements.gameList.append(button);
+  });
+}
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[char]);
+}
+
+elements.next.addEventListener('click', advanceOne);
+elements.previous.addEventListener('click', stepBack);
+elements.toggle.addEventListener('click', () => state.paused ? resume() : pause());
+
+async function init() {
+  try {
+    const [pgnResponse, jsonResponse] = await Promise.all([
+      fetch('./games/games.pgn'),
+      fetch('./games/games.json'),
+    ]);
+    if (!pgnResponse.ok) throw new Error('Could not load games/games.pgn. Run scripts/assemble-pgn.mjs first.');
+    if (!jsonResponse.ok) throw new Error('Could not load games/games.json. Run scripts/download-game-json.mjs after assembling the PGN.');
+    const [pgnText, jsonData] = await Promise.all([pgnResponse.text(), jsonResponse.json()]);
+    const parsedGames = parsePgn(pgnText);
+    const apiGames = Array.isArray(jsonData) ? jsonData : jsonData.games;
+    if (!Array.isArray(apiGames)) throw new Error('games.json must contain a "games" array.');
+    const apiById = new Map(apiGames.map(game => [String(game.id).toLowerCase(), game]));
+    state.games = parsedGames.map(game => {
+      const id = gameIdFromHeaders(game.headers);
+      return buildGame(game, id ? apiById.get(id.toLowerCase()) : null);
+    });
+    if (!state.games.length) throw new Error('No games were found in games.pgn.');
+    renderGameList();
+    selectGame(0);
+    setError('');
+  } catch (error) {
+    setError(error?.message || String(error));
+    setMessage('Could not load the game collection.');
+  }
+}
+init();
