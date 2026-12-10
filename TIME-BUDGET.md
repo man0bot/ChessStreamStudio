@@ -41,8 +41,8 @@ The page loads Chessground and chessops as browser ES modules from esm.sh/jsDeli
 
 ## Controls
 
-- **Next:** Show the next move and start that move's Lichess move-time countdown.
-- **Pause / Resume:** Freeze or continue the countdown and automatic advancement from the exact remaining time.
-- **Previous:** Step back one move. This pauses playback and restores that move's original countdown, ready to resume.
+- **Next:** Show the next move. The timer then loads the following move's Lichess move-time duration, so it counts down to the next board advance.
+- **Pause / Resume:** Freeze or continue the countdown to the upcoming move from the exact remaining time.
+- **Previous:** Step back one move. This pauses playback and restores the countdown for the move that is now upcoming.
 - When a countdown reaches zero, the next move advances automatically. The final position remains displayed when the game is complete.
 - Selecting another game resets the board and timer.
