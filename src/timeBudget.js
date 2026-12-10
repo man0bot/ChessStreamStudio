@@ -153,6 +153,14 @@ function renderClock() {
     elements.timerCard.classList.remove('expired');
     return;
   }
+  if (!Number.isFinite(remaining) || !Number.isFinite(duration) || duration < 0) {
+    elements.timeValue.textContent = '—';
+    elements.timeBar.style.width = '0%';
+    elements.timerStatus.textContent = 'Invalid move timing';
+    elements.timerCard.classList.toggle('paused', state.paused);
+    elements.timerCard.classList.add('expired');
+    return;
+  }
   const seconds = Math.max(0, remaining) / 1000;
   elements.timeValue.textContent = seconds.toFixed(1) + 's';
   elements.timeBar.style.width = (duration > 0 ? Math.max(0, Math.min(100, remaining / duration * 100)) : 0) + '%';
@@ -209,30 +217,57 @@ function startClock() {
   };
   state.raf = requestAnimationFrame(tick);
 }
+function getMoveDurationMs(move) {
+  const duration = move?.durationMs;
+  if (typeof duration !== 'number' || !Number.isFinite(duration) || duration < 0) {
+    throw new Error(`Invalid duration for move "${move?.san ?? 'unknown'}": ${String(duration)}. Check games.json moveCentis data.`);
+  }
+  return duration;
+}
 function setCurrentMoveClock(move) {
-  state.durationMs = move.durationMs;
-  state.remainingMs = move.durationMs;
+  const duration = getMoveDurationMs(move);
+  state.durationMs = duration;
+  state.remainingMs = duration;
   renderClock();
   startClock();
 }
 function advanceOne() {
   if (state.selected < 0 || state.paused || state.currentIndex >= state.moves.length) return false;
   const move = state.moves[state.currentIndex];
+  let duration;
+  try {
+    duration = getMoveDurationMs(move);
+  } catch (error) {
+    setError(error.message);
+    setMessage('Playback stopped because this move has invalid timing data.');
+    return false;
+  }
   state.currentIndex++;
   showPosition();
-  setCurrentMoveClock(move);
+  state.durationMs = duration;
+  state.remainingMs = duration;
+  renderClock();
+  startClock();
   setMessage(`${move.mover === 'white' ? 'White' : 'Black'} played ${move.san}.`);
   updateControls();
   return true;
 }
 function stepForward() {
   if (state.selected < 0 || state.currentIndex >= state.moves.length) return;
+  const move = state.moves[state.currentIndex];
+  let duration;
+  try {
+    duration = getMoveDurationMs(move);
+  } catch (error) {
+    setError(error.message);
+    setMessage('Cannot step forward because this move has invalid timing data.');
+    return;
+  }
   if (!state.paused) pause();
   cancelClock();
-  const move = state.moves[state.currentIndex];
   state.currentIndex++;
-  state.durationMs = move.durationMs;
-  state.remainingMs = move.durationMs;
+  state.durationMs = duration;
+  state.remainingMs = duration;
   state.paused = true;
   showPosition();
   setMessage(`${move.mover === 'white' ? 'White' : 'Black'} played ${move.san}. Resume to continue.`);
