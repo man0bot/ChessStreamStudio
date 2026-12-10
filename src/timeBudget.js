@@ -238,14 +238,14 @@ function getMoveDurationMs(move) {
   }
   return duration;
 }
-function setCurrentMoveClock(move) {
+function setCurrentMoveClock(move, start = true) {
   const duration = getMoveDurationMs(move);
   state.durationMs = duration;
   state.remainingMs = duration;
   renderClock();
-  startClock();
+  if (start) startClock();
 }
-function setUpcomingMoveClock() {
+function setUpcomingMoveClock(start = true) {
   // currentIndex is the number of moves already shown on the board.
   // The next countdown therefore belongs to moves[currentIndex], not
   // to the move that was just displayed.
@@ -257,10 +257,10 @@ function setUpcomingMoveClock() {
     renderClock();
     return false;
   }
-  setCurrentMoveClock(upcomingMove);
+  setCurrentMoveClock(upcomingMove, start);
   return true;
 }
-function advanceOne() {
+function advanceOne(autoplay = false) {
   if (state.selected < 0 || state.paused || state.currentIndex >= state.moves.length) return false;
   const move = state.moves[state.currentIndex];
   try {
@@ -276,7 +276,10 @@ function advanceOne() {
 
   let hasUpcomingMove;
   try {
-    hasUpcomingMove = setUpcomingMoveClock();
+    // Prepare the next move's duration first, but defer scheduling until
+    // this transition and its UI updates have completed. Lichess does the
+    // same: move(), redraw(), then schedule() its next timeout.
+    hasUpcomingMove = setUpcomingMoveClock(false);
   } catch (error) {
     state.durationMs = null;
     state.remainingMs = null;
@@ -290,6 +293,7 @@ function advanceOne() {
     ? `${move.mover === 'white' ? 'White' : 'Black'} played ${move.san}.`
     : 'Game complete.');
   updateControls();
+  if (autoplay && hasUpcomingMove) startClock();
   return true;
 }
 function stepForward() {
@@ -335,7 +339,7 @@ function advanceAutomatically() {
     updateControls();
     return;
   }
-  advanceOne();
+  advanceOne(true);
 }
 function pause() {
   if (state.paused) return;
