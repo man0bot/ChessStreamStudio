@@ -18,7 +18,7 @@ const elements = {
 
 const ground = Chessground(elements.board, {
   fen: STANDARD_FEN,
-  orientation: 'white',
+  orientation: 'black',
   coordinates: true,
   viewOnly: true,
   animation: { enabled: true, duration: 180 },
@@ -112,7 +112,7 @@ function buildGame(game, api) {
     moves.push({
       san: node.san,
       mover,
-      durationMs: centis * 10,
+      // Lichess reports 0 centiseconds for each player's first move.\n      // Give both opening moves a one-second budget so playback stays aligned.\n      durationMs: ordinal === 0 ? 1000 : centis * 10,
       from: 'from' in move ? makeSquare(move.from) : null,
       to: 'to' in move ? makeSquare(move.to) : null,
     });
@@ -160,7 +160,7 @@ function renderClock() {
 }
 function updateControls() {
   elements.previous.disabled = state.selected < 0 || state.currentIndex === 0;
-  elements.next.disabled = state.selected < 0 || state.paused || state.currentIndex >= state.moves.length;
+  elements.next.disabled = state.selected < 0 || state.currentIndex >= state.moves.length;
   elements.toggle.setAttribute('aria-label', state.paused ? 'Resume' : 'Pause');
   elements.toggle.title = state.paused ? 'Resume' : 'Pause';
   elements.toggleIcon.innerHTML = state.paused ? PLAY_ICON : PAUSE_ICON;
@@ -223,7 +223,7 @@ function advanceOne() {
   updateControls();
   return true;
 }
-function advanceAutomatically() {
+function stepForward() {\n  if (state.selected < 0 || state.currentIndex >= state.moves.length) return;\n  if (!state.paused) pause();\n  cancelClock();\n  const move = state.moves[state.currentIndex];\n  state.currentIndex++;\n  state.durationMs = move.durationMs;\n  state.remainingMs = move.durationMs;\n  state.paused = true;\n  showPosition();\n  setMessage(`${move.mover === 'white' ? 'White' : 'Black'} played ${move.san}. Resume to continue.`);\n  updateControls();\n}\nfunction advanceAutomatically() {
   cancelClock();
   if (state.paused) return;
   if (state.currentIndex >= state.moves.length) {
@@ -301,7 +301,7 @@ function escapeHtml(value) {
   })[char]);
 }
 
-elements.next.addEventListener('click', advanceOne);
+elements.next.addEventListener('click', stepForward);
 elements.previous.addEventListener('click', stepBack);
 elements.toggle.addEventListener('click', () => state.paused ? resume() : pause());
 
