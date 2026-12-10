@@ -49,10 +49,19 @@ function setMessage(message) {
   elements.message.textContent = message;
 }
 function gameIdFromHeaders(headers) {
-  const site = headers.get('Site') ?? headers.get('LichessId') ?? headers.get('GameId') ?? '';
-  const match = String(site).match(/lichess\.org\/(?:game\/export\/)?([a-zA-Z0-9]{8})/i)
-    ?? String(site).match(/^([a-zA-Z0-9]{8})$/);
-  return match?.[1] ?? null;
+  // Lichess PGNs can use several URL forms, e.g. /<id>, /game/<id>,
+  // or /game/export/<id>. The game ID is the final 8-character path segment.
+  const values = ['Site', 'LichessId', 'GameId']
+    .map(key => headers.get(key))
+    .filter(Boolean);
+
+  for (const value of values) {
+    const text = String(value).trim();
+    const match = text.match(/(?:^|\/)([a-zA-Z0-9]{8})(?:[?#].*)?$/);
+    if (match) return match[1];
+    if (/^[a-zA-Z0-9]{8}$/.test(text)) return text;
+  }
+  return null;
 }
 function gameTitle(game, index) {
   const white = game.headers.get('White') || 'White';
