@@ -231,33 +231,58 @@ function setCurrentMoveClock(move) {
   renderClock();
   startClock();
 }
+function setUpcomingMoveClock() {
+  // currentIndex is the number of moves already shown on the board.
+  // The next countdown therefore belongs to moves[currentIndex], not
+  // to the move that was just displayed.
+  const upcomingMove = state.moves[state.currentIndex];
+  if (!upcomingMove) {
+    cancelClock();
+    state.durationMs = null;
+    state.remainingMs = null;
+    renderClock();
+    return false;
+  }
+  setCurrentMoveClock(upcomingMove);
+  return true;
+}
 function advanceOne() {
   if (state.selected < 0 || state.paused || state.currentIndex >= state.moves.length) return false;
   const move = state.moves[state.currentIndex];
-  let duration;
   try {
-    duration = getMoveDurationMs(move);
+    getMoveDurationMs(move);
   } catch (error) {
     setError(error.message);
     setMessage('Playback stopped because this move has invalid timing data.');
     return false;
   }
+
   state.currentIndex++;
   showPosition();
-  state.durationMs = duration;
-  state.remainingMs = duration;
-  renderClock();
-  startClock();
-  setMessage(`${move.mover === 'white' ? 'White' : 'Black'} played ${move.san}.`);
+
+  let hasUpcomingMove;
+  try {
+    hasUpcomingMove = setUpcomingMoveClock();
+  } catch (error) {
+    state.durationMs = null;
+    state.remainingMs = null;
+    setError(error.message);
+    setMessage('Playback stopped because the upcoming move has invalid timing data.');
+    updateControls();
+    return false;
+  }
+
+  setMessage(hasUpcomingMove
+    ? `${move.mover === 'white' ? 'White' : 'Black'} played ${move.san}.`
+    : 'Game complete.');
   updateControls();
   return true;
 }
 function stepForward() {
   if (state.selected < 0 || state.currentIndex >= state.moves.length) return;
   const move = state.moves[state.currentIndex];
-  let duration;
   try {
-    duration = getMoveDurationMs(move);
+    getMoveDurationMs(move);
   } catch (error) {
     setError(error.message);
     setMessage('Cannot step forward because this move has invalid timing data.');
@@ -266,11 +291,24 @@ function stepForward() {
   if (!state.paused) pause();
   cancelClock();
   state.currentIndex++;
-  state.durationMs = duration;
-  state.remainingMs = duration;
   state.paused = true;
   showPosition();
-  setMessage(`${move.mover === 'white' ? 'White' : 'Black'} played ${move.san}. Resume to continue.`);
+
+  let hasUpcomingMove;
+  try {
+    hasUpcomingMove = setUpcomingMoveClock();
+  } catch (error) {
+    state.durationMs = null;
+    state.remainingMs = null;
+    setError(error.message);
+    setMessage('Cannot continue because the upcoming move has invalid timing data.');
+    updateControls();
+    return;
+  }
+
+  setMessage(hasUpcomingMove
+    ? `${move.mover === 'white' ? 'White' : 'Black'} played ${move.san}. Resume to count down to the next move.`
+    : 'Game complete.');
   updateControls();
 }
 function advanceAutomatically() {
@@ -297,7 +335,7 @@ function pause() {
 function resume() {
   if (!state.paused) return;
   state.paused = false;
-  if (state.currentIndex > 0 && state.remainingMs !== null) startClock();
+  if (state.remainingMs !== null) startClock();
   updateControls();
 }
 function stepBack() {
@@ -305,16 +343,20 @@ function stepBack() {
   if (!state.paused) pause();
   cancelClock();
   state.currentIndex--;
-  if (state.currentIndex > 0) {
-    const previousMove = state.moves[state.currentIndex - 1];
-    state.durationMs = previousMove.durationMs;
-    state.remainingMs = previousMove.durationMs;
-  } else {
+  showPosition();
+
+  try {
+    setUpcomingMoveClock();
+  } catch (error) {
     state.durationMs = null;
     state.remainingMs = null;
+    setError(error.message);
+    setMessage('Cannot continue because the upcoming move has invalid timing data.');
+    updateControls();
+    return;
   }
-  showPosition();
-  setMessage(state.currentIndex ? 'Stepped back. Resume to continue.' : 'Back at the starting position.');
+
+  setMessage(state.currentIndex ? 'Stepped back. Resume to count down to the next move.' : 'Back at the starting position.');
   updateControls();
 }
 function selectGame(index) {
