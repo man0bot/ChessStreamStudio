@@ -112,7 +112,9 @@ function buildGame(game, api) {
     moves.push({
       san: node.san,
       mover,
-      // Lichess reports 0 centiseconds for each player's first move.\n      // Give both opening moves a one-second budget so playback stays aligned.\n      durationMs: ordinal === 0 ? 1000 : centis * 10,
+      // Lichess reports 0 centiseconds for each player's first move.
+      // Give both opening moves a one-second budget so playback stays aligned.
+      durationMs: ordinal === 0 ? 1000 : centis * 10,
       from: 'from' in move ? makeSquare(move.from) : null,
       to: 'to' in move ? makeSquare(move.to) : null,
     });
