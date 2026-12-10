@@ -3,7 +3,8 @@ import { parsePgn } from 'https://esm.sh/chessops/pgn';
 import { parseFen } from 'https://esm.sh/chessops/fen';
 import { Chess } from 'https://esm.sh/chessops/chess';
 import { parseSan } from 'https://esm.sh/chessops/san';
-import { makeFen, makeSquare } from 'https://esm.sh/chessops/util';
+import { makeFen } from 'https://esm.sh/chessops/fen';
+import { makeSquare } from 'https://esm.sh/chessops/util';
 
 const STANDARD_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const $ = id => document.getElementById(id);
