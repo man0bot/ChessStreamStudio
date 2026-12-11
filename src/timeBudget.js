@@ -426,7 +426,7 @@ elements.toggle.addEventListener('click', () => state.paused ? resume() : pause(
 // Desktop keyboard controls. Ignore editable fields so typing never triggers
 // playback, and prevent Space from scrolling the page when it is a shortcut.
 document.addEventListener('keydown', event => {
-  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   const target = event.target;
   if (target instanceof HTMLElement &&
       (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
