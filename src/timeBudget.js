@@ -186,12 +186,11 @@ function buildGame(game, api) {
   const terminalSamples = terminalColor
     ? moves.filter(move => move.mover === terminalColor).slice(-5).map(move => move.clockThinkMs).sort((a, b) => a - b)
     : [];
-  const terminalThinkMs = terminalSamples.length
+  const sampledTerminalThinkMs = terminalSamples.length
     ? terminalSamples[Math.floor(terminalSamples.length / 2)]
-    : null;
-  const terminalDurationMs = terminalThinkMs !== null
-    ? (terminalThinkMs > 0 ? terminalThinkMs + 130 : 2000)
-    : null;
+    : 2000;
+  const terminalThinkMs = sampledTerminalThinkMs > 0 ? sampledTerminalThinkMs : 2000;
+  const terminalDurationMs = terminalThinkMs + 130;
 
   return {
     id,
