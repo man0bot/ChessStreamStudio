@@ -13,7 +13,7 @@ const elements = {
   moveLabel: $('move-label'), timerCard: $('timer-card'), timeValue: $('time-value'),
   timerStatus: $('timer-status'), timeBar: $('time-bar'), previous: $('previous'),
   next: $('next'), toggle: $('toggle-play'), toggleIcon: $('toggle-icon'),
-  toggleLabel: $('toggle-label'), message: $('message'), error: $('error'),
+  message: $('message'), error: $('error'),
 };
 
 const ground = Chessground(elements.board, {
@@ -40,8 +40,8 @@ const state = {
   lastMoves: [undefined],
 };
 
-const PLAY_ICON = '<path d="M4 2.2v11.6L13.5 8z"/>';
-const PAUSE_ICON = '<path d="M4 2h3v12H4zM9 2h3v12H9z"/>';
+const PLAY_ICON = '<path d="M7 4v16l13-8z"/>';
+const PAUSE_ICON = '<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>';
 
 function setError(message) {
   elements.error.textContent = message;
@@ -174,10 +174,10 @@ function renderClock() {
 function updateControls() {
   elements.previous.disabled = state.selected < 0 || state.currentIndex === 0;
   elements.next.disabled = state.selected < 0 || state.currentIndex >= state.moves.length;
-  elements.toggle.setAttribute('aria-label', state.paused ? 'Resume' : 'Pause');
-  elements.toggle.title = state.paused ? 'Resume' : 'Pause';
+  const toggleLabel = state.paused ? 'Resume' : 'Pause';
+  elements.toggle.setAttribute('aria-label', toggleLabel);
+  elements.toggle.title = toggleLabel;
   elements.toggleIcon.innerHTML = state.paused ? PLAY_ICON : PAUSE_ICON;
-  elements.toggleLabel.textContent = state.paused ? 'Resume' : 'Pause';
   renderClock();
 }
 function showPosition() {
@@ -306,15 +306,17 @@ function stepForward() {
     setMessage('Cannot step forward because this move has invalid timing data.');
     return;
   }
-  if (!state.paused) pause();
+
+  // Manual navigation replaces the active countdown with the duration for
+  // the move now pending, but never changes the playback paused/running state.
+  const keepPlaying = !state.paused;
   cancelClock();
   state.currentIndex++;
-  state.paused = true;
   showPosition();
 
   let hasUpcomingMove;
   try {
-    hasUpcomingMove = setUpcomingMoveClock();
+    hasUpcomingMove = setUpcomingMoveClock(keepPlaying);
   } catch (error) {
     state.durationMs = null;
     state.remainingMs = null;
@@ -325,7 +327,7 @@ function stepForward() {
   }
 
   setMessage(hasUpcomingMove
-    ? `${move.mover === 'white' ? 'White' : 'Black'} played ${move.san}. Resume to count down to the next move.`
+    ? `${move.mover === 'white' ? 'White' : 'Black'} played ${move.san}.`
     : 'Game complete.');
   updateControls();
 }
@@ -361,13 +363,16 @@ function resume() {
 }
 function stepBack() {
   if (state.selected < 0 || state.currentIndex === 0) return;
-  if (!state.paused) pause();
+
+  // Preserve whether playback was active, and restart the pending move's
+  // full time budget from this newly selected position.
+  const keepPlaying = !state.paused;
   cancelClock();
   state.currentIndex--;
   showPosition();
 
   try {
-    setUpcomingMoveClock();
+    setUpcomingMoveClock(keepPlaying);
   } catch (error) {
     state.durationMs = null;
     state.remainingMs = null;
@@ -377,7 +382,7 @@ function stepBack() {
     return;
   }
 
-  setMessage(state.currentIndex ? 'Stepped back. Resume to count down to the next move.' : 'Back at the starting position.');
+  setMessage(state.currentIndex ? 'Stepped back.' : 'Back at the starting position.');
   updateControls();
 }
 function selectGame(index) {
@@ -417,6 +422,26 @@ function escapeHtml(value) {
 elements.next.addEventListener('click', stepForward);
 elements.previous.addEventListener('click', stepBack);
 elements.toggle.addEventListener('click', () => state.paused ? resume() : pause());
+
+// Desktop keyboard controls. Ignore editable fields so typing never triggers
+// playback, and prevent Space from scrolling the page when it is a shortcut.
+document.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const target = event.target;
+  if (target instanceof HTMLElement &&
+      (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+
+  if (event.code === 'Space') {
+    event.preventDefault();
+    state.paused ? resume() : pause();
+  } else if (event.key === 'ArrowRight') {
+    event.preventDefault();
+    stepForward();
+  } else if (event.key === 'ArrowLeft') {
+    event.preventDefault();
+    stepBack();
+  }
+});
 
 async function init() {
   try {
