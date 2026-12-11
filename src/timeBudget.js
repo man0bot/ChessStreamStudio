@@ -156,7 +156,8 @@ function buildGame(game, api) {
         clockPositions.length = 0;
         break;
       }
-      clockValues[mover] = Math.max(0, clockValues[mover] - thinkingCentis * 10) + clockIncrementMs;
+      clockValues[mover] = Math.max(0, clockValues[mover] - thinkingCentis * 10) +
+        (ordinal === 0 ? 0 : clockIncrementMs);
       clockPositions.push({ ...clockValues });
       clockTurn = mover === 'white' ? 'black' : 'white';
     }
