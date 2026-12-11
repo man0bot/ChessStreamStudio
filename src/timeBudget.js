@@ -42,6 +42,9 @@ const state = {
   positions: [STANDARD_FEN],
   lastMoves: [undefined],
   clockPositions: [null],
+  terminalColor: null,
+  terminalThinkMs: null,
+  terminalDurationMs: null,
   leelaColor: 'black',
   opponentColor: 'white',
 };
@@ -170,6 +173,26 @@ function buildGame(game, api) {
     ? (whiteIsLeela ? 'white' : 'black')
     : 'black';
 
+  // Lichess exposes the last-move timestamp, but not the resignation timestamp.
+  // For resignation games, estimate the resigning player's final think time
+  // from the median of their last five recorded move times.
+  const startTurn = startFen.split(' ')[1] === 'b' ? 'black' : 'white';
+  const sideToMoveAfterLastMove = nodes.length % 2 === 0
+    ? startTurn
+    : (startTurn === 'white' ? 'black' : 'white');
+  const terminalColor = api.status === 'resign'
+    ? (api.winner === 'white' ? 'black' : api.winner === 'black' ? 'white' : sideToMoveAfterLastMove)
+    : null;
+  const terminalSamples = terminalColor
+    ? moves.filter(move => move.mover === terminalColor).slice(-5).map(move => move.clockThinkMs).sort((a, b) => a - b)
+    : [];
+  const terminalThinkMs = terminalSamples.length
+    ? terminalSamples[Math.floor(terminalSamples.length / 2)]
+    : null;
+  const terminalDurationMs = terminalThinkMs !== null
+    ? (terminalThinkMs > 0 ? terminalThinkMs + 130 : 2000)
+    : null;
+
   return {
     id,
     title: headers.get('Event') || '',
@@ -179,6 +202,9 @@ function buildGame(game, api) {
     positions,
     lastMoves,
     clockPositions,
+    terminalColor,
+    terminalThinkMs,
+    terminalDurationMs,
     leelaColor,
     opponentColor: leelaColor === 'white' ? 'black' : 'white',
   };
@@ -203,7 +229,8 @@ function renderGameClocks() {
   const position = state.clockPositions[state.currentIndex];
   const leelaColor = state.leelaColor;
   const opponentColor = state.opponentColor;
-  const activeColor = state.moves[state.currentIndex]?.mover || null;
+  const activeColor = state.moves[state.currentIndex]?.mover ||
+    (state.currentIndex === state.moves.length ? state.terminalColor : null);
   let timerElapsedMs = 0;
   if (state.durationMs !== null && state.remainingMs !== null) {
     if (state.startedAt !== null) {
@@ -214,7 +241,8 @@ function renderGameClocks() {
     }
   }
   const activeMove = state.moves[state.currentIndex];
-  const recordedThinkMs = activeMove?.clockThinkMs;
+  const recordedThinkMs = activeMove?.clockThinkMs ??
+    (state.currentIndex === state.moves.length ? state.terminalThinkMs : null);
   const clockElapsedMs = Number.isFinite(recordedThinkMs) && state.durationMs > 0
     ? Math.min(recordedThinkMs, timerElapsedMs / state.durationMs * recordedThinkMs)
     : 0;
@@ -345,6 +373,14 @@ function setUpcomingMoveClock(start = true) {
   // to the move that was just displayed.
   const upcomingMove = state.moves[state.currentIndex];
   if (!upcomingMove) {
+    if (state.currentIndex === state.moves.length &&
+        Number.isFinite(state.terminalDurationMs) && state.terminalDurationMs > 0) {
+      setCurrentMoveClock({
+        durationMs: state.terminalDurationMs,
+        clockThinkMs: state.terminalThinkMs,
+      }, start);
+      return true;
+    }
     cancelClock();
     state.durationMs = null;
     state.remainingMs = null;
@@ -491,6 +527,9 @@ function selectGame(index) {
   state.positions = game.positions;
   state.lastMoves = game.lastMoves;
   state.clockPositions = game.clockPositions;
+  state.terminalColor = game.terminalColor;
+  state.terminalThinkMs = game.terminalThinkMs;
+  state.terminalDurationMs = game.terminalDurationMs;
   state.leelaColor = game.leelaColor;
   state.opponentColor = game.opponentColor;
   showPosition();
