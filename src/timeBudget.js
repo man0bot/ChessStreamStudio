@@ -13,6 +13,9 @@ const elements = {
   moveLabel: $('move-label'), timerCard: $('timer-card'), timeValue: $('time-value'),
   timerStatus: $('timer-status'), timeBar: $('time-bar'), previous: $('previous'),
   next: $('next'), toggle: $('toggle-play'), toggleIcon: $('toggle-icon'),
+  opponentClock: $('opponent-clock'), opponentClockLabel: $('opponent-clock-label'),
+  opponentClockValue: $('opponent-clock-value'), leelaClock: $('leela-clock'),
+  leelaClockLabel: $('leela-clock-label'), leelaClockValue: $('leela-clock-value'),
   message: $('message'), error: $('error'),
 };
 
@@ -38,6 +41,9 @@ const state = {
   moves: [],
   positions: [STANDARD_FEN],
   lastMoves: [undefined],
+  clockPositions: [null],
+  leelaColor: 'black',
+  opponentColor: 'white',
 };
 
 const PLAY_ICON = '<path d="M7 4v16l13-8z"/>';
@@ -126,6 +132,42 @@ function buildGame(game, api) {
       : undefined);
   }
 
+  // Reconstruct both players' clocks from the initial time, increment,
+  // and recorded per-move thinking times. Each entry is the clock state
+  // immediately before the move at the same ply index.
+  const initialClockMs = Number.isFinite(api.clock?.initial) && api.clock.initial > 0
+    ? api.clock.initial * 1000
+    : null;
+  const clockIncrementMs = Number.isFinite(api.clock?.increment) && api.clock.increment >= 0
+    ? api.clock.increment * 1000
+    : 0;
+  const clockPositions = [];
+  if (initialClockMs !== null) {
+    const clockValues = { white: initialClockMs, black: initialClockMs };
+    clockPositions.push({ ...clockValues });
+    const clockOrdinals = { white: 0, black: 0 };
+    let clockTurn = startFen.split(' ')[1] === 'b' ? 'black' : 'white';
+    for (const node of nodes) {
+      const mover = clockTurn;
+      const ordinal = clockOrdinals[mover]++;
+      const thinkingCentis = api.players?.[mover]?.moveCentis?.[ordinal];
+      if (!Number.isInteger(thinkingCentis) || thinkingCentis < 0) {
+        clockPositions.length = 0;
+        break;
+      }
+      clockValues[mover] = Math.max(0, clockValues[mover] - thinkingCentis * 10) + clockIncrementMs;
+      clockPositions.push({ ...clockValues });
+      clockTurn = mover === 'white' ? 'black' : 'white';
+    }
+  }
+  const whiteIsLeela = /leela/i.test(api.players?.white?.user?.name || '') ||
+    api.players?.white?.user?.title === 'BOT';
+  const blackIsLeela = /leela/i.test(api.players?.black?.user?.name || '') ||
+    api.players?.black?.user?.title === 'BOT';
+  const leelaColor = whiteIsLeela !== blackIsLeela
+    ? (whiteIsLeela ? 'white' : 'black')
+    : 'black';
+
   return {
     id,
     title: headers.get('Event') || '',
@@ -134,6 +176,9 @@ function buildGame(game, api) {
     moves,
     positions,
     lastMoves,
+    clockPositions,
+    leelaColor,
+    opponentColor: leelaColor === 'white' ? 'black' : 'white',
   };
 }
 
@@ -145,6 +190,44 @@ function cancelClock() {
   state.startedAt = null;
   state.clockBaseRemainingMs = null;
 }
+function formatGameClock(milliseconds) {
+  if (!Number.isFinite(milliseconds)) return '—';
+  const totalSeconds = Math.max(0, milliseconds) / 1000;
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = (totalSeconds % 60).toFixed(1).padStart(4, '0');
+  return `${minutes}:${seconds}`;
+}
+function renderGameClocks() {
+  const position = state.clockPositions[state.currentIndex];
+  const leelaColor = state.leelaColor;
+  const opponentColor = state.opponentColor;
+  const activeColor = state.moves[state.currentIndex]?.mover || null;
+  let elapsedMs = 0;
+  if (state.durationMs !== null && state.remainingMs !== null) {
+    if (state.startedAt !== null) {
+      const liveRemaining = Math.max(0, state.clockBaseRemainingMs - (performance.now() - state.startedAt));
+      elapsedMs = Math.max(0, state.durationMs - liveRemaining);
+    } else {
+      elapsedMs = Math.max(0, state.durationMs - state.remainingMs);
+    }
+  }
+
+  const clockFor = color => {
+    if (!position || !Number.isFinite(position[color])) return '—';
+    const elapsed = activeColor === color ? elapsedMs : 0;
+    return formatGameClock(Math.max(0, position[color] - elapsed));
+  };
+
+  elements.opponentClockLabel.textContent = `Opponent · ${opponentColor === 'white' ? 'White' : 'Black'}`;
+  elements.leelaClockLabel.textContent = `Leela · ${leelaColor === 'white' ? 'White' : 'Black'}`;
+  elements.opponentClockValue.textContent = clockFor(opponentColor);
+  elements.leelaClockValue.textContent = clockFor(leelaColor);
+  elements.opponentClock.classList.toggle('active', activeColor === opponentColor);
+  elements.leelaClock.classList.toggle('active', activeColor === leelaColor);
+  elements.opponentClock.classList.toggle('paused', state.paused);
+  elements.leelaClock.classList.toggle('paused', state.paused);
+}
+
 function renderClock() {
   const duration = state.durationMs;
   const remaining = state.remainingMs;
@@ -154,6 +237,7 @@ function renderClock() {
     elements.timerStatus.textContent = state.paused ? 'Paused' : 'Ready';
     elements.timerCard.classList.toggle('paused', state.paused);
     elements.timerCard.classList.remove('expired');
+    renderGameClocks();
     return;
   }
   if (!Number.isFinite(remaining) || !Number.isFinite(duration) || duration < 0) {
@@ -162,6 +246,7 @@ function renderClock() {
     elements.timerStatus.textContent = 'Invalid move timing';
     elements.timerCard.classList.toggle('paused', state.paused);
     elements.timerCard.classList.add('expired');
+    renderGameClocks();
     return;
   }
   const seconds = Math.max(0, remaining) / 1000;
@@ -170,6 +255,7 @@ function renderClock() {
   elements.timerStatus.textContent = state.paused ? 'Paused' : remaining <= 0 ? 'Time up' : 'Counting down';
   elements.timerCard.classList.toggle('paused', state.paused);
   elements.timerCard.classList.toggle('expired', remaining <= 0);
+  renderGameClocks();
 }
 function updateControls() {
   elements.previous.disabled = state.selected < 0 || state.currentIndex === 0;
@@ -184,6 +270,7 @@ function showPosition() {
   const fen = state.positions[state.currentIndex] || STANDARD_FEN;
   ground.set({
     fen,
+    orientation: state.selected >= 0 ? state.leelaColor : 'black',
     lastMove: state.lastMoves[state.currentIndex],
     turnColor: state.currentIndex > 0 ? state.moves[state.currentIndex - 1].mover === 'white' ? 'black' : 'white' : fen.split(' ')[1] === 'b' ? 'black' : 'white',
   });
@@ -396,6 +483,9 @@ function selectGame(index) {
   state.moves = game.moves;
   state.positions = game.positions;
   state.lastMoves = game.lastMoves;
+  state.clockPositions = game.clockPositions;
+  state.leelaColor = game.leelaColor;
+  state.opponentColor = game.opponentColor;
   showPosition();
   elements.gameTitle.textContent = game.players;
   [...elements.gameList.children].forEach((button, i) => button.classList.toggle('active', i === index));
