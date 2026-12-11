@@ -123,6 +123,7 @@ function buildGame(game, api) {
       // Later moves use the recorded centiseconds plus its 130 ms lag allowance.
       // Keep Lichess's 2000 ms fallback for a falsy calculated delay.
       durationMs: ordinal === 0 ? 1000 : (centis * 10 + 130 || 2000),
+      clockThinkMs: centis * 10,
       from: 'from' in move ? makeSquare(move.from) : null,
       to: 'to' in move ? makeSquare(move.to) : null,
     });
@@ -202,19 +203,24 @@ function renderGameClocks() {
   const leelaColor = state.leelaColor;
   const opponentColor = state.opponentColor;
   const activeColor = state.moves[state.currentIndex]?.mover || null;
-  let elapsedMs = 0;
+  let timerElapsedMs = 0;
   if (state.durationMs !== null && state.remainingMs !== null) {
     if (state.startedAt !== null) {
       const liveRemaining = Math.max(0, state.clockBaseRemainingMs - (performance.now() - state.startedAt));
-      elapsedMs = Math.max(0, state.durationMs - liveRemaining);
+      timerElapsedMs = Math.max(0, state.durationMs - liveRemaining);
     } else {
-      elapsedMs = Math.max(0, state.durationMs - state.remainingMs);
+      timerElapsedMs = Math.max(0, state.durationMs - state.remainingMs);
     }
   }
+  const activeMove = state.moves[state.currentIndex];
+  const recordedThinkMs = activeMove?.clockThinkMs;
+  const clockElapsedMs = Number.isFinite(recordedThinkMs) && state.durationMs > 0
+    ? Math.min(recordedThinkMs, timerElapsedMs / state.durationMs * recordedThinkMs)
+    : 0;
 
   const clockFor = color => {
     if (!position || !Number.isFinite(position[color])) return '—';
-    const elapsed = activeColor === color ? elapsedMs : 0;
+    const elapsed = activeColor === color ? clockElapsedMs : 0;
     return formatGameClock(Math.max(0, position[color] - elapsed));
   };
 
