@@ -16,6 +16,7 @@ const elements = {
   opponentClock: $('opponent-clock'), opponentClockLabel: $('opponent-clock-label'),
   opponentClockValue: $('opponent-clock-value'), leelaClock: $('leela-clock'),
   leelaClockLabel: $('leela-clock-label'), leelaClockValue: $('leela-clock-value'),
+  situationList: $('situation-list'), downloadSituations: $('download-situations'),
   message: $('message'), error: $('error'),
 };
 
@@ -47,6 +48,8 @@ const state = {
   terminalDurationMs: null,
   leelaColor: 'black',
   opponentColor: 'white',
+  situations: [],
+  finished: false,
 };
 
 const PLAY_ICON = '<path d="M7 4v16l13-8z"/>';
@@ -252,8 +255,8 @@ function renderGameClocks() {
     return formatGameClock(Math.max(0, position[color] - elapsed));
   };
 
-  elements.opponentClockLabel.textContent = `Opponent · ${opponentColor === 'white' ? 'White' : 'Black'}`;
-  elements.leelaClockLabel.textContent = `Leela · ${leelaColor === 'white' ? 'White' : 'Black'}`;
+  elements.opponentClockLabel.textContent = '';
+  elements.leelaClockLabel.textContent = '';
   elements.opponentClockValue.textContent = clockFor(opponentColor);
   elements.leelaClockValue.textContent = clockFor(leelaColor);
   elements.opponentClock.classList.toggle('active', activeColor === opponentColor);
@@ -294,6 +297,9 @@ function renderClock() {
 function updateControls() {
   elements.previous.disabled = state.selected < 0 || state.currentIndex === 0;
   elements.next.disabled = state.selected < 0 || state.currentIndex >= state.moves.length;
+  elements.opponentClock.disabled = state.selected < 0;
+  elements.leelaClock.disabled = state.selected < 0;
+  elements.downloadSituations.disabled = state.selected < 0 || !state.finished;
   const toggleLabel = state.paused ? 'Resume' : 'Pause';
   elements.toggle.setAttribute('aria-label', toggleLabel);
   elements.toggle.title = toggleLabel;
@@ -372,7 +378,7 @@ function setUpcomingMoveClock(start = true) {
   // to the move that was just displayed.
   const upcomingMove = state.moves[state.currentIndex];
   if (!upcomingMove) {
-    if (state.currentIndex === state.moves.length &&
+    if (state.currentIndex === state.moves.length && state.terminalColor &&
         Number.isFinite(state.terminalDurationMs) && state.terminalDurationMs > 0) {
       setCurrentMoveClock({
         durationMs: state.terminalDurationMs,
@@ -383,9 +389,11 @@ function setUpcomingMoveClock(start = true) {
     cancelClock();
     state.durationMs = null;
     state.remainingMs = null;
+    state.finished = state.currentIndex === state.moves.length;
     renderClock();
     return false;
   }
+  state.finished = false;
   setCurrentMoveClock(upcomingMove, start);
   return true;
 }
@@ -464,6 +472,7 @@ function advanceAutomatically() {
   cancelClock();
   if (state.paused) return;
   if (state.currentIndex >= state.moves.length) {
+    state.finished = true;
     state.remainingMs = 0;
     renderClock();
     setMessage('Game complete.');
@@ -531,12 +540,79 @@ function selectGame(index) {
   state.terminalDurationMs = game.terminalDurationMs;
   state.leelaColor = game.leelaColor;
   state.opponentColor = game.opponentColor;
+  state.situations = [];
+  state.finished = false;
+  renderSituations();
   showPosition();
   elements.gameTitle.textContent = game.players;
   [...elements.gameList.children].forEach((button, i) => button.classList.toggle('active', i === index));
   setMessage('Ready. Press Next to show the first move.');
   updateControls();
 }
+function getGameElapsedMs() {
+  let elapsedMs = 0;
+  const completedMoves = Math.min(state.currentIndex, state.moves.length);
+  for (let i = 0; i < completedMoves; i++) {
+    const duration = state.moves[i]?.durationMs;
+    if (Number.isFinite(duration) && duration >= 0) elapsedMs += duration;
+  }
+  if (state.durationMs !== null && state.remainingMs !== null) {
+    const liveRemaining = state.startedAt !== null
+      ? Math.max(0, state.clockBaseRemainingMs - (performance.now() - state.startedAt))
+      : Math.max(0, state.remainingMs);
+    elapsedMs += Math.max(0, state.durationMs - liveRemaining);
+  }
+  return elapsedMs;
+}
+
+function renderSituations() {
+  elements.situationList.replaceChildren();
+  state.situations.forEach((situation, index) => {
+    const item = document.createElement('li');
+    item.className = 'situation-item';
+    const number = document.createElement('span');
+    number.className = 'situation-number';
+    number.textContent = String(index + 1);
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'delete-situation';
+    remove.textContent = '×';
+    remove.setAttribute('aria-label', `Delete situation ${index + 1}`);
+    remove.title = `Delete situation ${index + 1}`;
+    remove.addEventListener('click', () => {
+      state.situations.splice(index, 1);
+      renderSituations();
+    });
+    item.append(number, remove);
+    elements.situationList.append(item);
+  });
+}
+
+function markSituation() {
+  if (state.selected < 0) return;
+  state.situations.push({ gameTimeMs: Math.round(getGameElapsedMs()) });
+  renderSituations();
+}
+
+function downloadSituations() {
+  if (state.selected < 0 || !state.finished) return;
+  const data = {
+    situations: state.situations.map((situation, index) => ({
+      id: index + 1,
+      gameTimeMs: situation.gameTimeMs,
+    })),
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2) + '\\n'], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = 'situations.json';
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function renderGameList() {
   elements.gameList.replaceChildren();
   state.games.forEach((game, index) => {
@@ -557,6 +633,9 @@ function escapeHtml(value) {
 elements.next.addEventListener('click', stepForward);
 elements.previous.addEventListener('click', stepBack);
 elements.toggle.addEventListener('click', () => state.paused ? resume() : pause());
+elements.opponentClock.addEventListener('click', markSituation);
+elements.leelaClock.addEventListener('click', markSituation);
+elements.downloadSituations.addEventListener('click', downloadSituations);
 
 // Desktop keyboard controls. Ignore editable fields so typing never triggers
 // playback, and prevent Space from scrolling the page when it is a shortcut.
