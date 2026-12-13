@@ -1,0 +1,218 @@
+#mod-gamify .history tr.year th, #mod-gamify .champ table tr td, .slist thead {
+  font-family: Roboto, sans-serif;
+  font-weight: 300;
+}
+
+.slist thead {
+  box-shadow: inset 0 1px 3px -2px #737373, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 3)/.8);
+}
+
+:where(html.light) .slist thead {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.slist :where(html.light) thead {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.slist thead {
+  background-image: linear-gradient(to bottom, var(--c-metal-top), var(--c-metal-bottom));
+}
+
+#mod-gamify .champ .user-link {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+#mod-gamify .champ {
+  flex-flow: column;
+  display: flex;
+}
+
+.slist {
+  border-bottom: 1px solid var(--c-border);
+  width: 100%;
+}
+
+.slist thead th {
+  border-bottom: 1px solid var(--c-border);
+  padding: .5rem .8rem;
+}
+
+:where(html.light) .slist thead th {
+  border-top: 1px solid var(--c-border);
+}
+
+.slist thead th.large {
+  font-size: 1.2rem;
+}
+
+.slist td {
+  padding: 1rem;
+}
+
+.slist td .label {
+  font-family: monospace;
+  font-size: .8rem;
+}
+
+.slist tbody tr:nth-child(2n) {
+  background: var(--c-bg-zebra);
+}
+
+.slist td:first-child, .slist th:first-child {
+  padding-inline-start: 1.5rem;
+}
+
+.slist-pad td:first-child, .slist-pad th:first-child {
+  padding-inline-start: var(---box-padding);
+}
+
+.slist-pad td:last-child, .slist-pad th:last-child {
+  padding-inline-end: var(---box-padding);
+}
+
+.slist-invert tbody tr:nth-child(odd) {
+  background: var(--c-bg-zebra);
+}
+
+.slist-invert tbody tr:nth-child(2n) {
+  background: none;
+}
+
+.slist-wrapper {
+  max-width: calc(100vw - var(---box-padding) * 2);
+  scrollbar-width: thin;
+  min-width: auto;
+  overflow-x: auto;
+}
+
+.slist-wrapper:has(.slist-pad) {
+  max-width: 100vw;
+}
+
+ol .slist-wrapper, ul .slist-wrapper {
+  max-width: calc(100vw - var(---box-padding) * 2 - 30px);
+}
+
+ol .slist-wrapper .slist, ul .slist-wrapper .slist {
+  margin-top: 0;
+}
+
+@media (max-width: 649.29px) {
+  .slist-wrapper .slist {
+    min-width: calc(max(100vw, 650px) - var(---box-padding) * 2);
+  }
+
+  .slist.slist-resp {
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .slist.slist-resp thead {
+    clip-path: rect(0 0 0 0);
+    border: none;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    position: absolute;
+    overflow: hidden;
+  }
+
+  .slist.slist-resp tr {
+    border-top: 1px solid var(--c-border);
+    display: block;
+  }
+
+  .slist.slist-resp td {
+    padding: .5rem var(---box-padding);
+    border-top: 1px solid var(--c-border);
+    flex-flow: wrap;
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+  }
+
+  .slist.slist-resp td:before {
+    content: attr(data-label);
+  }
+}
+
+@media (max-width: 499.29px) {
+  .stack-row {
+    flex-direction: column;
+    display: flex;
+  }
+
+  .stack-row td {
+    width: 100%;
+    padding-inline: var(---box-padding);
+  }
+}
+
+#mod-gamify.index h1 {
+  text-align: center;
+}
+
+#mod-gamify .champs {
+  width: 100%;
+  display: flex;
+}
+
+#mod-gamify .champ {
+  flex: 0 0 33.333%;
+  align-items: center;
+}
+
+#mod-gamify .champ h2 {
+  text-transform: uppercase;
+  opacity: .8;
+  margin-top: .5rem;
+  font-size: 1.3em;
+}
+
+#mod-gamify .champ .user-link {
+  color: var(--c-brag);
+  margin: 1rem 0 1.6rem;
+  font-size: 3em;
+}
+
+#mod-gamify .champ table tr td {
+  text-align: right;
+  font-size: 1.5em;
+  line-height: 50px;
+}
+
+#mod-gamify .champ table tr:first-child td {
+  font-size: 2em;
+}
+
+#mod-gamify .period table tbody th, #mod-gamify .period table td.score {
+  font-size: 1.2em;
+}
+
+#mod-gamify .period table thead th:nth-child(n+1), #mod-gamify .period table tr td {
+  text-align: right;
+  padding-inline-end: 25px;
+}
+
+#mod-gamify .history {
+  margin-top: 3rem;
+}
+
+#mod-gamify .history tr.year th {
+  line-height: 2em;
+}
+
+#mod-gamify .history tr.year th:first-child {
+  font-size: 3rem;
+}
+
+#mod-gamify .history tr.year th:nth-child(n+3), #mod-gamify .history tr td {
+  text-align: right;
+}
+
+#mod-gamify .history a, #mod-gamify .history .score {
+  font-size: 1.5rem;
+}

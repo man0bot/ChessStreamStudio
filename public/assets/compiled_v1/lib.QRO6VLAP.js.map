@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../node_modules/.pnpm/@emoji-mart+data@1.2.1/node_modules/@emoji-mart/data/i18n/nl.json"],
+  "sourcesContent": ["{\n  \"search\": \"Zoek\",\n  \"search_no_results_1\": \"Mislukt!\",\n  \"search_no_results_2\": \"Die emoji werd niet gevonden\",\n  \"pick\": \"Kies een emoji\u2026\",\n  \"add_custom\": \"Voeg eigen emoji toe\",\n  \"categories\": {\n    \"activity\": \"Activiteit\",\n    \"custom\": \"Eigen\",\n    \"flags\": \"Vlaggen\",\n    \"foods\": \"Eten & Drinken\",\n    \"frequent\": \"Vaak gebruikt\",\n    \"nature\": \"Dieren & Natuur\",\n    \"objects\": \"Voorwerpen\",\n    \"people\": \"Smileys & Mensen\",\n    \"places\": \"Reizen & Plaatsen\",\n    \"search\": \"Zoek resultaten\",\n    \"symbols\": \"Symbolen\"\n  },\n  \"skins\": {\n    \"choose\": \"Kies standaard huidskleur\",\n    \"1\": \"Standaard\",\n    \"2\": \"Licht\",\n    \"3\": \"Medium-Licht\",\n    \"4\": \"Medium\",\n    \"5\": \"Medium-Donker\",\n    \"6\": \"Donker\"\n  }\n}\n"],
+  "mappings": ";;;AACE,aAAU;AACV,0BAAuB;AACvB,0BAAuB;AACvB,WAAQ;AACR,iBAAc;AACd,iBAAc;AAAA,EACZ,UAAY;AAAA,EACZ,QAAU;AAAA,EACV,OAAS;AAAA,EACT,OAAS;AAAA,EACT,UAAY;AAAA,EACZ,QAAU;AAAA,EACV,SAAW;AAAA,EACX,QAAU;AAAA,EACV,QAAU;AAAA,EACV,QAAU;AAAA,EACV,SAAW;AACb;AACA,YAAS;AAAA,EACP,QAAU;AAAA,EACV,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AACP;AA3BF;AAAA,EACE;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EAaA;AASF;",
+  "names": []
+}

@@ -1,0 +1,123 @@
+.relay-admin .log time {
+  font-family: Roboto, sans-serif;
+  font-weight: 300;
+}
+
+.relay-admin .state > span {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.relay-admin .state:before {
+  flex-flow: wrap;
+  align-items: center;
+  display: flex;
+}
+
+.relay-admin .log > div, .relay-admin .state {
+  flex-flow: row;
+  align-items: center;
+  display: flex;
+}
+
+.relay-admin h2 {
+  flex-flow: wrap;
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+
+.relay-admin {
+  border-radius: var(---ui-roundness, 7px);
+  flex-flow: column;
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 2px 2px #00000014, 0 3px 1px -2px #0000002e, 0 1px 5px #0000001a;
+}
+
+:where(html.transp) .relay-admin {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.relay-admin {
+  background: var(--c-bg-box);
+  grid-area: round-training;
+  margin-top: 1em;
+}
+
+.relay-admin h2 {
+  border-bottom: 1px solid var(--c-border);
+  padding: .4em .6em;
+  font-size: 1.2em;
+}
+
+.relay-admin .state {
+  border-bottom: 1px solid var(--c-border);
+  min-height: 3.5em;
+  transition: all .15s;
+}
+
+.relay-admin .state:before {
+  margin: 0 .5em 0 .8em;
+  font-size: 1.3em;
+}
+
+.relay-admin .state > span {
+  overflow-wrap: anywhere;
+}
+
+.relay-admin .state .fat {
+  font-size: 1.4em;
+}
+
+.relay-admin .state.off {
+  background: color-mix(in oklab, var(--c-primary) 80%, var(--c-bg));
+  color: #fff;
+}
+
+.relay-admin .state.on {
+  background: var(--c-good);
+  color: var(--c-over);
+}
+
+.relay-admin button.clickable:hover {
+  cursor: pointer;
+  background: var(--c-primary);
+  color: var(--c-over);
+}
+
+.relay-admin .time {
+  font-weight: bold;
+}
+
+.relay-admin .log {
+  overflow-wrap: anywhere;
+  max-height: 20vh;
+  padding: .3em .7em;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.relay-admin .log > div {
+  margin: 4px 0;
+}
+
+.relay-admin .log > div:before {
+  color: var(--c-good);
+  margin-inline-end: .5em;
+  font-size: 1.3em;
+}
+
+.relay-admin .log time {
+  margin-inline-start: .3em;
+}
+
+.relay-admin .log .err:before {
+  color: var(--c-bad);
+}
+
+.relay-admin__container .study__chapters {
+  max-height: 25vh;
+  overflow-y: auto;
+}

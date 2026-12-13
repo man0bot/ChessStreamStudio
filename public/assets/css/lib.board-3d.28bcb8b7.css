@@ -1,0 +1,922 @@
+@media (max-width: 799.29px) and (orientation: portrait) {
+  .is3d {
+    overflow-x: clip;
+  }
+}
+
+.main-board {
+  padding-bottom: 92.9688%;
+}
+
+.main-board .cg-wrap {
+  height: 97.584%;
+}
+
+piece {
+  width: 16.741%;
+  height: 23.563%;
+  top: -9.1%;
+  left: -1.85%;
+}
+
+cg-board:before {
+  height: 103.2%;
+  top: -.7307%;
+}
+
+body[data-board3d="Black-White-Aluminium"] .is3d .main-board cg-board:before {
+  background-image: url("../hashed/Black-White-Aluminium.681fb011.webp");
+}
+
+body[data-board3d="Black-White-Aluminium"] .is3d .main-board coords {
+  ---cg-ccw: #d9ded9;
+  ---cg-ccb: #4c4e4d;
+  ---cg-cs: none;
+}
+
+body[data-board3d="Brushed-Aluminium"] .is3d .main-board cg-board:before {
+  background-image: url("../hashed/Brushed-Aluminium.621283c8.webp");
+}
+
+body[data-board3d="Brushed-Aluminium"] .is3d .main-board coords {
+  ---cg-ccw: #5c5e63;
+  ---cg-ccb: #46494f;
+  ---cg-cs: none;
+}
+
+body[data-board3d="China-Blue"] .is3d .main-board cg-board:before {
+  background-image: url("../hashed/China-Blue.9a73c323.webp");
+}
+
+body[data-board3d="China-Blue"] .is3d .main-board coords {
+  ---cg-ccw: #e7e8cc;
+  ---cg-ccb: #3c00ba;
+  ---cg-cs: none;
+}
+
+body[data-board3d="China-Green"] .is3d .main-board cg-board:before {
+  background-image: url("../hashed/China-Green.e6746c4c.webp");
+}
+
+body[data-board3d="China-Green"] .is3d .main-board coords {
+  ---cg-ccw: #e7e8cc;
+  ---cg-ccb: #48b064;
+  ---cg-cs: none;
+}
+
+body[data-board3d="China-Grey"] .is3d .main-board cg-board:before {
+  background-image: url("../hashed/China-Grey.60205335.webp");
+}
+
+body[data-board3d="China-Grey"] .is3d .main-board coords {
+  ---cg-ccw: #e4e4ca;
+  ---cg-ccb: #6a6b68;
+  ---cg-cs: none;
+}
+
+body[data-board3d="China-Scarlet"] .is3d .main-board cg-board:before {
+  background-image: url("../hashed/China-Scarlet.cc433362.webp");
+}
+
+body[data-board3d="China-Scarlet"] .is3d .main-board coords {
+  ---cg-ccw: #e7e8cc;
+  ---cg-ccb: #ac161d;
+  ---cg-cs: none;
+}
+
+body[data-board3d="China-Yellow"] .is3d .main-board cg-board:before {
+  background-image: url("../hashed/China-Yellow.dc20ef71.webp");
+}
+
+body[data-board3d="China-Yellow"] .is3d .main-board coords {
+  ---cg-ccw: #e7e8cc;
+  ---cg-ccb: #c8dd1c;
+  ---cg-cs: none;
+}
+
+body[data-board3d="Classic-Blue"] .is3d .main-board cg-board:before {
+  background-image: url("../hashed/Classic-Blue.add3e249.webp");
+}
+
+body[data-board3d="Classic-Blue"] .is3d .main-board coords {
+  ---cg-ccw: #7193df;
+  ---cg-ccb: #5178a7;
+  ---cg-cs: none;
+}
+
+body[data-board3d="Gold-Silver"] .is3d .main-board cg-board:before {
+  background-image: url("../hashed/Gold-Silver.ccfd636e.webp");
+}
+
+body[data-board3d="Gold-Silver"] .is3d .main-board coords {
+  ---cg-ccw: #c0c3c8;
+  ---cg-ccb: #514d1d;
+  ---cg-cs: none;
+}
+
+body[data-board3d="Green-Glass"] .is3d .main-board cg-board:before {
+  background-image: url("../hashed/Green-Glass.0d9f61d1.webp");
+}
+
+body[data-board3d="Green-Glass"] .is3d .main-board coords {
+  ---cg-ccw: #f7fafa;
+  ---cg-ccb: #a1ffb4;
+  ---cg-cs: none;
+}
+
+body[data-board3d="Light-Wood"] .is3d .main-board cg-board:before {
+  background-image: url("../hashed/Light-Wood.a8470c70.webp");
+}
+
+body[data-board3d="Light-Wood"] .is3d .main-board coords {
+  ---cg-ccw: #dacc9f;
+  ---cg-ccb: #ac7231;
+  ---cg-cs: none;
+}
+
+body[data-board3d="Power-Coated"] .is3d .main-board cg-board:before {
+  background-image: url("../hashed/Power-Coated.ae94c6b8.webp");
+}
+
+body[data-board3d="Power-Coated"] .is3d .main-board coords {
+  ---cg-ccw: #d5dad4;
+  ---cg-ccb: #939697;
+  ---cg-cs: none;
+}
+
+body[data-board3d="Purple-Black"] .is3d .main-board cg-board:before {
+  background-image: url("../hashed/Purple-Black.b29e2432.webp");
+}
+
+body[data-board3d="Purple-Black"] .is3d .main-board coords {
+  ---cg-ccw: #bd00ac;
+  ---cg-ccb: #3e4042;
+  ---cg-cs: none;
+}
+
+body[data-board3d="Rosewood"] .is3d .main-board cg-board:before {
+  background-image: url("../hashed/Rosewood.77624b0f.webp");
+}
+
+body[data-board3d="Rosewood"] .is3d .main-board coords {
+  ---cg-ccw: #fae7df;
+  ---cg-ccb: #d68170;
+  ---cg-cs: none;
+}
+
+body[data-board3d="Wood-Glass"] .is3d .main-board cg-board:before {
+  background-image: url("../hashed/Wood-Glass.e11f3b6a.webp");
+}
+
+body[data-board3d="Wood-Glass"] .is3d .main-board coords {
+  ---cg-ccw: #dbdae7;
+  ---cg-ccb: #e4c384;
+  ---cg-cs: none;
+}
+
+body[data-board3d="Marble"] .is3d .main-board cg-board:before {
+  background-image: url("../hashed/Marble.e02085d6.webp");
+}
+
+body[data-board3d="Marble"] .is3d .main-board coords {
+  ---cg-ccw: #5a9475;
+  ---cg-ccb: #265e41;
+  ---cg-cs: none;
+}
+
+body[data-board3d="Wax"] .is3d .main-board cg-board:before {
+  background-image: url("../hashed/Wax.b297f963.webp");
+}
+
+body[data-board3d="Wax"] .is3d .main-board coords {
+  ---cg-ccw: #dbba8e;
+  ---cg-ccb: #d25563;
+  ---cg-cs: none;
+}
+
+body[data-board3d="Jade"] .is3d .main-board cg-board:before {
+  background-image: url("../hashed/Jade.ca834900.webp");
+}
+
+body[data-board3d="Jade"] .is3d .main-board coords {
+  ---cg-ccw: #9b9591;
+  ---cg-ccb: #134e35;
+  ---cg-cs: none;
+}
+
+body[data-board3d="Woodi"] .is3d .main-board cg-board:before {
+  background-image: url("../hashed/Woodi.dd49d4ac.webp");
+}
+
+body[data-board3d="Woodi"] .is3d .main-board coords {
+  ---cg-ccw: #80713c;
+  ---cg-ccb: #62521a;
+  ---cg-cs: none;
+}
+
+body[data-piece-set3d="Staunton"] .main-board .pawn.white, body[data-piece-set3d="Staunton"] .no-square .pawn.white {
+  background-image: url("../hashed/White-Pawn.bf20d1a7.webp");
+}
+
+body[data-piece-set3d="Staunton"] .main-board .bishop.white, body[data-piece-set3d="Staunton"] .no-square .bishop.white {
+  background-image: url("../hashed/White-Bishop.667cb667.webp");
+}
+
+body[data-piece-set3d="Staunton"] .main-board .knight.white, body[data-piece-set3d="Staunton"] .no-square .knight.white {
+  background-image: url("../hashed/White-Knight.76f9c045.webp");
+}
+
+body[data-piece-set3d="Staunton"] .main-board .rook.white, body[data-piece-set3d="Staunton"] .no-square .rook.white {
+  background-image: url("../hashed/White-Rook.4b89cab2.webp");
+}
+
+body[data-piece-set3d="Staunton"] .main-board .queen.white, body[data-piece-set3d="Staunton"] .no-square .queen.white {
+  background-image: url("../hashed/White-Queen.77d9efe6.webp");
+}
+
+body[data-piece-set3d="Staunton"] .main-board .king.white, body[data-piece-set3d="Staunton"] .no-square .king.white {
+  background-image: url("../hashed/White-King.fd1d5fc0.webp");
+}
+
+body[data-piece-set3d="Staunton"] .main-board .pawn.black, body[data-piece-set3d="Staunton"] .no-square .pawn.black {
+  background-image: url("../hashed/Black-Pawn.3d27b5cc.webp");
+}
+
+body[data-piece-set3d="Staunton"] .main-board .bishop.black, body[data-piece-set3d="Staunton"] .no-square .bishop.black {
+  background-image: url("../hashed/Black-Bishop.4c45c972.webp");
+}
+
+body[data-piece-set3d="Staunton"] .main-board .knight.black, body[data-piece-set3d="Staunton"] .no-square .knight.black {
+  background-image: url("../hashed/Black-Knight.6956cbc7.webp");
+}
+
+body[data-piece-set3d="Staunton"] .main-board .rook.black, body[data-piece-set3d="Staunton"] .no-square .rook.black {
+  background-image: url("../hashed/Black-Rook.4ceb172a.webp");
+}
+
+body[data-piece-set3d="Staunton"] .main-board .queen.black, body[data-piece-set3d="Staunton"] .no-square .queen.black {
+  background-image: url("../hashed/Black-Queen.149795b6.webp");
+}
+
+body[data-piece-set3d="Staunton"] .main-board .king.black, body[data-piece-set3d="Staunton"] .no-square .king.black {
+  background-image: url("../hashed/Black-King.e83cebe0.webp");
+}
+
+body[data-piece-set3d="Basic"] .main-board .pawn.white, body[data-piece-set3d="Basic"] .no-square .pawn.white {
+  background-image: url("../hashed/White-Pawn.78343088.webp");
+}
+
+body[data-piece-set3d="Basic"] .main-board .bishop.white, body[data-piece-set3d="Basic"] .no-square .bishop.white {
+  background-image: url("../hashed/White-Bishop.4dca415b.webp");
+}
+
+body[data-piece-set3d="Basic"] .main-board .knight.white, body[data-piece-set3d="Basic"] .no-square .knight.white {
+  background-image: url("../hashed/White-Knight.a5997e2d.webp");
+}
+
+body[data-piece-set3d="Basic"] .main-board .rook.white, body[data-piece-set3d="Basic"] .no-square .rook.white {
+  background-image: url("../hashed/White-Rook.8dc951ff.webp");
+}
+
+body[data-piece-set3d="Basic"] .main-board .queen.white, body[data-piece-set3d="Basic"] .no-square .queen.white {
+  background-image: url("../hashed/White-Queen.b9996577.webp");
+}
+
+body[data-piece-set3d="Basic"] .main-board .king.white, body[data-piece-set3d="Basic"] .no-square .king.white {
+  background-image: url("../hashed/White-King.93f9ca53.webp");
+}
+
+body[data-piece-set3d="Basic"] .main-board .pawn.black, body[data-piece-set3d="Basic"] .no-square .pawn.black {
+  background-image: url("../hashed/Black-Pawn.723489c3.webp");
+}
+
+body[data-piece-set3d="Basic"] .main-board .bishop.black, body[data-piece-set3d="Basic"] .no-square .bishop.black {
+  background-image: url("../hashed/Black-Bishop.aac5652a.webp");
+}
+
+body[data-piece-set3d="Basic"] .main-board .knight.black, body[data-piece-set3d="Basic"] .no-square .knight.black {
+  background-image: url("../hashed/Black-Knight.f91804e7.webp");
+}
+
+body[data-piece-set3d="Basic"] .main-board .rook.black, body[data-piece-set3d="Basic"] .no-square .rook.black {
+  background-image: url("../hashed/Black-Rook.0f93ac7f.webp");
+}
+
+body[data-piece-set3d="Basic"] .main-board .queen.black, body[data-piece-set3d="Basic"] .no-square .queen.black {
+  background-image: url("../hashed/Black-Queen.1d6202a3.webp");
+}
+
+body[data-piece-set3d="Basic"] .main-board .king.black, body[data-piece-set3d="Basic"] .no-square .king.black {
+  background-image: url("../hashed/Black-King.0252ae0e.webp");
+}
+
+body[data-piece-set3d="Basic"] .main-board .orientation-black .bishop.white {
+  background-image: url("../hashed/White-Bishop-Flipped.09f5ebd6.webp");
+}
+
+body[data-piece-set3d="Basic"] .main-board .orientation-black .knight.white {
+  background-image: url("../hashed/White-Knight-Flipped.5534a24a.webp");
+}
+
+body[data-piece-set3d="Basic"] .main-board .orientation-white .bishop.black {
+  background-image: url("../hashed/Black-Bishop-Flipped.c999e1cc.webp");
+}
+
+body[data-piece-set3d="Basic"] .main-board .orientation-white .knight.black {
+  background-image: url("../hashed/Black-Knight-Flipped.b8f98193.webp");
+}
+
+body[data-piece-set3d="Experimental"] .main-board .pawn.white, body[data-piece-set3d="Experimental"] .no-square .pawn.white {
+  background-image: url("../hashed/White-Pawn.801122ca.webp");
+}
+
+body[data-piece-set3d="Experimental"] .main-board .bishop.white, body[data-piece-set3d="Experimental"] .no-square .bishop.white {
+  background-image: url("../hashed/White-Bishop.7b824e9a.webp");
+}
+
+body[data-piece-set3d="Experimental"] .main-board .knight.white, body[data-piece-set3d="Experimental"] .no-square .knight.white {
+  background-image: url("../hashed/White-Knight.ed2bc846.webp");
+}
+
+body[data-piece-set3d="Experimental"] .main-board .rook.white, body[data-piece-set3d="Experimental"] .no-square .rook.white {
+  background-image: url("../hashed/White-Rook.9dcd59a3.webp");
+}
+
+body[data-piece-set3d="Experimental"] .main-board .queen.white, body[data-piece-set3d="Experimental"] .no-square .queen.white {
+  background-image: url("../hashed/White-Queen.6923331f.webp");
+}
+
+body[data-piece-set3d="Experimental"] .main-board .king.white, body[data-piece-set3d="Experimental"] .no-square .king.white {
+  background-image: url("../hashed/White-King.df5770cc.webp");
+}
+
+body[data-piece-set3d="Experimental"] .main-board .pawn.black, body[data-piece-set3d="Experimental"] .no-square .pawn.black {
+  background-image: url("../hashed/Black-Pawn.fa8cad6e.webp");
+}
+
+body[data-piece-set3d="Experimental"] .main-board .bishop.black, body[data-piece-set3d="Experimental"] .no-square .bishop.black {
+  background-image: url("../hashed/Black-Bishop.0dbf5b11.webp");
+}
+
+body[data-piece-set3d="Experimental"] .main-board .knight.black, body[data-piece-set3d="Experimental"] .no-square .knight.black {
+  background-image: url("../hashed/Black-Knight.88aebf58.webp");
+}
+
+body[data-piece-set3d="Experimental"] .main-board .rook.black, body[data-piece-set3d="Experimental"] .no-square .rook.black {
+  background-image: url("../hashed/Black-Rook.34e78461.webp");
+}
+
+body[data-piece-set3d="Experimental"] .main-board .queen.black, body[data-piece-set3d="Experimental"] .no-square .queen.black {
+  background-image: url("../hashed/Black-Queen.64493e28.webp");
+}
+
+body[data-piece-set3d="Experimental"] .main-board .king.black, body[data-piece-set3d="Experimental"] .no-square .king.black {
+  background-image: url("../hashed/Black-King.59d2456a.webp");
+}
+
+body[data-piece-set3d="Experimental"] .main-board .orientation-black .bishop.white {
+  background-image: url("../hashed/White-Bishop-Flipped.cacfa219.webp");
+}
+
+body[data-piece-set3d="Experimental"] .main-board .orientation-black .knight.white {
+  background-image: url("../hashed/White-Knight-Flipped.bf25e93a.webp");
+}
+
+body[data-piece-set3d="Experimental"] .main-board .orientation-white .bishop.black {
+  background-image: url("../hashed/Black-Bishop-Flipped.9b0fc030.webp");
+}
+
+body[data-piece-set3d="Experimental"] .main-board .orientation-white .knight.black {
+  background-image: url("../hashed/Black-Knight-Flipped.c6af5c9a.webp");
+}
+
+body[data-piece-set3d="Glass"] .main-board .pawn.white, body[data-piece-set3d="Glass"] .no-square .pawn.white {
+  background-image: url("../hashed/White-Pawn.c214e41e.webp");
+}
+
+body[data-piece-set3d="Glass"] .main-board .bishop.white, body[data-piece-set3d="Glass"] .no-square .bishop.white {
+  background-image: url("../hashed/White-Bishop.36e809d9.webp");
+}
+
+body[data-piece-set3d="Glass"] .main-board .knight.white, body[data-piece-set3d="Glass"] .no-square .knight.white {
+  background-image: url("../hashed/White-Knight.a25980fd.webp");
+}
+
+body[data-piece-set3d="Glass"] .main-board .rook.white, body[data-piece-set3d="Glass"] .no-square .rook.white {
+  background-image: url("../hashed/White-Rook.ff394653.webp");
+}
+
+body[data-piece-set3d="Glass"] .main-board .queen.white, body[data-piece-set3d="Glass"] .no-square .queen.white {
+  background-image: url("../hashed/White-Queen.7fc32909.webp");
+}
+
+body[data-piece-set3d="Glass"] .main-board .king.white, body[data-piece-set3d="Glass"] .no-square .king.white {
+  background-image: url("../hashed/White-King.88c1cd95.webp");
+}
+
+body[data-piece-set3d="Glass"] .main-board .pawn.black, body[data-piece-set3d="Glass"] .no-square .pawn.black {
+  background-image: url("../hashed/Black-Pawn.7878d6cc.webp");
+}
+
+body[data-piece-set3d="Glass"] .main-board .bishop.black, body[data-piece-set3d="Glass"] .no-square .bishop.black {
+  background-image: url("../hashed/Black-Bishop.95e57662.webp");
+}
+
+body[data-piece-set3d="Glass"] .main-board .knight.black, body[data-piece-set3d="Glass"] .no-square .knight.black {
+  background-image: url("../hashed/Black-Knight.03377c80.webp");
+}
+
+body[data-piece-set3d="Glass"] .main-board .rook.black, body[data-piece-set3d="Glass"] .no-square .rook.black {
+  background-image: url("../hashed/Black-Rook.b9b3179c.webp");
+}
+
+body[data-piece-set3d="Glass"] .main-board .queen.black, body[data-piece-set3d="Glass"] .no-square .queen.black {
+  background-image: url("../hashed/Black-Queen.d548abcf.webp");
+}
+
+body[data-piece-set3d="Glass"] .main-board .king.black, body[data-piece-set3d="Glass"] .no-square .king.black {
+  background-image: url("../hashed/Black-King.0767d4f8.webp");
+}
+
+body[data-piece-set3d="Glass"] .main-board .orientation-black .bishop.white {
+  background-image: url("../hashed/White-Bishop-Flipped.6a710acf.webp");
+}
+
+body[data-piece-set3d="Glass"] .main-board .orientation-black .knight.white {
+  background-image: url("../hashed/White-Knight-Flipped.75783338.webp");
+}
+
+body[data-piece-set3d="Glass"] .main-board .orientation-white .bishop.black {
+  background-image: url("../hashed/Black-Bishop-Flipped.23e8b2dd.webp");
+}
+
+body[data-piece-set3d="Glass"] .main-board .orientation-white .knight.black {
+  background-image: url("../hashed/Black-Knight-Flipped.c5b4bf58.webp");
+}
+
+body[data-piece-set3d="Metal"] .main-board .pawn.white, body[data-piece-set3d="Metal"] .no-square .pawn.white {
+  background-image: url("../hashed/White-Pawn.d629389e.webp");
+}
+
+body[data-piece-set3d="Metal"] .main-board .bishop.white, body[data-piece-set3d="Metal"] .no-square .bishop.white {
+  background-image: url("../hashed/White-Bishop.d2fc6aed.webp");
+}
+
+body[data-piece-set3d="Metal"] .main-board .knight.white, body[data-piece-set3d="Metal"] .no-square .knight.white {
+  background-image: url("../hashed/White-Knight.998603a4.webp");
+}
+
+body[data-piece-set3d="Metal"] .main-board .rook.white, body[data-piece-set3d="Metal"] .no-square .rook.white {
+  background-image: url("../hashed/White-Rook.ef314460.webp");
+}
+
+body[data-piece-set3d="Metal"] .main-board .queen.white, body[data-piece-set3d="Metal"] .no-square .queen.white {
+  background-image: url("../hashed/White-Queen.2606f0c1.webp");
+}
+
+body[data-piece-set3d="Metal"] .main-board .king.white, body[data-piece-set3d="Metal"] .no-square .king.white {
+  background-image: url("../hashed/White-King.1d2d19ca.webp");
+}
+
+body[data-piece-set3d="Metal"] .main-board .pawn.black, body[data-piece-set3d="Metal"] .no-square .pawn.black {
+  background-image: url("../hashed/Black-Pawn.2470a13f.webp");
+}
+
+body[data-piece-set3d="Metal"] .main-board .bishop.black, body[data-piece-set3d="Metal"] .no-square .bishop.black {
+  background-image: url("../hashed/Black-Bishop.84b2e02b.webp");
+}
+
+body[data-piece-set3d="Metal"] .main-board .knight.black, body[data-piece-set3d="Metal"] .no-square .knight.black {
+  background-image: url("../hashed/Black-Knight.9fa64d66.webp");
+}
+
+body[data-piece-set3d="Metal"] .main-board .rook.black, body[data-piece-set3d="Metal"] .no-square .rook.black {
+  background-image: url("../hashed/Black-Rook.1e9f4281.webp");
+}
+
+body[data-piece-set3d="Metal"] .main-board .queen.black, body[data-piece-set3d="Metal"] .no-square .queen.black {
+  background-image: url("../hashed/Black-Queen.aa5baf25.webp");
+}
+
+body[data-piece-set3d="Metal"] .main-board .king.black, body[data-piece-set3d="Metal"] .no-square .king.black {
+  background-image: url("../hashed/Black-King.c239bb96.webp");
+}
+
+body[data-piece-set3d="Metal"] .main-board .orientation-black .bishop.white {
+  background-image: url("../hashed/White-Bishop-Flipped.5aaee257.webp");
+}
+
+body[data-piece-set3d="Metal"] .main-board .orientation-black .knight.white {
+  background-image: url("../hashed/White-Knight-Flipped.4aaae371.webp");
+}
+
+body[data-piece-set3d="Metal"] .main-board .orientation-white .bishop.black {
+  background-image: url("../hashed/Black-Bishop-Flipped.ade4e7b0.webp");
+}
+
+body[data-piece-set3d="Metal"] .main-board .orientation-white .knight.black {
+  background-image: url("../hashed/Black-Knight-Flipped.cd1a541e.webp");
+}
+
+body[data-piece-set3d="ModernJade"] .main-board .pawn.white, body[data-piece-set3d="ModernJade"] .no-square .pawn.white {
+  background-image: url("../hashed/White-Pawn.90bbcf19.webp");
+}
+
+body[data-piece-set3d="ModernJade"] .main-board .bishop.white, body[data-piece-set3d="ModernJade"] .no-square .bishop.white {
+  background-image: url("../hashed/White-Bishop.f178e3e0.webp");
+}
+
+body[data-piece-set3d="ModernJade"] .main-board .knight.white, body[data-piece-set3d="ModernJade"] .no-square .knight.white {
+  background-image: url("../hashed/White-Knight.f45abff9.webp");
+}
+
+body[data-piece-set3d="ModernJade"] .main-board .rook.white, body[data-piece-set3d="ModernJade"] .no-square .rook.white {
+  background-image: url("../hashed/White-Rook.1c3f8c8c.webp");
+}
+
+body[data-piece-set3d="ModernJade"] .main-board .queen.white, body[data-piece-set3d="ModernJade"] .no-square .queen.white {
+  background-image: url("../hashed/White-Queen.8d65479b.webp");
+}
+
+body[data-piece-set3d="ModernJade"] .main-board .king.white, body[data-piece-set3d="ModernJade"] .no-square .king.white {
+  background-image: url("../hashed/White-King.ce854f05.webp");
+}
+
+body[data-piece-set3d="ModernJade"] .main-board .pawn.black, body[data-piece-set3d="ModernJade"] .no-square .pawn.black {
+  background-image: url("../hashed/Black-Pawn.ba532636.webp");
+}
+
+body[data-piece-set3d="ModernJade"] .main-board .bishop.black, body[data-piece-set3d="ModernJade"] .no-square .bishop.black {
+  background-image: url("../hashed/Black-Bishop.b50e887e.webp");
+}
+
+body[data-piece-set3d="ModernJade"] .main-board .knight.black, body[data-piece-set3d="ModernJade"] .no-square .knight.black {
+  background-image: url("../hashed/Black-Knight.860cd3eb.webp");
+}
+
+body[data-piece-set3d="ModernJade"] .main-board .rook.black, body[data-piece-set3d="ModernJade"] .no-square .rook.black {
+  background-image: url("../hashed/Black-Rook.5ec07b85.webp");
+}
+
+body[data-piece-set3d="ModernJade"] .main-board .queen.black, body[data-piece-set3d="ModernJade"] .no-square .queen.black {
+  background-image: url("../hashed/Black-Queen.ebefe95e.webp");
+}
+
+body[data-piece-set3d="ModernJade"] .main-board .king.black, body[data-piece-set3d="ModernJade"] .no-square .king.black {
+  background-image: url("../hashed/Black-King.5bf1f0ee.webp");
+}
+
+body[data-piece-set3d="ModernJade"] .main-board .orientation-black .bishop.white {
+  background-image: url("../hashed/White-Bishop-Flipped.7322538f.webp");
+}
+
+body[data-piece-set3d="ModernJade"] .main-board .orientation-black .knight.white {
+  background-image: url("../hashed/White-Knight-Flipped.53c2d802.webp");
+}
+
+body[data-piece-set3d="ModernJade"] .main-board .orientation-white .bishop.black {
+  background-image: url("../hashed/Black-Bishop-Flipped.cdbc9889.webp");
+}
+
+body[data-piece-set3d="ModernJade"] .main-board .orientation-white .knight.black {
+  background-image: url("../hashed/Black-Knight-Flipped.7ffd6120.webp");
+}
+
+body[data-piece-set3d="ModernWood"] .main-board .pawn.white, body[data-piece-set3d="ModernWood"] .no-square .pawn.white {
+  background-image: url("../hashed/White-Pawn.bde72b07.webp");
+}
+
+body[data-piece-set3d="ModernWood"] .main-board .bishop.white, body[data-piece-set3d="ModernWood"] .no-square .bishop.white {
+  background-image: url("../hashed/White-Bishop.88eff7f7.webp");
+}
+
+body[data-piece-set3d="ModernWood"] .main-board .knight.white, body[data-piece-set3d="ModernWood"] .no-square .knight.white {
+  background-image: url("../hashed/White-Knight.5900ed66.webp");
+}
+
+body[data-piece-set3d="ModernWood"] .main-board .rook.white, body[data-piece-set3d="ModernWood"] .no-square .rook.white {
+  background-image: url("../hashed/White-Rook.71c9b3f6.webp");
+}
+
+body[data-piece-set3d="ModernWood"] .main-board .queen.white, body[data-piece-set3d="ModernWood"] .no-square .queen.white {
+  background-image: url("../hashed/White-Queen.13a2fb78.webp");
+}
+
+body[data-piece-set3d="ModernWood"] .main-board .king.white, body[data-piece-set3d="ModernWood"] .no-square .king.white {
+  background-image: url("../hashed/White-King.64108484.webp");
+}
+
+body[data-piece-set3d="ModernWood"] .main-board .pawn.black, body[data-piece-set3d="ModernWood"] .no-square .pawn.black {
+  background-image: url("../hashed/Black-Pawn.18ba95d0.webp");
+}
+
+body[data-piece-set3d="ModernWood"] .main-board .bishop.black, body[data-piece-set3d="ModernWood"] .no-square .bishop.black {
+  background-image: url("../hashed/Black-Bishop.fbd6b565.webp");
+}
+
+body[data-piece-set3d="ModernWood"] .main-board .knight.black, body[data-piece-set3d="ModernWood"] .no-square .knight.black {
+  background-image: url("../hashed/Black-Knight.8d1dafcf.webp");
+}
+
+body[data-piece-set3d="ModernWood"] .main-board .rook.black, body[data-piece-set3d="ModernWood"] .no-square .rook.black {
+  background-image: url("../hashed/Black-Rook.1deae2d6.webp");
+}
+
+body[data-piece-set3d="ModernWood"] .main-board .queen.black, body[data-piece-set3d="ModernWood"] .no-square .queen.black {
+  background-image: url("../hashed/Black-Queen.4e62f4ac.webp");
+}
+
+body[data-piece-set3d="ModernWood"] .main-board .king.black, body[data-piece-set3d="ModernWood"] .no-square .king.black {
+  background-image: url("../hashed/Black-King.66c07c24.webp");
+}
+
+body[data-piece-set3d="ModernWood"] .main-board .orientation-black .bishop.white {
+  background-image: url("../hashed/White-Bishop-Flipped.353cda37.webp");
+}
+
+body[data-piece-set3d="ModernWood"] .main-board .orientation-black .knight.white {
+  background-image: url("../hashed/White-Knight-Flipped.3befc7ac.webp");
+}
+
+body[data-piece-set3d="ModernWood"] .main-board .orientation-white .bishop.black {
+  background-image: url("../hashed/Black-Bishop-Flipped.39323b1e.webp");
+}
+
+body[data-piece-set3d="ModernWood"] .main-board .orientation-white .knight.black {
+  background-image: url("../hashed/Black-Knight-Flipped.3450a27e.webp");
+}
+
+body[data-piece-set3d="RedVBlue"] .main-board .pawn.white, body[data-piece-set3d="RedVBlue"] .no-square .pawn.white {
+  background-image: url("../hashed/White-Pawn.bbc96ed8.webp");
+}
+
+body[data-piece-set3d="RedVBlue"] .main-board .bishop.white, body[data-piece-set3d="RedVBlue"] .no-square .bishop.white {
+  background-image: url("../hashed/White-Bishop.802701d8.webp");
+}
+
+body[data-piece-set3d="RedVBlue"] .main-board .knight.white, body[data-piece-set3d="RedVBlue"] .no-square .knight.white {
+  background-image: url("../hashed/White-Knight.a941283a.webp");
+}
+
+body[data-piece-set3d="RedVBlue"] .main-board .rook.white, body[data-piece-set3d="RedVBlue"] .no-square .rook.white {
+  background-image: url("../hashed/White-Rook.a43e0c14.webp");
+}
+
+body[data-piece-set3d="RedVBlue"] .main-board .queen.white, body[data-piece-set3d="RedVBlue"] .no-square .queen.white {
+  background-image: url("../hashed/White-Queen.3e2db55b.webp");
+}
+
+body[data-piece-set3d="RedVBlue"] .main-board .king.white, body[data-piece-set3d="RedVBlue"] .no-square .king.white {
+  background-image: url("../hashed/White-King.f11dda08.webp");
+}
+
+body[data-piece-set3d="RedVBlue"] .main-board .pawn.black, body[data-piece-set3d="RedVBlue"] .no-square .pawn.black {
+  background-image: url("../hashed/Black-Pawn.ccc0cb63.webp");
+}
+
+body[data-piece-set3d="RedVBlue"] .main-board .bishop.black, body[data-piece-set3d="RedVBlue"] .no-square .bishop.black {
+  background-image: url("../hashed/Black-Bishop.15c73c23.webp");
+}
+
+body[data-piece-set3d="RedVBlue"] .main-board .knight.black, body[data-piece-set3d="RedVBlue"] .no-square .knight.black {
+  background-image: url("../hashed/Black-Knight.78963b34.webp");
+}
+
+body[data-piece-set3d="RedVBlue"] .main-board .rook.black, body[data-piece-set3d="RedVBlue"] .no-square .rook.black {
+  background-image: url("../hashed/Black-Rook.a1261aff.webp");
+}
+
+body[data-piece-set3d="RedVBlue"] .main-board .queen.black, body[data-piece-set3d="RedVBlue"] .no-square .queen.black {
+  background-image: url("../hashed/Black-Queen.3aa07c68.webp");
+}
+
+body[data-piece-set3d="RedVBlue"] .main-board .king.black, body[data-piece-set3d="RedVBlue"] .no-square .king.black {
+  background-image: url("../hashed/Black-King.ded4dd2e.webp");
+}
+
+body[data-piece-set3d="RedVBlue"] .main-board .orientation-black .bishop.white {
+  background-image: url("../hashed/White-Bishop-Flipped.2db4af6d.webp");
+}
+
+body[data-piece-set3d="RedVBlue"] .main-board .orientation-black .knight.white {
+  background-image: url("../hashed/White-Knight-Flipped.f1363392.webp");
+}
+
+body[data-piece-set3d="RedVBlue"] .main-board .orientation-white .bishop.black {
+  background-image: url("../hashed/Black-Bishop-Flipped.19a18887.webp");
+}
+
+body[data-piece-set3d="RedVBlue"] .main-board .orientation-white .knight.black {
+  background-image: url("../hashed/Black-Knight-Flipped.d3e15cdc.webp");
+}
+
+body[data-piece-set3d="Trimmed"] .main-board .pawn.white, body[data-piece-set3d="Trimmed"] .no-square .pawn.white {
+  background-image: url("../hashed/White-Pawn.8a101b4d.webp");
+}
+
+body[data-piece-set3d="Trimmed"] .main-board .bishop.white, body[data-piece-set3d="Trimmed"] .no-square .bishop.white {
+  background-image: url("../hashed/White-Bishop.ad5e5306.webp");
+}
+
+body[data-piece-set3d="Trimmed"] .main-board .knight.white, body[data-piece-set3d="Trimmed"] .no-square .knight.white {
+  background-image: url("../hashed/White-Knight.87ece924.webp");
+}
+
+body[data-piece-set3d="Trimmed"] .main-board .rook.white, body[data-piece-set3d="Trimmed"] .no-square .rook.white {
+  background-image: url("../hashed/White-Rook.f6971478.webp");
+}
+
+body[data-piece-set3d="Trimmed"] .main-board .queen.white, body[data-piece-set3d="Trimmed"] .no-square .queen.white {
+  background-image: url("../hashed/White-Queen.08916c6d.webp");
+}
+
+body[data-piece-set3d="Trimmed"] .main-board .king.white, body[data-piece-set3d="Trimmed"] .no-square .king.white {
+  background-image: url("../hashed/White-King.7aa2dfa1.webp");
+}
+
+body[data-piece-set3d="Trimmed"] .main-board .pawn.black, body[data-piece-set3d="Trimmed"] .no-square .pawn.black {
+  background-image: url("../hashed/Black-Pawn.9c833c36.webp");
+}
+
+body[data-piece-set3d="Trimmed"] .main-board .bishop.black, body[data-piece-set3d="Trimmed"] .no-square .bishop.black {
+  background-image: url("../hashed/Black-Bishop.78f8fc31.webp");
+}
+
+body[data-piece-set3d="Trimmed"] .main-board .knight.black, body[data-piece-set3d="Trimmed"] .no-square .knight.black {
+  background-image: url("../hashed/Black-Knight.5cb885b2.webp");
+}
+
+body[data-piece-set3d="Trimmed"] .main-board .rook.black, body[data-piece-set3d="Trimmed"] .no-square .rook.black {
+  background-image: url("../hashed/Black-Rook.387b17dc.webp");
+}
+
+body[data-piece-set3d="Trimmed"] .main-board .queen.black, body[data-piece-set3d="Trimmed"] .no-square .queen.black {
+  background-image: url("../hashed/Black-Queen.a06b5a20.webp");
+}
+
+body[data-piece-set3d="Trimmed"] .main-board .king.black, body[data-piece-set3d="Trimmed"] .no-square .king.black {
+  background-image: url("../hashed/Black-King.be78672e.webp");
+}
+
+body[data-piece-set3d="Trimmed"] .main-board .orientation-black .bishop.white {
+  background-image: url("../hashed/White-Bishop-Flipped.4d56b6e0.webp");
+}
+
+body[data-piece-set3d="Trimmed"] .main-board .orientation-black .knight.white {
+  background-image: url("../hashed/White-Knight-Flipped.354ba4d5.webp");
+}
+
+body[data-piece-set3d="Trimmed"] .main-board .orientation-white .bishop.black {
+  background-image: url("../hashed/Black-Bishop-Flipped.51d6e983.webp");
+}
+
+body[data-piece-set3d="Trimmed"] .main-board .orientation-white .knight.black {
+  background-image: url("../hashed/Black-Knight-Flipped.aa46c9bf.webp");
+}
+
+body[data-piece-set3d="Wood"] .main-board .pawn.white, body[data-piece-set3d="Wood"] .no-square .pawn.white {
+  background-image: url("../hashed/White-Pawn.d431b971.webp");
+}
+
+body[data-piece-set3d="Wood"] .main-board .bishop.white, body[data-piece-set3d="Wood"] .no-square .bishop.white {
+  background-image: url("../hashed/White-Bishop.e226a0c1.webp");
+}
+
+body[data-piece-set3d="Wood"] .main-board .knight.white, body[data-piece-set3d="Wood"] .no-square .knight.white {
+  background-image: url("../hashed/White-Knight.58c0f7d1.webp");
+}
+
+body[data-piece-set3d="Wood"] .main-board .rook.white, body[data-piece-set3d="Wood"] .no-square .rook.white {
+  background-image: url("../hashed/White-Rook.ad99cc20.webp");
+}
+
+body[data-piece-set3d="Wood"] .main-board .queen.white, body[data-piece-set3d="Wood"] .no-square .queen.white {
+  background-image: url("../hashed/White-Queen.1a706d9d.webp");
+}
+
+body[data-piece-set3d="Wood"] .main-board .king.white, body[data-piece-set3d="Wood"] .no-square .king.white {
+  background-image: url("../hashed/White-King.573d74c0.webp");
+}
+
+body[data-piece-set3d="Wood"] .main-board .pawn.black, body[data-piece-set3d="Wood"] .no-square .pawn.black {
+  background-image: url("../hashed/Black-Pawn.1374b045.webp");
+}
+
+body[data-piece-set3d="Wood"] .main-board .bishop.black, body[data-piece-set3d="Wood"] .no-square .bishop.black {
+  background-image: url("../hashed/Black-Bishop.9aa16586.webp");
+}
+
+body[data-piece-set3d="Wood"] .main-board .knight.black, body[data-piece-set3d="Wood"] .no-square .knight.black {
+  background-image: url("../hashed/Black-Knight.01aaf799.webp");
+}
+
+body[data-piece-set3d="Wood"] .main-board .rook.black, body[data-piece-set3d="Wood"] .no-square .rook.black {
+  background-image: url("../hashed/Black-Rook.f1736b64.webp");
+}
+
+body[data-piece-set3d="Wood"] .main-board .queen.black, body[data-piece-set3d="Wood"] .no-square .queen.black {
+  background-image: url("../hashed/Black-Queen.7874fbc1.webp");
+}
+
+body[data-piece-set3d="Wood"] .main-board .king.black, body[data-piece-set3d="Wood"] .no-square .king.black {
+  background-image: url("../hashed/Black-King.72db4ece.webp");
+}
+
+body[data-piece-set3d="Wood"] .main-board .orientation-black .bishop.white {
+  background-image: url("../hashed/White-Bishop-Flipped.6969567e.webp");
+}
+
+body[data-piece-set3d="Wood"] .main-board .orientation-black .knight.white {
+  background-image: url("../hashed/White-Knight-Flipped.411ef529.webp");
+}
+
+body[data-piece-set3d="Wood"] .main-board .orientation-white .bishop.black {
+  background-image: url("../hashed/Black-Bishop-Flipped.66e2f5c7.webp");
+}
+
+body[data-piece-set3d="Wood"] .main-board .orientation-white .knight.black {
+  background-image: url("../hashed/Black-Knight-Flipped.1076c08f.webp");
+}
+
+body[data-piece-set3d="CubesAndPi"] .main-board .pawn.white, body[data-piece-set3d="CubesAndPi"] .no-square .pawn.white {
+  background-image: url("../hashed/White-Pawn.ee9a5d87.webp");
+}
+
+body[data-piece-set3d="CubesAndPi"] .main-board .bishop.white, body[data-piece-set3d="CubesAndPi"] .no-square .bishop.white {
+  background-image: url("../hashed/White-Bishop.c7d54315.webp");
+}
+
+body[data-piece-set3d="CubesAndPi"] .main-board .knight.white, body[data-piece-set3d="CubesAndPi"] .no-square .knight.white {
+  background-image: url("../hashed/White-Knight.8141bf20.webp");
+}
+
+body[data-piece-set3d="CubesAndPi"] .main-board .rook.white, body[data-piece-set3d="CubesAndPi"] .no-square .rook.white {
+  background-image: url("../hashed/White-Rook.33e1d7a9.webp");
+}
+
+body[data-piece-set3d="CubesAndPi"] .main-board .queen.white, body[data-piece-set3d="CubesAndPi"] .no-square .queen.white {
+  background-image: url("../hashed/White-Queen.9a3f12d0.webp");
+}
+
+body[data-piece-set3d="CubesAndPi"] .main-board .king.white, body[data-piece-set3d="CubesAndPi"] .no-square .king.white {
+  background-image: url("../hashed/White-King.040448b3.webp");
+}
+
+body[data-piece-set3d="CubesAndPi"] .main-board .pawn.black, body[data-piece-set3d="CubesAndPi"] .no-square .pawn.black {
+  background-image: url("../hashed/Black-Pawn.8a6dfbe4.webp");
+}
+
+body[data-piece-set3d="CubesAndPi"] .main-board .bishop.black, body[data-piece-set3d="CubesAndPi"] .no-square .bishop.black {
+  background-image: url("../hashed/Black-Bishop.2b2f21bb.webp");
+}
+
+body[data-piece-set3d="CubesAndPi"] .main-board .knight.black, body[data-piece-set3d="CubesAndPi"] .no-square .knight.black {
+  background-image: url("../hashed/Black-Knight.d18e46e9.webp");
+}
+
+body[data-piece-set3d="CubesAndPi"] .main-board .rook.black, body[data-piece-set3d="CubesAndPi"] .no-square .rook.black {
+  background-image: url("../hashed/Black-Rook.62dedde3.webp");
+}
+
+body[data-piece-set3d="CubesAndPi"] .main-board .queen.black, body[data-piece-set3d="CubesAndPi"] .no-square .queen.black {
+  background-image: url("../hashed/Black-Queen.ee778c4d.webp");
+}
+
+body[data-piece-set3d="CubesAndPi"] .main-board .king.black, body[data-piece-set3d="CubesAndPi"] .no-square .king.black {
+  background-image: url("../hashed/Black-King.d9405771.webp");
+}
+
+body[data-piece-set3d="CubesAndPi"] .main-board .orientation-black .bishop.white {
+  background-image: url("../hashed/White-Bishop-Flipped.8f5c2a78.webp");
+}
+
+body[data-piece-set3d="CubesAndPi"] .main-board .orientation-black .knight.white {
+  background-image: url("../hashed/White-Knight-Flipped.7133ffe8.webp");
+}
+
+body[data-piece-set3d="CubesAndPi"] .main-board .orientation-white .bishop.black {
+  background-image: url("../hashed/Black-Bishop-Flipped.27db6bd9.webp");
+}
+
+body[data-piece-set3d="CubesAndPi"] .main-board .orientation-white .knight.black {
+  background-image: url("../hashed/Black-Knight-Flipped.97aeb3fb.webp");
+}
+
+#promotion-choice piece {
+  background-position: 0 -6px;
+  width: 140.625%;
+  height: 197.925%;
+  top: 0;
+  left: -18%;
+  transform: scale(.7) translateY(-45%);
+}
+
+.main-board, .eval-gauge {
+  margin-top: calc(var(---cg-height) * 2 / 100);
+}
+
+@media (min-width: 799.3px), (orientation: landscape) {
+  .board-resize {
+    bottom: 8px !important;
+  }
+}

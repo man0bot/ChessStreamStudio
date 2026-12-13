@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../node_modules/.pnpm/@emoji-mart+data@1.2.1/node_modules/@emoji-mart/data/i18n/es.json"],
+  "sourcesContent": ["{\n  \"search\": \"Buscar\",\n  \"search_no_results_1\": \"Vaya!\",\n  \"search_no_results_2\": \"Ese emoji no se pudo encontrar\",\n  \"pick\": \"Elige un emoji\u2026\",\n  \"add_custom\": \"A\u00F1adir emoji personalizado\",\n  \"categories\": {\n    \"activity\": \"Actividades\",\n    \"custom\": \"Personalizados\",\n    \"flags\": \"Banderas\",\n    \"foods\": \"Comida y Bebida\",\n    \"frequent\": \"Usados con frecuencia\",\n    \"nature\": \"Animales y Naturaleza\",\n    \"objects\": \"Objetos\",\n    \"people\": \"Emoticonos y Personas\",\n    \"places\": \"Viajes y Destinos\",\n    \"search\": \"Resultados de la b\u00FAsqueda\",\n    \"symbols\": \"S\u00EDmbolos\"\n  },\n  \"skins\": {\n    \"choose\": \"Elige el tono de piel predeterminado\",\n    \"1\": \"Sin tono\",\n    \"2\": \"Claro\",\n    \"3\": \"Medio-Claro\",\n    \"4\": \"Medio\",\n    \"5\": \"Medio-Oscuro\",\n    \"6\": \"Oscuro\"\n  }\n}\n"],
+  "mappings": ";;;AACE,aAAU;AACV,0BAAuB;AACvB,0BAAuB;AACvB,WAAQ;AACR,iBAAc;AACd,iBAAc;AAAA,EACZ,UAAY;AAAA,EACZ,QAAU;AAAA,EACV,OAAS;AAAA,EACT,OAAS;AAAA,EACT,UAAY;AAAA,EACZ,QAAU;AAAA,EACV,SAAW;AAAA,EACX,QAAU;AAAA,EACV,QAAU;AAAA,EACV,QAAU;AAAA,EACV,SAAW;AACb;AACA,YAAS;AAAA,EACP,QAAU;AAAA,EACV,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AACP;AA3BF;AAAA,EACE;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EAaA;AASF;",
+  "names": []
+}

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../ui/simul/src/simul.home.ts"],
+  "sourcesContent": ["import { pubsub } from 'lib/pubsub';\nimport { wsConnect } from 'lib/socket';\n\nsite.load.then(() => {\n  wsConnect(`/socket/v5`, false, { params: { flag: 'simul' } });\n  pubsub.on('socket.in.reload', async () => {\n    const rsp = await fetch('/simul/reload');\n    const html = await rsp.text();\n    $('.simul-list__content').html(html);\n    pubsub.emit('content-loaded');\n  });\n});\n"],
+  "mappings": ";;;;;;;;;;;;;;AAGA,KAAK,KAAK,KAAK,MAAM;AACnB,YAAU,cAAc,OAAO,EAAE,QAAQ,EAAE,MAAM,QAAQ,EAAE,CAAC;AAC5D,SAAO,GAAG,oBAAoB,YAAY;AACxC,UAAM,MAAM,MAAM,MAAM,eAAe;AACvC,UAAM,OAAO,MAAM,IAAI,KAAK;AAC5B,MAAE,sBAAsB,EAAE,KAAK,IAAI;AACnC,WAAO,KAAK,gBAAgB;AAAA,EAC9B,CAAC;AACH,CAAC;",
+  "names": []
+}

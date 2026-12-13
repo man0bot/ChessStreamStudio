@@ -1,0 +1,78 @@
+.keyboard-move {
+  flex-flow: row;
+  align-items: center;
+  display: flex;
+}
+
+kbd {
+  --c-kbd-border: hsl(from var(--c-border) h s calc(l + 5));
+  --c-kbd-border-bottom: hsl(from var(--c-border) h s calc(l + 15));
+  --c-kbd-bg: var(--c-bg-zebra2);
+  --c-kbd-color: var(--c-font);
+}
+
+:where(html.light) kbd {
+  --c-kbd-border: hsl(from var(--c-border) h s calc(l - 5));
+  --c-kbd-border-bottom: hsl(from var(--c-border) h s calc(l - 15));
+  --c-kbd-bg: var(--c-bg-zebra);
+}
+
+kbd {
+  color: var(--c-kbd-color);
+  vertical-align: middle;
+  background-color: var(--c-kbd-bg);
+  border: solid 1px var(--c-kbd-border);
+  border-bottom-color: var(--c-kbd-border-bottom);
+  box-shadow: inset 0 -1px 0 var(--c-kbd-border-bottom), 0 1px 3px 0 #0000001a;
+  border-radius: 3px;
+  margin-inline-start: 3px;
+  padding: 0 4px 2px;
+  font-family: monospace;
+  line-height: 15px;
+  display: inline-block;
+}
+
+.keyboard-move {
+  height: -webkit-fit-content;
+  height: fit-content;
+}
+
+.keyboard-move input {
+  transition: all .15s;
+}
+
+:where(html.transp) .keyboard-move input {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.keyboard-move input {
+  border: 1px solid var(--c-border);
+  width: 4.5em;
+  margin-inline-end: 1rem;
+  padding: .25em .8em;
+  font-size: 1.1em;
+  font-weight: bold;
+}
+
+.keyboard-move input.wrong {
+  background: var(--c-bad);
+  color: var(--c-over);
+}
+
+.keyboard-move em {
+  color: var(--c-font-dim);
+}
+
+.keyboard-move kbd {
+  margin-inline: 3px;
+}
+
+.keyboard-move-help td.tips li {
+  margin-inline: 2em 1em;
+  list-style: outside;
+}
+
+.keyboard-move-help a {
+  margin-inline-start: .25em;
+}

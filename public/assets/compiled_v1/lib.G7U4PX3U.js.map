@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../ui/lib/src/view/stepwiseScroll.ts"],
+  "sourcesContent": ["import { isMac } from '@/device';\n\nexport default function stepwiseScroll(\n  scrollAction: (e: WheelEvent) => void,\n  shouldSkip: (e: WheelEvent) => boolean,\n  ifSkipShouldStillPreventDefault?: boolean,\n): (e: WheelEvent) => void {\n  let accumulatedDeltaPixelMode = 0;\n  return (e: WheelEvent) => {\n    if (e.ctrlKey) return; // if touchpad zooming, e.ctrlKey is true\n    if (shouldSkip(e)) {\n      if (ifSkipShouldStillPreventDefault) e.preventDefault();\n      return;\n    }\n    e.preventDefault();\n    if (e.deltaMode === 0) {\n      accumulatedDeltaPixelMode += e.deltaY;\n      if (isMac() && Math.abs(accumulatedDeltaPixelMode) < 10) return;\n    }\n    accumulatedDeltaPixelMode = 0;\n    scrollAction(e);\n  };\n}\n"],
+  "mappings": ";;;;;AAEe,SAAR,eACL,cACA,YACA,iCACyB;AACzB,MAAI,4BAA4B;AAChC,SAAO,CAAC,MAAkB;AACxB,QAAI,EAAE,QAAS;AACf,QAAI,WAAW,CAAC,GAAG;AACjB,UAAI,gCAAiC,GAAE,eAAe;AACtD;AAAA,IACF;AACA,MAAE,eAAe;AACjB,QAAI,EAAE,cAAc,GAAG;AACrB,mCAA6B,EAAE;AAC/B,UAAI,MAAM,KAAK,KAAK,IAAI,yBAAyB,IAAI,GAAI;AAAA,IAC3D;AACA,gCAA4B;AAC5B,iBAAa,CAAC;AAAA,EAChB;AACF;",
+  "names": []
+}

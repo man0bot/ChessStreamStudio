@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../ui/lib/src/view/blindfold.ts"],
+  "sourcesContent": ["import type { Prop } from '@/common';\n\nimport { licon } from '../licon';\nimport { bind, dataIcon, hl, type MaybeVNode } from './index';\n\nexport function renderBlindfoldToggle(toggle: Prop<boolean>): MaybeVNode {\n  return toggle()\n    ? hl('div#blindfoldzone', [\n        hl(\n          'a#blindfoldtog.text',\n          {\n            attrs: dataIcon(licon.CautionCircle),\n            hook: bind('click', () => toggle(false)),\n          },\n          i18n.preferences.blindfold,\n        ),\n      ])\n    : undefined;\n}\n"],
+  "mappings": ";;;;;;;;;;AAKO,SAAS,sBAAsB,QAAmC;AACvE,SAAO,OAAO,IACV,GAAG,qBAAqB;AAAA,IACtB;AAAA,MACE;AAAA,MACA;AAAA,QACE,OAAO,SAAS,MAAM,aAAa;AAAA,QACnC,MAAM,KAAK,SAAS,MAAM,OAAO,KAAK,CAAC;AAAA,MACzC;AAAA,MACA,KAAK,YAAY;AAAA,IACnB;AAAA,EACF,CAAC,IACD;AACN;",
+  "names": []
+}

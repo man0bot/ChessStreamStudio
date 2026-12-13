@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../ui/lib/src/setup/color.ts"],
+  "sourcesContent": ["import type { Prop } from '@/index';\n\nexport type ColorChoice = Color | 'random';\n\nexport type ColorProp = Prop<ColorChoice>;\n\nexport const colors: ColorChoice[] = ['white', 'random', 'black'];\n\nexport const colorChoiceName = (color: ColorChoice): string =>\n  color === 'random' ? i18n.site.randomColor : i18n.site[color];\n"],
+  "mappings": ";AAMO,IAAM,SAAwB,CAAC,SAAS,UAAU,OAAO;AAEzD,IAAM,kBAAkB,CAAC,UAC9B,UAAU,WAAW,KAAK,KAAK,cAAc,KAAK,KAAK,KAAK;",
+  "names": []
+}

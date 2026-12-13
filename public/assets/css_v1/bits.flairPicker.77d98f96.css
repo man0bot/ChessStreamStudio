@@ -1,0 +1,44 @@
+.emoji-details {
+  z-index: 2;
+  width: 50px;
+  position: relative;
+}
+
+.emoji-details:has(option) img {
+  display: block;
+}
+
+.emoji-details:has(option) .emoji-remove {
+  display: block;
+}
+
+.flair-picker {
+  position: absolute;
+  top: 106%;
+}
+
+.emoji-remove {
+  z-index: 3;
+  display: none;
+  position: absolute;
+  bottom: 1em;
+  right: 1em;
+}
+
+.emoji-popup-button {
+  position: relative;
+}
+
+.emoji-popup-button select.form-control {
+  width: 50px;
+  position: absolute;
+}
+
+.emoji-popup-button img {
+  pointer-events: none;
+  width: 22px;
+  height: 22px;
+  display: none;
+  position: absolute;
+  inset: 9px;
+}

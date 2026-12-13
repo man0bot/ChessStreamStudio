@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../ui/lib/src/nvui/sound.ts"],
+  "sourcesContent": ["import { throttle } from '@/async';\n\ntype PlaySound = () => void;\n\nexport const throttledSound = (name: string): PlaySound => throttle(100, () => site.sound.play(name));\n\nexport const selectSound: PlaySound = throttledSound('select');\nexport const borderSound: PlaySound = throttledSound('outOfBound');\nexport const errorSound: PlaySound = throttledSound('error');\n"],
+  "mappings": ";;;;;AAIO,IAAM,iBAAiB,CAAC,SAA4B,SAAS,KAAK,MAAM,KAAK,MAAM,KAAK,IAAI,CAAC;AAE7F,IAAM,cAAyB,eAAe,QAAQ;AACtD,IAAM,cAAyB,eAAe,YAAY;AAC1D,IAAM,aAAwB,eAAe,OAAO;",
+  "names": []
+}

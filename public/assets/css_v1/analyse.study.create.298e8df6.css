@@ -1,0 +1,3068 @@
+.engine-error h2, .tview2 glyph, .piece-letter .pv_box .pv span, .pv_box .pv .piece-letter span, .piece-letter .tview2 move, .tview2 .piece-letter move {
+  font-family: Noto Sans, sans-serif;
+}
+
+.button, .ceval .engine .cloud, .ceval .engine .infinite, .tview2 comment .by, .tview2 eval, .pv_box .pv span draw, .tview2 move draw {
+  font-family: Roboto, sans-serif;
+  font-weight: 300;
+}
+
+.pv_box .pv span, .tview2 move {
+  font-family: Noto Chess, Noto Sans;
+}
+
+.pv_box .pv span draw, .tview2 move draw {
+  margin-inline-start: 1ch;
+  font-weight: normal;
+}
+
+.ceval, .cmn-toggle input:disabled + label:before, .cmn-toggle input:disabled + label:after, .crosstable__users, .crosstable__score {
+  box-shadow: inset 0 1px 3px -2px #737373, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 3)/.8);
+}
+
+:where(html.light) .ceval {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+:where(html.light) .cmn-toggle input:disabled + label:before {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.cmn-toggle :where(html.light) input:disabled + label:before {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+:where(html.light) .cmn-toggle input:disabled + label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.cmn-toggle :where(html.light) input:disabled + label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+:where(html.light) .crosstable__users {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+:where(html.light) .crosstable__score {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.ceval, .cmn-toggle input:disabled + label:before, .cmn-toggle input:disabled + label:after, .crosstable__users, .crosstable__score {
+  background-image: linear-gradient(to bottom, var(--c-metal-top), var(--c-metal-bottom));
+}
+
+.button.button-metal, .button.button-empty:not(.disabled):hover, .button.button-empty.button-green:not(.disabled):hover, .button.button-empty.button-red:not(.disabled):hover, .cmn-toggle label:after, .crosstable povs:hover {
+  box-shadow: inset 0 1px 3px -2px #737373, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 3)/.8), 0 1px 3px 0 #0003;
+}
+
+:where(html.light) .button.button-metal {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+:where(html.light) .button.button-empty:not(.disabled):hover {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+:where(html.light) .button.button-empty.button-green:not(.disabled):hover {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+:where(html.light) .button.button-empty.button-red:not(.disabled):hover {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+:where(html.light) .cmn-toggle label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+.cmn-toggle :where(html.light) label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+:where(html.light) .crosstable povs:hover {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+.crosstable :where(html.light) povs:hover {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+.button.button-metal, .button.button-empty:not(.disabled):hover, .button.button-empty.button-green:not(.disabled):hover, .button.button-empty.button-red:not(.disabled):hover, .cmn-toggle label:after, .crosstable povs:hover {
+  background: linear-gradient(to bottom, var(--c-metal-top), var(--c-metal-bottom));
+  text-shadow: .5px .5px 0 rgb(from var(--c-dimmer) r g b/calc(alpha * .8)) !important;
+}
+
+.button.button-metal:hover:not(.disabled, :disabled, [disabled]), .button.button-empty:hover:not(.disabled, :disabled, [disabled]):not(.disabled), .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after, .crosstable povs:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #0000003d;
+}
+
+:where(html.light) .button.button-metal:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+:where(html.light) .button.button-empty:hover:not(.disabled, :disabled, [disabled]):not(.disabled) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+:where(html.light) .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+.cmn-toggle :where(html.light) label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+:where(html.light) .crosstable povs:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+.crosstable :where(html.light) povs:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+.button.button-metal:hover:not(.disabled, :disabled, [disabled]), .button.button-empty:hover:not(.disabled, :disabled, [disabled]):not(.disabled), .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after, .crosstable povs:hover:not(.disabled, :disabled, [disabled]) {
+  background: linear-gradient(to bottom, var(--c-metal-top-hover), var(--c-metal-bottom-hover));
+}
+
+:where(html.transp) .button.button-metal:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+:where(html.transp) .button.button-empty:hover:not(.disabled, :disabled, [disabled]):not(.disabled) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+:where(html.transp) .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+.cmn-toggle :where(html.transp) label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+:where(html.transp) .crosstable povs:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+.crosstable :where(html.transp) povs:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+:where(html.light) :where(html.transp) .button.button-metal:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+:where(html.light) :where(html.transp) .button.button-empty:hover:not(.disabled, :disabled, [disabled]):not(.disabled) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+:where(html.light) :where(html.transp) .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+.cmn-toggle :where(html.light) :where(html.transp) label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+:where(html.light) :where(html.transp) .crosstable povs:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+.crosstable :where(html.light) :where(html.transp) povs:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+.button.active:not(.disabled):hover, .button.active {
+  box-shadow: inset 0 3px 4px #00000026 !important;
+}
+
+@media (hover: hover) {
+  .button.active:not(.disabled):hover {
+    background: hsl(from var(--c-accent) h s calc(l + 5));
+  }
+}
+
+:where(html.transp) #ceval-settings:before {
+  content: "";
+  z-index: -1;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+:where(html.transp) .board-menu:before {
+  content: "";
+  z-index: -1;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+#ceval-settings, .board-menu {
+  box-shadow: -1px 5px 6px #0000004d;
+}
+
+:where(html.transp) .pv_box .pv-board .pv-board-square cg-board {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.pv_box .pv-board .pv-board-square :where(html.transp) cg-board {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.button:not(.disabled):focus-visible {
+  box-shadow: 0 0 12px var(--c-font-dimmer);
+}
+
+.form-check__input input:not(:disabled):focus-visible + .form-check__label {
+  box-shadow: 0 0 12px var(--c-font-dimmer);
+}
+
+.ceval .engine, .tview2 move {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.pv_box .pv.pv--nowrap, .tview2 comment .by, .copy-me__target {
+  white-space: nowrap;
+}
+
+#ceval-settings .setting select, .local-analysis-dialog .setting select, .crosstable__users, .pv_box .pv.pv--nowrap, .tview2 comment .by, .copy-me__target {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.toggle-box--toggle legend:after, .flash:before, .tview2 shapes:before, .cmn-toggle label:before {
+  vertical-align: middle;
+  text-transform: none;
+  speak: none;
+  content: attr(data-icon);
+  opacity: .9;
+  unicode-bidi: isolate;
+  font-family: lichess;
+  font-size: 1.2em;
+  font-style: normal;
+  font-weight: normal;
+}
+
+.analyse-controls, .cmn-toggle input {
+  touch-action: manipulation;
+}
+
+.cmn-toggle input, .form-check__input input {
+  position: absolute;
+  inset-inline-start: -99999px;
+}
+
+.button-set, .ceval .cmn-toggle {
+  flex-flow: wrap;
+  align-items: center;
+  display: flex;
+}
+
+.flash, #ceval-settings .setting, .local-analysis-dialog .setting, .form-check__container, .copy-me, .board-menu .setting {
+  flex-flow: row;
+  align-items: center;
+  display: flex;
+}
+
+#ceval-settings, .engine-error, .crosstable povs, .crosstable__users, .crosstable__score, .crosstable__matchup, .continue-with, .board-menu section, .board-menu > div, .board-menu {
+  flex-flow: column;
+  display: flex;
+}
+
+.form-help pre, .toggle-box legend, .toggle-box, .flash, .button, .eval-gauge:after, .eval-gauge, .ceval .engine .cloud, .ceval .engine .infinite, .cmn-toggle label:before, .cmn-toggle label, .form-check__label, .copy-me, .flash-box, .flash-quiet, .crosstable {
+  border-radius: var(---ui-roundness, 7px);
+}
+
+.copy-me__target, .crosstable .sep {
+  border-radius: var(---ui-roundness, 7px) 0 0 var(---ui-roundness, 7px);
+}
+
+.copy-me__target:-webkit-any(a):focus-visible {
+  border-radius: var(---ui-roundness, 7px) 0 0 var(---ui-roundness, 7px);
+}
+
+.copy-me__target:is(a):focus-visible {
+  border-radius: var(---ui-roundness, 7px) 0 0 var(---ui-roundness, 7px);
+}
+
+.analyse-controls .fbt, #ceval-settings {
+  border-radius: 0 0 var(---ui-roundness, 7px) var(---ui-roundness, 7px);
+}
+
+:where(html.transp) .flash-box {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+:where(html.transp) .flash-quiet {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+coords {
+  font-size: 8px;
+}
+
+@media (min-width: 300px) {
+  coords {
+    font-size: calc(.444444vw + 6.66667px);
+  }
+}
+
+@media (min-width: 1200px) {
+  coords {
+    font-size: 12px;
+  }
+}
+
+coords {
+  -webkit-user-select: none;
+  user-select: none;
+  pointer-events: none;
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
+  font-weight: bold;
+  display: flex;
+  position: absolute;
+}
+
+.coords-no coords {
+  display: none;
+}
+
+coords.ranks {
+  flex-flow: column-reverse;
+  width: .8em;
+  height: 100%;
+  top: 1px;
+  right: 0;
+}
+
+coords.ranks.black {
+  flex-flow: column;
+}
+
+coords.files {
+  text-align: left;
+  flex-flow: row;
+  width: 100%;
+  height: 1.4em;
+  bottom: 0;
+  left: 0;
+}
+
+coords.files.black {
+  flex-flow: row-reverse;
+}
+
+coords.files coord {
+  padding-left: 4px;
+}
+
+coords coord {
+  flex: auto;
+}
+
+coords .is3d .cg-wrap coords coord {
+  color: #fff !important;
+  text-shadow: 0 1px 2px #000 !important;
+}
+
+coords .is3d .cg-wrap coords.files {
+  bottom: calc(1px - 2.5%);
+}
+
+coords .is3d .cg-wrap coords.files coord {
+  padding-left: 3px;
+}
+
+coords {
+  text-shadow: var(---cg-cs, 0 1px 2px #000);
+}
+
+coords .coord-light {
+  color: var(---cg-ccb, #fff);
+}
+
+coords .coord-dark {
+  color: var(---cg-ccw, #fff);
+}
+
+@media (min-width: 799.3px), (orientation: landscape) {
+  .coords-out coords {
+    text-shadow: none;
+  }
+
+  .coords-out coords.ranks {
+    width: 12px;
+    top: 0;
+    right: -15px;
+  }
+
+  .coords-out coords.ranks coord {
+    transform: translateY(42%);
+  }
+
+  .coords-out coords.files {
+    text-align: center;
+    bottom: -15px;
+    left: 0;
+  }
+
+  .coords-out coords.ranks coord, .coords-out .is2d coords.files coord {
+    color: var(--c-font-page) !important;
+  }
+
+  .coords-out .main-board {
+    margin-bottom: 12px;
+  }
+}
+
+body {
+  ---board-scale: 1;
+}
+
+@media (min-width: 799.3px) and (min-height: 499.3px) {
+  body {
+    ---board-scale: calc((var(---zoom) / 100) * .75 + .25);
+  }
+}
+
+body {
+  ---col2-uniboard-width: calc(min(calc(100vw - var(---block-gap) - 240px - 2 * var(---main-margin, 0px) - 20px), calc(100vh - calc(var(---site-header-height) + var(---site-header-margin) + var(---sticky-gap)) - 1rem)) * var(---board-scale));
+  ---col3-uniboard-width: calc(min(calc(100vw - var(---col3-uniboard-side-min, 250px) - var(---block-gap) - 240px - 2 * var(---main-margin, 0px) - 20px), calc(100vh - calc(var(---site-header-height) + var(---site-header-margin) + var(---sticky-gap)) - 1rem)) * var(---board-scale));
+}
+
+@supports not (width: min(1px, 2px)) {
+  body {
+    ---col2-uniboard-width: minmax(calc(70vmin * var(---board-scale)), calc(100vh * var(---board-scale) - calc(var(---site-header-height) + var(---site-header-margin) + var(---sticky-gap)) - 3rem));
+    ---col3-uniboard-width: minmax(calc(70vmin * var(---board-scale)), calc(100vh * var(---board-scale) - calc(var(---site-header-height) + var(---site-header-margin) + var(---sticky-gap)) - 3rem));
+  }
+}
+
+@media (max-width: 799.29px) and (orientation: portrait) {
+  .main-board cg-board {
+    border-radius: 0;
+  }
+}
+
+.board-menu {
+  -webkit-user-select: none;
+  user-select: none;
+  background: var(--c-bg-popup);
+  padding: .5em 1.5em;
+}
+
+@media (min-width: 799.3px) {
+  .board-menu {
+    z-index: 4;
+    min-width: 100%;
+    position: absolute;
+    right: 0;
+  }
+}
+
+@media (max-width: 799.29px) {
+  .board-menu {
+    border-radius: var(---ui-roundness, 7px);
+    z-index: 108;
+    min-width: 80%;
+    position: fixed;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    top: 50% !important;
+  }
+}
+
+.board-menu > div {
+  text-align: start;
+  gap: 2em;
+}
+
+.board-menu section {
+  gap: 1.5em;
+  padding: 1.2em 0;
+}
+
+.board-menu section:not(:last-child) {
+  border-bottom: 1px solid var(--c-border);
+}
+
+.board-menu .setting {
+  flex: none;
+}
+
+.board-menu .setting label {
+  cursor: pointer;
+  flex: 4 auto;
+}
+
+body.resizing {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+cg-resize {
+  display: none;
+}
+
+@media (min-width: 799.3px) {
+  cg-resize {
+    cursor: nwse-resize;
+    z-index: 10;
+    width: 22px;
+    height: 22px;
+    display: block;
+    position: absolute;
+    bottom: -9px;
+    right: -9px;
+  }
+
+  cg-resize:before, cg-resize:after {
+    content: "";
+    background: #000;
+    width: 12px;
+    height: 1px;
+    position: absolute;
+    left: 0;
+  }
+
+  cg-resize:before {
+    width: 5px;
+    transform: translate(7px, 8px) rotate(-45deg);
+  }
+
+  cg-resize:after {
+    transform: translate(1px, 6px) rotate(-45deg);
+  }
+
+  cg-resize:hover {
+    background: var(--c-accent-cloud);
+    border-radius: 50%;
+  }
+
+  .resizing cg-resize {
+    background: rgb(from var(--c-secondary) r g b/calc(alpha * .5));
+    border-radius: 50%;
+  }
+}
+
+@media (hover: none) {
+  .continue-with {
+    padding: 2em;
+  }
+}
+
+.continue-with > :not(:first-child) {
+  margin-top: 1em;
+}
+
+.color-icon.white:before {
+  content: "";
+}
+
+.color-icon.black:before {
+  content: "";
+}
+
+:where(html.light) .color-icon.white:before {
+  content: "";
+}
+
+:where(html.light) .color-icon.black:before {
+  content: "";
+}
+
+.color-icon.random:before {
+  content: "";
+}
+
+.crosstable__users {
+  flex: auto;
+}
+
+.crosstable {
+  width: 100%;
+  line-height: 1.9em;
+  display: flex;
+  overflow: hidden;
+}
+
+.crosstable fill, .crosstable povs {
+  background: var(--c-bg-zebra);
+  flex: auto;
+}
+
+.crosstable povs, .crosstable__users, .crosstable__score, .crosstable__matchup {
+  text-align: center;
+}
+
+.crosstable__users {
+  text-align: left;
+  max-width: 40vw;
+}
+
+.crosstable__users a {
+  padding-inline-start: var(---block-gap);
+}
+
+.crosstable__score {
+  flex: none;
+  font-weight: bold;
+}
+
+.crosstable__score span {
+  padding: 0 var(---block-gap);
+}
+
+.crosstable__matchup {
+  background: color-mix(in oklab, var(--c-primary) 20%, var(--c-bg));
+  flex: auto;
+  font-weight: bold;
+}
+
+.crosstable povs a {
+  color: var(--c-font-dim);
+  flex: 0 0 50%;
+}
+
+.crosstable povs:hover a {
+  opacity: 1 !important;
+}
+
+.crosstable povs a.loss {
+  opacity: .2;
+}
+
+.crosstable povs.current a {
+  background: color-mix(in oklab, var(--c-accent) 70%, var(--c-bg));
+  color: #fff;
+  opacity: 1 !important;
+}
+
+.crosstable povs.new {
+  border: var(--c-border);
+}
+
+@media (max-width: 649.29px) {
+  .crosstable povs {
+    display: none;
+  }
+
+  .crosstable povs:nth-last-child(-n+12) {
+    display: flex;
+  }
+}
+
+.crosstable .sep {
+  border-inline-start: 1px solid var(--c-border);
+  margin-inline-start: .3em;
+}
+
+.crosstable .win {
+  color: var(--c-good);
+  font-weight: bold;
+}
+
+.crosstable .loss {
+  color: var(--c-bad);
+}
+
+.fbt {
+  color: var(--c-font);
+  text-transform: uppercase;
+  line-height: 1.5;
+  transition: all .15s;
+}
+
+@media (hover: hover) {
+  .fbt:hover:not(.disabled, [disabled]) {
+    background: color-mix(in oklab, var(--c-secondary) 75%, var(--c-bg));
+    color: #fff;
+  }
+}
+
+.fbt.active {
+  color: var(--c-over);
+  background: var(--c-secondary) !important;
+}
+
+.fbt.disabled, .fbt[disabled] {
+  opacity: .5;
+  cursor: default;
+}
+
+:where(html.transp) .copy-me {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.copy-me {
+  background: var(--c-bg-input);
+}
+
+.copy-me__target {
+  border: 1px solid var(--c-border);
+  background: none;
+  border-right: 0;
+  outline: 0;
+  flex: auto;
+  min-height: 44px;
+  padding: 0 1em;
+}
+
+.copy-me__target:-webkit-any(a) {
+  line-height: 40px;
+}
+
+.copy-me__target:is(a) {
+  line-height: 40px;
+}
+
+.copy-me__target:-webkit-any(a):focus-visible {
+  outline-offset: -2px;
+}
+
+.copy-me__target:is(a):focus-visible {
+  outline-offset: -2px;
+}
+
+.copy-me__button {
+  border: 1px solid var(--c-border);
+  border-left: 0;
+  flex: none;
+  min-height: 44px;
+  padding: 0 1em;
+}
+
+input.range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: none;
+  border: 0;
+}
+
+input.range:focus {
+  outline: none;
+}
+
+input.range::-webkit-slider-runnable-track {
+  border-radius: var(---ui-roundness, 7px);
+  cursor: pointer;
+  background: var(--c-shade);
+  width: 100%;
+  height: 1em;
+}
+
+input.range::-webkit-slider-thumb {
+  border-radius: var(---ui-roundness, 7px);
+  border: 1px solid var(--c-font-dimmer);
+  background: var(--c-bg-box);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.5em;
+  height: 1em;
+}
+
+input.range::-moz-range-track {
+  border-radius: var(---ui-roundness, 7px);
+  cursor: pointer;
+  background: var(--c-shade);
+  width: 100%;
+  height: 1em;
+}
+
+input.range::-moz-range-thumb {
+  border-radius: var(---ui-roundness, 7px);
+  border: 1px solid var(--c-font-dimmer);
+  background: var(--c-bg-box);
+  cursor: pointer;
+  width: 1.5em;
+  height: 1em;
+}
+
+input.range::-ms-track {
+  border-radius: var(---ui-roundness, 7px);
+  cursor: pointer;
+  background: var(--c-shade);
+  width: 100%;
+  height: 1em;
+}
+
+input.range::-ms-fill-lower {
+  background: #bfbfbfc7;
+}
+
+input.range::-ms-fill-upper {
+  background: #d6d6d6c7;
+}
+
+input.range::-ms-thumb {
+  border-radius: var(---ui-roundness, 7px);
+  border: 1px solid var(--c-font-dimmer);
+  background: var(--c-bg-box);
+  cursor: pointer;
+  color: #0000;
+  border-color: #0000;
+  width: 1.5em;
+  height: 1em;
+}
+
+input.range:-moz-focusring::-moz-range-thumb {
+  outline: 2px solid var(--c-primary);
+}
+
+input.range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--c-primary);
+}
+
+.tview2 {
+  white-space: normal;
+  --c-base: var(--c-font);
+}
+
+.tview2 .active {
+  --c-base: var(--c-primary);
+}
+
+.tview2 .inaccuracy {
+  --c-base: var(--c-inaccuracy);
+}
+
+.tview2 .inaccuracy, .tview2 .inaccuracy + lines:not(lines lines) > branch {
+  --c-annotation-border: rgb(from var(--c-inaccuracy) r g b / calc(alpha * .6));
+}
+
+.tview2-inline .inaccuracy + interrupt:not(:has(interrupt)) {
+  --c-annotation-border: rgb(from var(--c-inaccuracy) r g b / calc(alpha * .6));
+}
+
+.tview2 .inaccuracy interrupt, .tview2 .inaccuracy + lines:not(lines lines) > branch interrupt {
+  --c-annotation-border: var(--c-annotation-border, rgb(from var(--c-font) r g b/calc(alpha * .2)));
+}
+
+.tview2-inline .inaccuracy + interrupt:not(:has(interrupt)) interrupt {
+  --c-annotation-border: var(--c-annotation-border, rgb(from var(--c-font) r g b/calc(alpha * .2)));
+}
+
+.tview2 .inaccuracy.active {
+  --c-annotation-border: var(--c-inaccuracy);
+}
+
+.tview2 .mistake {
+  --c-base: var(--c-mistake);
+}
+
+.tview2 .mistake, .tview2 .mistake + lines:not(lines lines) > branch {
+  --c-annotation-border: rgb(from var(--c-mistake) r g b / calc(alpha * .6));
+}
+
+.tview2-inline .mistake + interrupt:not(:has(interrupt)) {
+  --c-annotation-border: rgb(from var(--c-mistake) r g b / calc(alpha * .6));
+}
+
+.tview2 .mistake interrupt, .tview2 .mistake + lines:not(lines lines) > branch interrupt {
+  --c-annotation-border: var(--c-annotation-border, rgb(from var(--c-font) r g b/calc(alpha * .2)));
+}
+
+.tview2-inline .mistake + interrupt:not(:has(interrupt)) interrupt {
+  --c-annotation-border: var(--c-annotation-border, rgb(from var(--c-font) r g b/calc(alpha * .2)));
+}
+
+.tview2 .mistake.active {
+  --c-annotation-border: var(--c-mistake);
+}
+
+.tview2 .blunder {
+  --c-base: var(--c-blunder);
+}
+
+.tview2 .blunder, .tview2 .blunder + lines:not(lines lines) > branch {
+  --c-annotation-border: rgb(from var(--c-blunder) r g b / calc(alpha * .6));
+}
+
+.tview2-inline .blunder + interrupt:not(:has(interrupt)) {
+  --c-annotation-border: rgb(from var(--c-blunder) r g b / calc(alpha * .6));
+}
+
+.tview2 .blunder interrupt, .tview2 .blunder + lines:not(lines lines) > branch interrupt {
+  --c-annotation-border: var(--c-annotation-border, rgb(from var(--c-font) r g b/calc(alpha * .2)));
+}
+
+.tview2-inline .blunder + interrupt:not(:has(interrupt)) interrupt {
+  --c-annotation-border: var(--c-annotation-border, rgb(from var(--c-font) r g b/calc(alpha * .2)));
+}
+
+.tview2 .blunder.active {
+  --c-annotation-border: var(--c-blunder);
+}
+
+.tview2 .good {
+  --c-base: var(--c-good);
+}
+
+.tview2 .good, .tview2 .good + lines:not(lines lines) > branch {
+  --c-annotation-border: rgb(from var(--c-good) r g b / calc(alpha * .6));
+}
+
+.tview2-inline .good + interrupt:not(:has(interrupt)) {
+  --c-annotation-border: rgb(from var(--c-good) r g b / calc(alpha * .6));
+}
+
+.tview2 .good interrupt, .tview2 .good + lines:not(lines lines) > branch interrupt {
+  --c-annotation-border: var(--c-annotation-border, rgb(from var(--c-font) r g b/calc(alpha * .2)));
+}
+
+.tview2-inline .good + interrupt:not(:has(interrupt)) interrupt {
+  --c-annotation-border: var(--c-annotation-border, rgb(from var(--c-font) r g b/calc(alpha * .2)));
+}
+
+.tview2 .good.active {
+  --c-annotation-border: var(--c-good);
+}
+
+.tview2 .brilliant {
+  --c-base: var(--c-brilliant);
+}
+
+.tview2 .brilliant, .tview2 .brilliant + lines:not(lines lines) > branch {
+  --c-annotation-border: rgb(from var(--c-brilliant) r g b / calc(alpha * .6));
+}
+
+.tview2-inline .brilliant + interrupt:not(:has(interrupt)) {
+  --c-annotation-border: rgb(from var(--c-brilliant) r g b / calc(alpha * .6));
+}
+
+.tview2 .brilliant interrupt, .tview2 .brilliant + lines:not(lines lines) > branch interrupt {
+  --c-annotation-border: var(--c-annotation-border, rgb(from var(--c-font) r g b/calc(alpha * .2)));
+}
+
+.tview2-inline .brilliant + interrupt:not(:has(interrupt)) interrupt {
+  --c-annotation-border: var(--c-annotation-border, rgb(from var(--c-font) r g b/calc(alpha * .2)));
+}
+
+.tview2 .brilliant.active {
+  --c-annotation-border: var(--c-brilliant);
+}
+
+.tview2 .interesting {
+  --c-base: var(--c-interesting);
+}
+
+.tview2 .interesting, .tview2 .interesting + lines:not(lines lines) > branch {
+  --c-annotation-border: rgb(from var(--c-interesting) r g b / calc(alpha * .6));
+}
+
+.tview2-inline .interesting + interrupt:not(:has(interrupt)) {
+  --c-annotation-border: rgb(from var(--c-interesting) r g b / calc(alpha * .6));
+}
+
+.tview2 .interesting interrupt, .tview2 .interesting + lines:not(lines lines) > branch interrupt {
+  --c-annotation-border: var(--c-annotation-border, rgb(from var(--c-font) r g b/calc(alpha * .2)));
+}
+
+.tview2-inline .interesting + interrupt:not(:has(interrupt)) interrupt {
+  --c-annotation-border: var(--c-annotation-border, rgb(from var(--c-font) r g b/calc(alpha * .2)));
+}
+
+.tview2 .interesting.active {
+  --c-annotation-border: var(--c-interesting);
+}
+
+.tview2 .anchor {
+  position: relative;
+}
+
+.tview2 * {
+  overflow: visible;
+}
+
+.tview2.hidden {
+  visibility: hidden;
+}
+
+.tview2 move {
+  color: var(--c-base);
+  cursor: pointer;
+  padding: .25em .17em;
+  font-size: 1.092em;
+  display: inline-block;
+}
+
+@media (hover: none) {
+  .tview2 move {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+.tview2 move.comp {
+  border-bottom: 1px dotted #666;
+}
+
+.tview2 move.active {
+  color: #fff;
+  background: color-mix(in oklab, var(--c-base) 85%, transparent);
+}
+
+.tview2 move.active shapes, .tview2 move.active eval, .tview2 move.active index {
+  color: #fff;
+}
+
+.tview2 move.active .disclosure {
+  background-color: #fff;
+}
+
+.tview2 move.current {
+  border: 1px solid var(--c-accent);
+}
+
+.tview2 move.nongame {
+  font-style: italic;
+}
+
+.tview2 move.empty {
+  pointer-events: none;
+  color: var(--c-font-dimmer);
+}
+
+.tview2 move.context-menu {
+  border: 0;
+  background: var(--c-accent) !important;
+  color: var(--c-over) !important;
+}
+
+.tview2 move.context-menu index {
+  color: var(--c-over);
+}
+
+.tview2 move.pending-deletion {
+  border-radius: unset;
+  background: color-mix(in oklab, var(--c-bad) 30%, transparent) !important;
+}
+
+.tview2 move.pending-copy {
+  border-radius: unset;
+  background: color-mix(in oklab, var(--c-good) 30%, transparent) !important;
+}
+
+.tview2 eval {
+  color: var(--c-font-dim);
+  margin-inline-start: auto;
+  font-size: .8em;
+}
+
+.tview2 glyph {
+  vertical-align: bottom;
+  margin-inline-start: .08em;
+}
+
+.tview2 shapes {
+  color: var(--c-good);
+  margin-inline-start: .4em;
+}
+
+.tview2 shapes:before {
+  vertical-align: baseline;
+  content: "";
+  font-size: 13px;
+}
+
+.tview2 move index {
+  color: var(--c-font-dim);
+  font-size: 90%;
+}
+
+.tview2 interrupt > interrupt {
+  margin-inline-start: 9px;
+  display: block;
+}
+
+.tview2 > interrupt {
+  font-size: 95%;
+}
+
+.tview2 > interrupt move {
+  margin-inline: 2px 0;
+}
+
+.tview2 > interrupt inline lines {
+  margin-inline-start: 0;
+}
+
+.tview2 comment .by {
+  vertical-align: middle;
+  color: var(--c-font);
+  opacity: .8;
+  max-width: 9em;
+  display: inline-block;
+}
+
+.tview2 line {
+  padding-inline-start: 7px;
+  display: block;
+  position: relative;
+}
+
+.tview2 line comment {
+  font-size: 90%;
+}
+
+.tview2 line > branch {
+  border-inline-start: 2px solid var(--c-annotation-border, rgb(from var(--c-font) r g b/calc(alpha * .2)));
+  width: 8px;
+  height: 100%;
+  margin-inline-start: -9px;
+  position: absolute;
+}
+
+.tview2 line > branch:after {
+  content: " ";
+  border-top: 2px solid var(--c-annotation-border, rgb(from var(--c-font) r g b/calc(alpha * .2)));
+  width: 7px;
+  height: 2px;
+  margin-top: calc(1.15em - 2px);
+  position: absolute;
+}
+
+.tview2 line:last-child > branch {
+  height: 1.15em;
+}
+
+.tview2 lines {
+  margin-block: 2px;
+  padding-inline-start: 2px;
+  display: block;
+  overflow-x: clip;
+}
+
+.tview2 lines.single {
+  border-inline-start: none;
+}
+
+.tview2 lines:last-child {
+  margin-bottom: 0;
+}
+
+.tview2 lines lines move {
+  font-size: 13px;
+}
+
+.tview2 inline {
+  opacity: .8;
+  font-size: .9em;
+  font-style: italic;
+  display: inline;
+}
+
+.tview2 inline move {
+  margin-inline-start: 0;
+}
+
+.tview2 inline:before, .tview2 inline:after {
+  vertical-align: 7px;
+  opacity: .7;
+  font-size: 1.1em;
+}
+
+.tview2 inline:before {
+  content: "(";
+  margin-inline: 2px -2px;
+}
+
+.tview2 inline:after {
+  content: ")";
+  margin-inline: -1px 1px;
+}
+
+.tview2 .conceal {
+  opacity: .4;
+}
+
+.tview2 .hide {
+  display: none;
+}
+
+.tview2 .disclosure {
+  background-color: var(--c-annotation-border, rgb(from var(--c-font) r g b/calc(alpha * .2)));
+  vertical-align: -2px;
+  width: calc(15px + var(---button-size-pointer-adjust, 0px));
+  height: calc(15px + var(---button-size-pointer-adjust, 0px));
+  align-self: center;
+  display: inline-block;
+  -webkit-mask: url("/assets/images/buttons/plus-button-mask.webp") 0 0 / contain no-repeat;
+  mask: url("/assets/images/buttons/plus-button-mask.webp") 0 0 / contain no-repeat;
+}
+
+.tview2 .disclosure + san:before, .tview2 .disclosure + index:before {
+  content: "-";
+  color: #0000;
+}
+
+.tview2 .disclosure.expanded {
+  -webkit-mask: url("/assets/images/buttons/minus-button-mask.webp") 0 0 / contain no-repeat;
+  mask: url("/assets/images/buttons/minus-button-mask.webp") 0 0 / contain no-repeat;
+}
+
+.tview2 .disclosure.expanded + san:before, .tview2 .disclosure.expanded + index:before {
+  color: var(--c-annotation-border, rgb(from var(--c-font) r g b/calc(alpha * .2)));
+}
+
+.tview2 .disclosure-connector {
+  pointer-events: none;
+  border-inline-start: 2px solid var(--c-annotation-border, rgb(from var(--c-font) r g b/calc(alpha * .2)));
+  border-top: 2px solid var(--c-annotation-border, rgb(from var(--c-font) r g b/calc(alpha * .2)));
+  position: absolute;
+  inset-inline-start: 0;
+}
+
+.tview2 .disclosure-connector.riser {
+  inset-inline: unset;
+  inset-inline-end: 0;
+  top: calc(-2px - (10px - var(---button-size-pointer-adjust, 0px)) / 2);
+  height: calc((10px - var(---button-size-pointer-adjust, 0px)) / 2);
+  width: 2px;
+}
+
+.tview2-column move {
+  padding: 2px;
+  font-size: 1.092em;
+}
+
+.tview2-column > move {
+  flex: 0 0 43.5%;
+  padding: 0 .3em 0 .5em;
+  font-size: 1.185em;
+  line-height: 1.75em;
+  display: flex;
+}
+
+.tview2-column > move index {
+  padding-inline-start: 5px;
+}
+
+.tview2-column > move index:first-child {
+  padding-inline-start: 0;
+}
+
+.tview2-column > move glyph {
+  text-align: center;
+  flex: 0 auto;
+  font-size: .82em;
+  overflow: hidden;
+}
+
+.tview2-column > move.active {
+  font-weight: bold;
+}
+
+.tview2-column > index {
+  border-inline-end: 1px solid var(--c-border);
+  background: var(--c-bg-zebra);
+  color: var(--c-font-dimmer);
+  flex: 0 0 13%;
+  justify-content: center;
+  line-height: 2.07em;
+  display: flex;
+}
+
+.tview2-column > index + move {
+  border-inline-end: var(--c-annotation-border, rgb(from var(--c-font) r g b/calc(alpha * .2)));
+}
+
+.tview2-column line move {
+  border-radius: calc(var(---ui-roundness, 7px) / 2);
+}
+
+.tview2-column line comment {
+  overflow-wrap: break-word;
+  vertical-align: 7px;
+  padding: 0 5px 0 3px;
+  display: inline;
+}
+
+.tview2-column lines lines > .disclosure-connector + line > branch {
+  height: 100%;
+  margin-top: 0;
+}
+
+.tview2-column > interrupt > lines > line > branch {
+  height: calc(100% + 2px);
+  margin-top: -2px;
+}
+
+.tview2-column > interrupt {
+  background: var(--c-bg-zebra);
+  border-top: 1px solid var(--c-annotation-border, rgb(from var(--c-font) r g b/calc(alpha * .2)));
+  border-bottom: 1px solid var(--c-annotation-border, rgb(from var(--c-font) r g b/calc(alpha * .2)));
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+.tview2-column > interrupt > comment {
+  color: var(--c-base);
+  border-inline-start: 2px solid var(--c-annotation-border, rgb(from var(--c-font) r g b/calc(alpha * .2)));
+  padding: 3px 5px;
+  display: block;
+}
+
+.tview2-inline {
+  padding-inline: 7px 3px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+.tview2-inline .mainline {
+  background: color-mix(in oklab, var(--c-clearer) 4%, transparent);
+  font-weight: bold;
+}
+
+.tview2-inline move {
+  border-radius: calc(var(---ui-roundness, 7px) / 2);
+  margin-inline-end: 2px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.tview2-inline move index {
+  padding-inline-end: .2em;
+  line-height: 111.11%;
+}
+
+.tview2-inline comment {
+  vertical-align: 45%;
+  overflow-wrap: break-word;
+  color: var(--c-base);
+  margin: 0 .2em 0 .1em;
+  font-size: .9em;
+}
+
+.tview2-inline inline:before, .tview2-inline inline:after {
+  vertical-align: .7em;
+}
+
+.tview2-inline .disclosure {
+  width: 13px;
+  height: 13px;
+  margin-inline-start: 2px;
+}
+
+@media (pointer: coarse) {
+  .tview2 {
+    ---button-size-pointer-adjust: 4px;
+  }
+}
+
+@media (hover: hover) {
+  .tview2 move:not(.active):hover {
+    background: var(--c-bg-zebra2);
+    background: color-mix(in oklab, var(--c-base) 15%, transparent);
+    color: var(--c-font-clear);
+  }
+
+  .tview2 move:not(.active):hover eval, .tview2 move:not(.active):hover index {
+    color: var(--c-font);
+  }
+
+  .tview2 move:not(.active):hover .disclosure {
+    background-color: var(--c-font-dimmer);
+  }
+
+  .tview2 move.active:hover {
+    cursor: default;
+  }
+
+  .tview2 move.active:hover .disclosure:hover {
+    background-color: #ddd;
+  }
+
+  .tview2 move:hover .disclosure:hover {
+    background-color: var(--c-font-dim);
+    cursor: pointer;
+  }
+}
+
+@supports not (color: color-mix(in oklab, red, blue)) {
+  .tview2 move.active {
+    background: var(--c-primary);
+  }
+}
+
+.ceval {
+  align-items: stretch;
+  column-gap: 6px;
+  padding-top: 3px;
+  display: flex;
+  position: relative;
+}
+
+.ceval.enabled .show-threat {
+  visibility: visible;
+}
+
+.ceval .cmn-toggle {
+  flex: 0 0 40px;
+  margin-inline-start: 6px;
+}
+
+.ceval pearl {
+  text-align: center;
+  flex: 1 0 auto;
+  font-size: 1.6em;
+  font-weight: bold;
+  line-height: 38px;
+}
+
+.ceval pearl.threat {
+  color: hsla(from var(--c-bad) h s l/.75);
+}
+
+.ceval .is-red:before {
+  vertical-align: -3px;
+}
+
+.ceval .engine {
+  color: var(--c-font-dim);
+  -webkit-user-select: none;
+  user-select: none;
+  flex: 2 auto;
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.ceval .engine .cloud, .ceval .engine .infinite {
+  background: var(--c-secondary-dim);
+  color: var(--c-over);
+  text-transform: uppercase;
+  margin-inline-start: 4px;
+  padding: 1px 3px;
+  font-size: 11px;
+}
+
+.ceval .engine .info {
+  white-space: nowrap;
+  display: block;
+}
+
+.ceval .engine .deeper {
+  color: var(--c-primary);
+  margin-inline-end: 4px;
+}
+
+.ceval .engine .deeper:before {
+  vertical-align: top;
+}
+
+.ceval .engine .stop {
+  vertical-align: -1px;
+  background-image: url("../hashed/pause.d3e4ac44.svg");
+  width: 1em;
+  height: 1em;
+  margin-inline: 1px 5px;
+}
+
+.ceval .engine .stop:active, .ceval .engine .deeper:active:before {
+  filter: brightness(.8);
+}
+
+.ceval .show-threat {
+  color: var(--c-font-dim);
+  visibility: hidden;
+  flex: 0 0 18px;
+  margin-top: -3px;
+  font-size: 16px;
+  overflow: hidden;
+}
+
+.ceval .show-threat:hover:not(.hidden), .ceval .show-threat.active {
+  color: var(--c-bad);
+}
+
+.ceval .show-threat.hidden {
+  opacity: .3;
+  cursor: default;
+}
+
+.ceval .settings-gear {
+  color: var(--c-font-dim);
+  margin-inline-end: 6px;
+  margin-top: -3px;
+  padding: 0 6px;
+  font-size: 16px;
+}
+
+.ceval .settings-gear:hover {
+  color: var(--c-font);
+}
+
+.ceval .settings-gear.active {
+  color: #fff;
+  background-color: var(--c-primary);
+}
+
+.ceval .technology {
+  margin-inline-start: 5px;
+}
+
+.ceval .technology.good {
+  color: var(--c-good);
+}
+
+.ceval .bar {
+  width: 100%;
+  height: 3px;
+  position: absolute;
+  top: 0;
+}
+
+@keyframes bar-anim {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 100000px 0;
+  }
+}
+
+.ceval .bar span {
+  background: var(--c-good);
+  width: 0;
+  height: 3px;
+  transition: width 1s;
+  display: block;
+}
+
+.ceval .bar span.threat {
+  background: var(--c-bad);
+}
+
+.ceval.computing .bar span {
+  background-image: url("../hashed/bar-highlight.0b603b17.png");
+  animation: 1000s linear infinite bar-anim;
+}
+
+.engine-error {
+  text-align: left;
+  align-items: center;
+  row-gap: 1em;
+  max-width: 60vw;
+  padding: 3em;
+}
+
+@media (max-width: 979.29px) {
+  .engine-error {
+    max-width: 80vw;
+  }
+}
+
+@media (max-width: 499.29px) {
+  .engine-error {
+    max-width: unset;
+    width: 96vw;
+  }
+}
+
+.engine-error h2 {
+  font-size: 1.3em;
+}
+
+.engine-error li {
+  text-align: start;
+  margin: 0 2em;
+  line-height: 1.5em;
+  list-style: outside;
+}
+
+.engine-error pre {
+  width: 100%;
+  box-shadow: inset 0 0 2px var(--c-font-dim);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  border: 1px solid #888;
+  margin-bottom: 1em;
+  padding: 1em;
+}
+
+.pv_box {
+  background: var(--c-bg-box);
+  font-size: 13px;
+  position: relative;
+}
+
+.pv_box .pv {
+  border-top: 1px solid var(--c-border);
+  flex-wrap: wrap;
+  min-height: 2em;
+  padding-inline-end: 14px;
+  line-height: 2em;
+  display: flex;
+  position: relative;
+}
+
+.pv_box .pv.pv--nowrap {
+  flex-wrap: initial;
+  height: 2em;
+  display: block;
+}
+
+.pv_box .pv strong {
+  text-align: center;
+  width: 34px;
+  display: inline-block;
+}
+
+.pv_box .pv span {
+  margin-inline-start: 4px;
+}
+
+html:not([dir="rtl"]) .pv_box .pv .pv-wrap-toggle {
+  right: 0;
+}
+
+html[dir="rtl"] .pv_box .pv .pv-wrap-toggle {
+  left: 0;
+}
+
+.pv_box .pv .pv-wrap-toggle {
+  cursor: pointer;
+  margin: 0;
+  padding: 0 4px;
+  position: absolute;
+  top: 0;
+}
+
+.pv_box .pv .pv-wrap-toggle:before {
+  content: "▲";
+}
+
+.pv_box .pv.pv--nowrap .pv-wrap-toggle {
+  transform: rotate(180deg);
+}
+
+html:not([dir="rtl"]) .pv_box .pv-board {
+  left: 34px;
+}
+
+html[dir="rtl"] .pv_box .pv-board {
+  right: 34px;
+}
+
+.pv_box .pv-board {
+  z-index: 5;
+  width: min(80%, 240px, 40vmin);
+  margin-block-start: 4px;
+  position: absolute;
+  inset-block-start: 100%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pv_box .pv[data-uci]:hover {
+    background: color-mix(in oklab, var(--c-secondary) 20%, var(--c-bg));
+    cursor: pointer;
+  }
+
+  .pv_box .pv[data-uci] .pv-san:hover {
+    color: var(--c-primary);
+  }
+
+  .pv_box .pv .pv-wrap-toggle:hover {
+    background: var(--c-secondary);
+    color: var(--c-over);
+  }
+}
+
+@media (max-width: 799.29px) and (orientation: portrait) {
+  .pv_box {
+    background: color-mix(in oklab, var(--c-secondary) 20%, var(--c-bg));
+    padding-inline: 8px;
+  }
+
+  .pv_box .pv {
+    padding-inline-end: 20px;
+    font-size: 1.2em;
+  }
+
+  .pv_box .pv strong {
+    padding-inline-end: 8px;
+  }
+
+  .pv_box .pv .pv-wrap-toggle {
+    padding: 0;
+  }
+}
+
+#ceval-settings-anchor {
+  position: relative;
+}
+
+#ceval-settings {
+  border-top: 2px solid var(--c-primary);
+  z-index: 4;
+  background: var(--c-bg-high);
+  gap: 1.5em;
+  width: 100%;
+  padding: 1.5em;
+  position: absolute;
+}
+
+@media (max-width: 799.29px) {
+  #ceval-settings {
+    gap: 1em;
+  }
+
+  #ceval-settings br {
+    display: none;
+  }
+}
+
+#ceval-settings .setting, .local-analysis-dialog .setting {
+  white-space: nowrap;
+}
+
+#ceval-settings .setting input[type="range"], #ceval-settings .setting span, .local-analysis-dialog .setting input[type="range"], .local-analysis-dialog .setting span {
+  cursor: pointer;
+  flex: 1 4 auto;
+  width: 100%;
+  height: 21px;
+  margin: 0 1ch;
+  padding: 0;
+}
+
+#ceval-settings .setting select, .local-analysis-dialog .setting select {
+  flex: 1 4 auto;
+  min-width: 0;
+  margin-inline-start: 1ch;
+  padding: 4px;
+}
+
+#ceval-settings .setting #select-engine, .local-analysis-dialog .setting #select-engine {
+  padding: .5em;
+}
+
+#ceval-settings .setting .range_value, .local-analysis-dialog .setting .range_value {
+  text-align: left;
+  direction: ltr;
+  flex: 0 0 15%;
+}
+
+#ceval-settings .setting button.button-red, .local-analysis-dialog .setting button.button-red {
+  margin-left: .6em;
+  padding: .6em .75em;
+}
+
+#ceval-settings .setting span, .local-analysis-dialog .setting span {
+  position: relative;
+}
+
+#ceval-settings .setting span input[type="range"], .local-analysis-dialog .setting span input[type="range"] {
+  height: 100%;
+  margin: 0;
+}
+
+#ceval-settings .setting .tick, .local-analysis-dialog .setting .tick {
+  border-color: var(--c-primary);
+  height: 46px;
+  position: absolute;
+  top: -12.5px;
+}
+
+#ceval-settings .setting .tick div, .local-analysis-dialog .setting .tick div {
+  border-left: 3px solid var(--c-primary);
+  border-bottom: 3px solid var(--c-primary);
+  width: 9px;
+  height: 9px;
+  position: absolute;
+  left: -4px;
+}
+
+#ceval-settings .setting .tick div:hover, .local-analysis-dialog .setting .tick div:hover {
+  border-color: color-mix(in oklab, var(--c-primary) 80%, white);
+}
+
+#ceval-settings .setting .tick div.arrow-down, .local-analysis-dialog .setting .tick div.arrow-down {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+#ceval-settings .setting .tick div.arrow-up, .local-analysis-dialog .setting .tick div.arrow-up {
+  bottom: 0;
+  transform: rotate(135deg);
+}
+
+#ceval-settings .setting .tick.recommended div, .local-analysis-dialog .setting .tick.recommended div {
+  border-color: var(--c-secondary);
+}
+
+#ceval-settings .setting .tick.recommended div:hover, .local-analysis-dialog .setting .tick.recommended div:hover {
+  border-color: color-mix(in oklab, var(--c-secondary) 80%, white);
+}
+
+#ceval-settings .engine-info-button {
+  color: var(--c-font-dim);
+  margin-inline-start: 1em;
+}
+
+#ceval-settings .engine-info-button:hover {
+  color: var(--c-primary);
+}
+
+.engine-info-popup a {
+  font-size: .9em;
+}
+
+.engine-info-popup ol {
+  text-align: start;
+}
+
+.engine-info-popup li {
+  list-style: inside decimal;
+}
+
+@property --eval-percent {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+
+.eval-gauge {
+  width: var(---block-gap);
+  height: var(---cg-height, 100%);
+  background: linear-gradient(to bottom, #444 var(--eval-percent), silver var(--eval-percent));
+  transition: --eval-percent 1s;
+  position: relative;
+  overflow: hidden;
+}
+
+:where(html.light) .eval-gauge {
+  background: linear-gradient(to bottom, #606060 var(--eval-percent), #fff var(--eval-percent));
+}
+
+@media (max-width: 799.29px) and (orientation: portrait) {
+  .eval-gauge {
+    display: none;
+  }
+}
+
+.eval-gauge.empty {
+  opacity: .5;
+}
+
+.eval-gauge.reverse {
+  transform: rotateX(180deg);
+}
+
+.eval-gauge:after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 5px #00000080;
+}
+
+html:not([dir="rtl"]) .eval-gauge tick {
+  left: 0;
+}
+
+html[dir="rtl"] .eval-gauge tick {
+  right: 0;
+}
+
+.eval-gauge tick {
+  opacity: .4;
+  border-bottom: 2px ridge #888;
+  width: 100%;
+  position: absolute;
+  top: 0;
+}
+
+:where(html.light) .eval-gauge tick {
+  border-bottom-color: #ccc;
+}
+
+.eval-gauge tick.zero {
+  opacity: 1;
+  margin-top: -3px;
+  top: 6px;
+  border-bottom: 7px solid var(--c-accent-cloud) !important;
+}
+
+:where(html.transp) .analyse-controls {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.analyse-controls {
+  justify-content: space-between;
+  align-items: stretch;
+  display: flex;
+}
+
+.analyse-controls .fbt {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  text-align: center;
+}
+
+.analyse-controls [data-act="opening-explorer"], .analyse-controls [data-act="engine-mode"] {
+  order: 1;
+}
+
+.analyse-controls [data-act="menu"] {
+  order: 3;
+}
+
+.analyse-controls .hidden {
+  visibility: hidden;
+}
+
+.analyse-controls .jumps {
+  order: 2;
+  padding: 4px;
+  font-size: 1.3rem;
+  display: flex;
+}
+
+.analyse-controls .jumps .fbt {
+  border-radius: var(---ui-roundness, 7px);
+  flex: 3;
+}
+
+.analyse-controls .jumps .fbt[data-act="first"], .analyse-controls .jumps .fbt[data-act="last"] {
+  font-size: .75em;
+}
+
+.analyse-controls .jumps .fbt[data-act="line"] {
+  font-size: .9em;
+}
+
+@media (max-width: 799.29px) and (orientation: portrait) {
+  .analyse-controls .jumps .fbt[data-act="prev"], .analyse-controls .jumps .fbt[data-act="next"] {
+    padding-inline: 6px;
+    font-size: 1.2em;
+  }
+}
+
+@media (hover: hover) {
+  .analyse-controls .jumps .fbt:hover:not(.disabled, :disabled) {
+    background-color: color-mix(in oklab, var(--c-primary) 30%, var(--c-bg));
+  }
+}
+
+html:not([dir="rtl"]) #promotion-choice {
+  right: 0;
+}
+
+html[dir="rtl"] #promotion-choice {
+  left: 0;
+}
+
+#promotion-choice {
+  background: rgb(from var(--c-bg) r g b/calc(alpha * .7));
+  z-index: 205;
+  width: var(---cg-width, 100%);
+  height: var(---cg-height, 100%);
+  position: absolute;
+}
+
+#promotion-choice square {
+  cursor: pointer;
+  pointer-events: all;
+  background-color: #b0b0b0;
+  border-radius: 50%;
+  transition: all .15s;
+  box-shadow: inset 0 0 25px 3px gray;
+}
+
+#promotion-choice square:hover {
+  box-shadow: inset 0 0 48px 8px var(--c-accent);
+  border-radius: 0;
+}
+
+#promotion-choice piece {
+  pointer-events: none;
+  opacity: 1;
+}
+
+.is2d #promotion-choice piece {
+  width: 100%;
+  height: 100%;
+  transition: all .15s;
+  transform: scale(.8);
+}
+
+.is2d #promotion-choice square:hover piece {
+  transform: none;
+}
+
+html:not([dir="rtl"]) .variant-racingKings .cg-wrap.cg-wrap cg-container:before {
+  left: 0;
+}
+
+html[dir="rtl"] .variant-racingKings .cg-wrap.cg-wrap cg-container:before {
+  right: 0;
+}
+
+.variant-racingKings .cg-wrap.cg-wrap cg-container:before {
+  content: "";
+  z-index: 1;
+  pointer-events: none;
+  background: #e6e6e633;
+  width: 100%;
+  height: 12.5%;
+  position: absolute;
+  box-shadow: 0 14px 28px #00000040, 0 10px 10px #00000038;
+}
+
+.variant-racingKings .cg-wrap.orientation-white cg-container:before {
+  top: 0;
+}
+
+.variant-racingKings .cg-wrap.orientation-black cg-container:before {
+  bottom: 0;
+}
+
+html:not([dir="rtl"]) .variant-kingOfTheHill cg-container:before {
+  left: 37.5%;
+}
+
+html[dir="rtl"] .variant-kingOfTheHill cg-container:before {
+  right: 37.5%;
+}
+
+.variant-kingOfTheHill cg-container:before {
+  content: "";
+  z-index: 1;
+  pointer-events: none;
+  background: #e6e6e633;
+  width: 25%;
+  height: 25%;
+  position: absolute;
+  top: 37.5%;
+  box-shadow: 0 0 10px #000000b3;
+}
+
+.button {
+  -webkit-user-select: none;
+  user-select: none;
+  transition: all .15s;
+}
+
+:where(html.transp) .button {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.button {
+  background: var(--c-primary);
+  text-transform: uppercase;
+  cursor: pointer;
+  text-align: center;
+  text-shadow: .5px .5px 0 rgb(from var(--c-dimmer) r g b/calc(alpha * .8));
+  border: none;
+  padding: .8em 1em;
+  font-weight: 500;
+  display: inline-block;
+}
+
+:where(html.light) .button {
+  text-shadow: .5px .5px 0 rgb(from var(--c-clearer) r g b/calc(alpha * .7));
+}
+
+.button {
+  box-shadow: inset 0 1px 3px -2px hsl(from var(--c-primary) h s calc(l + 32)), inset 0 -4px 6pt -3pt hsl(from var(--c-primary) h s calc(l - 18)), 0 1px 3px 0 #0003;
+}
+
+:where(html.light) .button {
+  box-shadow: inset 0 2px 3px -2px hsl(from var(--c-primary) h s calc(l + 44)), inset 0 -4px 6pt -3pt hsl(from var(--c-primary) h s calc(l - 14)), 0 1px 3px 0 #0000002e;
+}
+
+.button:not(.disabled, :disabled, [disabled]):hover {
+  box-shadow: inset 0 1px 3px -2px hsl(from var(--c-primary) h s calc(l + 44)), inset 0 -5px 6pt -3pt hsl(from var(--c-primary) h s calc(l - 14)), 0 2px 4px 0 #0000003d;
+}
+
+:where(html.light) .button:not(.disabled, :disabled, [disabled]):hover {
+  box-shadow: inset 0 2px 3px -2px hsl(from var(--c-primary) h s calc(l + 44)), inset 0 -5px 6pt -3pt hsl(from var(--c-primary) h s calc(l - 14)), 0 2px 4px 0 #00000036;
+}
+
+.button, .button:visited, .button:focus {
+  color: var(--c-over);
+}
+
+.button:not(.disabled):hover {
+  color: var(--c-over);
+  filter: brightness(1.15);
+}
+
+.button-no-upper {
+  text-transform: none;
+}
+
+.button-thin {
+  padding: .1em 1em;
+  font-size: 90%;
+}
+
+.button-fat {
+  font-size: 1.6rem;
+}
+
+.button-green {
+  box-shadow: inset 0 1px 3px -2px hsl(from var(--c-secondary) h s calc(l + 32)), inset 0 -4px 6pt -3pt hsl(from var(--c-secondary) h s calc(l - 12)), 0 1px 3px 0 #0003;
+}
+
+:where(html.light) .button-green {
+  box-shadow: inset 0 2px 3px -2px hsl(from var(--c-secondary) h s calc(l + 44)), inset 0 -4px 6pt -3pt hsl(from var(--c-secondary) h s calc(l - 9)), 0 1px 3px 0 #0000002e;
+}
+
+.button-green:not(.disabled, :disabled, [disabled]):hover {
+  box-shadow: inset 0 1px 3px -2px hsl(from var(--c-secondary) h s calc(l + 44)), inset 0 -5px 6pt -3pt hsl(from var(--c-secondary) h s calc(l - 9)), 0 2px 4px 0 #0000003d;
+}
+
+:where(html.light) .button-green:not(.disabled, :disabled, [disabled]):hover {
+  box-shadow: inset 0 2px 3px -2px hsl(from var(--c-secondary) h s calc(l + 44)), inset 0 -5px 6pt -3pt hsl(from var(--c-secondary) h s calc(l - 9)), 0 2px 4px 0 #00000036;
+}
+
+.button-green {
+  background: var(--c-secondary);
+}
+
+.button-green:not(.disabled):hover {
+  background: hsl(from var(--c-secondary) h s calc(l + 4));
+}
+
+.button-red {
+  box-shadow: inset 0 1px 3px -2px hsl(from var(--c-bad) h s calc(l + 32)), inset 0 -4px 6pt -3pt hsl(from var(--c-bad) h s calc(l - 15)), 0 1px 3px 0 #0003;
+}
+
+:where(html.light) .button-red {
+  box-shadow: inset 0 2px 3px -2px hsl(from var(--c-bad) h s calc(l + 44)), inset 0 -4px 6pt -3pt hsl(from var(--c-bad) h s calc(l - 10)), 0 1px 3px 0 #0000002e;
+}
+
+.button-red:not(.disabled, :disabled, [disabled]):hover {
+  box-shadow: inset 0 1px 3px -2px hsl(from var(--c-bad) h s calc(l + 44)), inset 0 -5px 6pt -3pt hsl(from var(--c-bad) h s calc(l - 10)), 0 2px 4px 0 #0000003d;
+}
+
+:where(html.light) .button-red:not(.disabled, :disabled, [disabled]):hover {
+  box-shadow: inset 0 2px 3px -2px hsl(from var(--c-bad) h s calc(l + 44)), inset 0 -5px 6pt -3pt hsl(from var(--c-bad) h s calc(l - 10)), 0 2px 4px 0 #00000036;
+}
+
+.button-red {
+  background: var(--c-bad);
+}
+
+.button-red:not(.disabled):hover {
+  background: hsl(from var(--c-bad) h s calc(l + 11));
+}
+
+.button-link {
+  color: var(--c-link);
+}
+
+.button-link:hover, .button-link:active, .button-link:focus {
+  color: var(--c-link-hover);
+}
+
+.button.button-empty {
+  box-shadow: none;
+  background: none;
+  transition: none;
+}
+
+:where(html.light) .button.button-empty {
+  box-shadow: none;
+  text-shadow: .5px .5px 0 rgb(from var(--c-dimmer) r g b/calc(alpha * .8));
+}
+
+.button.button-empty, .button.button-empty:hover {
+  color: var(--c-primary);
+}
+
+.button.button-empty.button-red, .button.button-empty.button-red:hover {
+  color: var(--c-error);
+}
+
+.button.button-empty.button-green, .button.button-empty.button-green:hover {
+  color: var(--c-secondary);
+}
+
+.button.button-empty.button-brag, .button.button-empty.button-brag:hover {
+  color: var(--c-brag);
+}
+
+.button.button-empty.button-dim, .button.button-empty.button-dim:hover {
+  color: var(--c-font-dim);
+}
+
+.button.button-metal, .button.button-metal:not(.disabled):hover {
+  color: var(--c-font);
+}
+
+:where(html.light) .button.button-metal:hover {
+  filter: none;
+}
+
+.button.disabled, .button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.button.active, .button.active:not(.disabled):hover {
+  color: #fff;
+}
+
+.button-set {
+  gap: 1.5em;
+}
+
+.piece-letter .tview2 move, .tview2 .piece-letter move, .tview2 glyph, .engine-error h2, .piece-letter .pv_box .pv span, .pv_box .pv .piece-letter span {
+  font-family: Noto Sans, sans-serif;
+}
+
+.tview2 move draw, .tview2 eval, .tview2 comment .by, .ceval .engine .cloud, .ceval .engine .infinite, .pv_box .pv span draw, .button {
+  font-family: Roboto, sans-serif;
+  font-weight: 300;
+}
+
+.tview2 move, .pv_box .pv span {
+  font-family: Noto Chess, Noto Sans;
+}
+
+.tview2 move draw, .pv_box .pv span draw {
+  margin-inline-start: 1ch;
+  font-weight: normal;
+}
+
+.crosstable__users, .crosstable__score, .cmn-toggle input:disabled + label:before, .cmn-toggle input:disabled + label:after, .ceval {
+  box-shadow: inset 0 1px 3px -2px #737373, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 3)/.8);
+}
+
+:where(html.light) .crosstable__users {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+:where(html.light) .crosstable__score {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+:where(html.light) .cmn-toggle input:disabled + label:before {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.cmn-toggle :where(html.light) input:disabled + label:before {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+:where(html.light) .cmn-toggle input:disabled + label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.cmn-toggle :where(html.light) input:disabled + label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+:where(html.light) .ceval {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.crosstable__users, .crosstable__score, .cmn-toggle input:disabled + label:before, .cmn-toggle input:disabled + label:after, .ceval {
+  background-image: linear-gradient(to bottom, var(--c-metal-top), var(--c-metal-bottom));
+}
+
+.crosstable povs:hover, .cmn-toggle label:after, .button.button-empty:not(.disabled):hover, .button.button-empty.button-green:not(.disabled):hover, .button.button-empty.button-red:not(.disabled):hover, .button.button-metal {
+  box-shadow: inset 0 1px 3px -2px #737373, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 3)/.8), 0 1px 3px 0 #0003;
+}
+
+:where(html.light) .crosstable povs:hover {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+.crosstable :where(html.light) povs:hover {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+:where(html.light) .cmn-toggle label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+.cmn-toggle :where(html.light) label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+:where(html.light) .button.button-empty:not(.disabled):hover {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+:where(html.light) .button.button-empty.button-green:not(.disabled):hover {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+:where(html.light) .button.button-empty.button-red:not(.disabled):hover {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+:where(html.light) .button.button-metal {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+.crosstable povs:hover, .cmn-toggle label:after, .button.button-empty:not(.disabled):hover, .button.button-empty.button-green:not(.disabled):hover, .button.button-empty.button-red:not(.disabled):hover, .button.button-metal {
+  background: linear-gradient(to bottom, var(--c-metal-top), var(--c-metal-bottom));
+  text-shadow: .5px .5px 0 rgb(from var(--c-dimmer) r g b/calc(alpha * .8)) !important;
+}
+
+.crosstable povs:hover:not(.disabled, :disabled, [disabled]), .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after, .button.button-empty:hover:not(.disabled, :disabled, [disabled]):not(.disabled), .button.button-metal:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #0000003d;
+}
+
+:where(html.light) .crosstable povs:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+.crosstable :where(html.light) povs:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+:where(html.light) .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+.cmn-toggle :where(html.light) label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+:where(html.light) .button.button-empty:hover:not(.disabled, :disabled, [disabled]):not(.disabled) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+:where(html.light) .button.button-metal:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+.crosstable povs:hover:not(.disabled, :disabled, [disabled]), .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after, .button.button-empty:hover:not(.disabled, :disabled, [disabled]):not(.disabled), .button.button-metal:hover:not(.disabled, :disabled, [disabled]) {
+  background: linear-gradient(to bottom, var(--c-metal-top-hover), var(--c-metal-bottom-hover));
+}
+
+:where(html.transp) .crosstable povs:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+.crosstable :where(html.transp) povs:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+:where(html.transp) .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+.cmn-toggle :where(html.transp) label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+:where(html.transp) .button.button-empty:hover:not(.disabled, :disabled, [disabled]):not(.disabled) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+:where(html.transp) .button.button-metal:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+:where(html.light) :where(html.transp) .crosstable povs:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+.crosstable :where(html.light) :where(html.transp) povs:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+:where(html.light) :where(html.transp) .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+.cmn-toggle :where(html.light) :where(html.transp) label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+:where(html.light) :where(html.transp) .button.button-empty:hover:not(.disabled, :disabled, [disabled]):not(.disabled) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+:where(html.light) :where(html.transp) .button.button-metal:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+.button.button-inverse {
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--c-clearer) 80%, var(--c-bg-page)), color-mix(in oklab, var(--c-clearer) 75%, var(--c-body-gradient)));
+  color: color-mix(in oklab, var(--c-dimmer) 60%, var(--c-font));
+  text-shadow: 0 1px 0 var(--c-clearer);
+}
+
+.button.button-inverse:not(.disabled):hover {
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--c-clearer) 70%, var(--c-bg-page)), color-mix(in oklab, var(--c-clearer) 65%, var(--c-body-gradient)));
+  color: color-mix(in oklab, var(--c-dimmer) 90%, var(--c-font));
+  text-shadow: 0 1px 0 var(--c-clearer);
+}
+
+.button.active, .button.active:not(.disabled):hover {
+  box-shadow: inset 0 3px 4px #00000026 !important;
+}
+
+.button.active {
+  background: var(--c-accent);
+  color: #fff;
+  text-shadow: 0 1px 1px #000 !important;
+}
+
+@media (hover: hover) {
+  .button.active:not(.disabled):hover {
+    background: hsl(from var(--c-accent) h s calc(l + 5));
+  }
+}
+
+.button.active:not(.disabled):hover {
+  background: color-mix(in oklab, var(--c-accent) 80%, white);
+}
+
+:where(html.transp) .board-menu:before {
+  content: "";
+  z-index: -1;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+:where(html.transp) #ceval-settings:before {
+  content: "";
+  z-index: -1;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.board-menu, #ceval-settings {
+  box-shadow: -1px 5px 6px #0000004d;
+}
+
+:where(html.transp) .pv_box .pv-board .pv-board-square cg-board {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.pv_box .pv-board .pv-board-square :where(html.transp) cg-board {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.pv_box .pv-board .pv-board-square cg-board {
+  box-shadow: 0 14px 28px #00000026, 0 10px 10px #0000001f;
+}
+
+.button.button-empty:not(.disabled):hover {
+  box-shadow: 0 1px 3px #0003;
+}
+
+:where(html.light) .button.button-empty:not(.disabled):hover {
+  box-shadow: 0 1px 3px #00000026;
+}
+
+.form-check__input input:not(:disabled):focus-visible + .form-check__label {
+  box-shadow: 0 0 12px var(--c-font-dimmer);
+}
+
+.button:not(.disabled):focus-visible {
+  box-shadow: 0 0 12px var(--c-font-dimmer);
+}
+
+.tview2 move, .ceval .engine {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.copy-me__target, .tview2 comment .by, .pv_box .pv.pv--nowrap {
+  white-space: nowrap;
+}
+
+.tview2-column > interrupt > comment {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.crosstable__users, .copy-me__target, .tview2 comment .by, .pv_box .pv.pv--nowrap, #ceval-settings .setting select, .local-analysis-dialog .setting select {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.pv_box .pv-board .pv-board-square {
+  width: 100%;
+  height: 0;
+  padding-bottom: 100%;
+  display: block;
+  position: relative;
+}
+
+.toggle-box--toggle legend:after, .flash:before, .cmn-toggle label:before, .tview2 shapes:before {
+  vertical-align: middle;
+  text-transform: none;
+  speak: none;
+  content: attr(data-icon);
+  opacity: .9;
+  unicode-bidi: isolate;
+  font-family: lichess;
+  font-size: 1.2em;
+  font-style: normal;
+  font-weight: normal;
+}
+
+.pv_box .pv-board .pv-board-square .cg-wrap {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+}
+
+.cmn-toggle input, .analyse-controls {
+  touch-action: manipulation;
+}
+
+.form-check__input input, .cmn-toggle input {
+  position: absolute;
+  inset-inline-start: -99999px;
+}
+
+.tview2-column {
+  flex-flow: wrap;
+  display: flex;
+}
+
+.ceval .cmn-toggle, .button-set {
+  flex-flow: wrap;
+  align-items: center;
+  display: flex;
+}
+
+.flash, .board-menu .setting, .copy-me, .form-check__container, #ceval-settings .setting, .local-analysis-dialog .setting {
+  flex-flow: row;
+  align-items: center;
+  display: flex;
+}
+
+.form-actions, .form-split {
+  flex-flow: wrap;
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+
+.engine-info-popup li {
+  flex-flow: row;
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+
+.board-menu, .board-menu > div, .board-menu section, .continue-with, .crosstable povs, .crosstable__users, .crosstable__score, .crosstable__matchup, .engine-error, #ceval-settings {
+  flex-flow: column;
+  display: flex;
+}
+
+.form-help pre, .toggle-box legend, .toggle-box, .flash, .flash-box, .flash-quiet, .crosstable, .copy-me, .form-check__label, .cmn-toggle label, .cmn-toggle label:before, .ceval .engine .cloud, .ceval .engine .infinite, .eval-gauge, .eval-gauge:after, .button {
+  border-radius: var(---ui-roundness, 7px);
+}
+
+.crosstable .sep, .copy-me__target {
+  border-radius: var(---ui-roundness, 7px) 0 0 var(---ui-roundness, 7px);
+}
+
+.copy-me__target:-webkit-any(a):focus-visible {
+  border-radius: var(---ui-roundness, 7px) 0 0 var(---ui-roundness, 7px);
+}
+
+.copy-me__target:is(a):focus-visible {
+  border-radius: var(---ui-roundness, 7px) 0 0 var(---ui-roundness, 7px);
+}
+
+.copy-me__button {
+  border-radius: 0 var(---ui-roundness, 7px) var(---ui-roundness, 7px) 0;
+}
+
+#ceval-settings, .analyse-controls .fbt {
+  border-radius: 0 0 var(---ui-roundness, 7px) var(---ui-roundness, 7px);
+}
+
+.flash, .flash-box, .flash-quiet {
+  box-shadow: 0 2px 2px #00000014, 0 3px 1px -2px #0000002e, 0 1px 5px #0000001a;
+}
+
+:where(html.transp) .crosstable {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.crosstable {
+  border: 1px solid var(--c-border);
+}
+
+:where(html.transp) .flash-box {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+:where(html.transp) .flash-quiet {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.cmn-toggle-wrap {
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  align-items: center;
+  gap: .8ch;
+  display: inline-flex;
+}
+
+.cmn-toggle label {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+  border: 1px solid var(--c-border);
+  background-clip: padding-box;
+  background-color: var(--c-font-dimmer);
+  outline: none;
+  width: 40px;
+  height: 24px;
+  padding: 1px;
+  transition: background .15s, box-shadow .15s;
+  display: block;
+  position: relative;
+}
+
+.cmn-toggle label:before, .cmn-toggle label:after {
+  content: "";
+  width: 23px;
+  height: 23px;
+  display: block;
+  position: absolute;
+  bottom: 0;
+}
+
+html:not([dir="rtl"]) .cmn-toggle label:before, html:not([dir="rtl"]) .cmn-toggle label:after {
+  left: 0;
+}
+
+html[dir="rtl"] .cmn-toggle label:before, html[dir="rtl"] .cmn-toggle label:after {
+  right: 0;
+}
+
+.cmn-toggle label:before {
+  z-index: 1;
+  text-align: center;
+  content: "";
+  color: var(--c-font-dimmer);
+  font-size: 1em;
+  line-height: 23px;
+  transition: margin .15s, color .15s;
+}
+
+.cmn-toggle label:after {
+  border-radius: calc(var(---ui-roundness, 7px) - 1px);
+  transition: margin .15s, box-shadow .15s;
+}
+
+:where(html.transp) .cmn-toggle label:after {
+  background: linear-gradient(to bottom, hsl(var(---site-hue), 7%, 22%), hsl(var(---site-hue), 5%, 19%) 100%);
+}
+
+:where(html.transp.light) .cmn-toggle label:after {
+  background: linear-gradient(to bottom, hsl(var(---site-hue), 7%, 88%), hsl(var(---site-hue), 5%, 91%) 100%);
+}
+
+:where(html.transp) .cmn-toggle label:hover:after {
+  background: linear-gradient(to bottom, hsl(var(---site-hue), 7%, 26%), hsl(var(---site-hue), 5%, 23%) 100%);
+}
+
+:where(html.transp.light) .cmn-toggle label:hover:after {
+  background: linear-gradient(to bottom, hsl(var(---site-hue), 7%, 90%), hsl(var(---site-hue), 5%, 93%) 100%);
+}
+
+.cmn-toggle input:checked + label {
+  background-color: var(--c-good);
+}
+
+.cmn-toggle input:checked + label:before, .cmn-toggle input:checked + label:after {
+  margin-inline-start: 16px;
+}
+
+.cmn-toggle input:checked + label:before {
+  content: "";
+  color: var(--c-good);
+}
+
+.cmn-toggle input:disabled + label {
+  opacity: .6;
+  cursor: not-allowed !important;
+}
+
+.cmn-toggle input:disabled + label:before, .cmn-toggle input:disabled + label:after {
+  box-shadow: none;
+}
+
+.cmn-toggle input:focus-visible:not(:disabled) + label {
+  box-shadow: 0 0 12px var(--c-font-dimmer);
+  border-color: var(--c-primary);
+}
+
+.form-check__container {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.form-check__container .form-label {
+  cursor: pointer;
+  margin-bottom: 0;
+}
+
+.form-check__container:has(.form-label:hover) .form-check__label {
+  border-color: var(--c-good);
+}
+
+.form-check__input {
+  cursor: pointer;
+  position: relative;
+}
+
+.form-check__input + .form-label {
+  margin-inline-start: .75rem;
+}
+
+.form-check__label {
+  background-color: var(--c-bg-input);
+  border: 1px solid var(--c-border);
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  transition: background-color .1s ease-in-out ease, border-color .1s ease-in-out ease;
+  margin-bottom: 0;
+  display: block;
+  position: relative;
+}
+
+.form-check__label:hover {
+  border-color: var(--c-good);
+}
+
+.form-check__label:after {
+  content: "";
+  opacity: 0;
+  border-top: none;
+  border-bottom: 2.5px solid #fff;
+  border-left: 2.5px solid #fff;
+  border-right: none;
+  width: 12px;
+  height: 6px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -58%) rotate(-45deg);
+}
+
+.form-check__input input {
+  position: absolute;
+}
+
+.form-check__input input:disabled + .form-check__label {
+  opacity: .6;
+  cursor: not-allowed !important;
+}
+
+.form-check__input input:not(:disabled):focus-visible + .form-check__label {
+  border-color: var(--c-font);
+}
+
+.form-check__input input:checked + .form-check__label {
+  background-color: var(--c-good);
+  border-color: var(--c-good);
+}
+
+.form-check__input input:checked:hover + .form-check__label {
+  background-color: rgb(from var(--c-good) r g b/calc(alpha * .8));
+}
+
+.form-check__input input:checked + .form-check__label:after {
+  opacity: 1;
+}
+
+.flash {
+  background: var(--c-good);
+  margin: 1em 0 2em;
+  padding: 1em 2em;
+}
+
+.flash:before {
+  content: "";
+  margin-inline: 0 .5rem;
+  font-size: 1.5em;
+}
+
+.flash__content a {
+  color: var(--c-over);
+  unicode-bidi: plaintext;
+}
+
+.flash-success {
+  color: var(--c-over);
+}
+
+.flash-warning {
+  background: var(--c-warn);
+  color: var(--c-over);
+}
+
+.flash-warning:before {
+  content: "";
+}
+
+.flash-failure {
+  background: var(--c-bad);
+  color: var(--c-over);
+}
+
+.flash-failure:before {
+  content: "";
+}
+
+.flash-quiet, .flash-box {
+  background: var(--c-bg-zebra);
+}
+
+.flash-box a {
+  color: var(--c-primary);
+}
+
+.toggle-box {
+  border: 1px solid var(--c-border);
+  background: var(--c-bg-zebra);
+  padding: 2rem var(---box-padding) 0;
+  margin: 1rem 0 3rem;
+}
+
+.toggle-box legend {
+  -webkit-user-select: none;
+  user-select: none;
+  background: var(--c-bg-zebra);
+  text-align: right;
+  border: 1px solid #0000;
+  border-top-color: var(--c-border);
+  padding: .5em 1.5em;
+  font-size: 1.2em;
+  line-height: 26px;
+}
+
+.toggle-box legend:focus-visible {
+  outline: 2px solid var(--c-primary);
+}
+
+:where(html.transp) .toggle-box--toggle legend {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.toggle-box--toggle legend {
+  cursor: pointer;
+  padding: .5em 2.5em .5em 1.5em;
+  position: relative;
+}
+
+.toggle-box--toggle legend:after {
+  content: "";
+  opacity: .66;
+  margin-left: .5em;
+  font-size: 14px;
+  transition: transform .2s ease-in-out;
+  position: absolute;
+  transform: rotate(-90deg);
+}
+
+.toggle-box--toggle legend:hover {
+  color: var(--c-primary);
+}
+
+.toggle-box--toggle-off {
+  border-color: #0000;
+  border-top-color: var(--c-border);
+  background: none;
+  border-radius: 0;
+  padding-top: 0;
+}
+
+.toggle-box--toggle-off legend {
+  border: 1px solid var(--c-border);
+  background: none;
+}
+
+.toggle-box--toggle-off legend:hover {
+  background: var(--c-bg-zebra);
+}
+
+.toggle-box--toggle-off legend:after {
+  transform: rotate(90deg);
+}
+
+.toggle-box--toggle-off > :not(legend) {
+  display: none;
+}
+
+.form-group {
+  margin-bottom: 3rem;
+}
+
+.form-split {
+  align-items: inherit;
+}
+
+.form-half {
+  flex: 48%;
+  min-width: 200px;
+}
+
+.form-full {
+  flex: 100%;
+}
+
+.form-third {
+  flex: 31%;
+}
+
+@media (min-width: 499.3px) {
+  .form-half, .form-third {
+    flex-grow: 0;
+  }
+}
+
+.form-label {
+  cursor: text;
+  margin-bottom: .5rem;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.form-control {
+  background-clip: padding-box;
+  width: 100%;
+  height: calc(2.7em + 2px);
+  display: block;
+}
+
+.clipboard {
+  float: right;
+}
+
+textarea.form-control {
+  height: auto;
+}
+
+.form-control:invalid, .form-group.is-invalid .form-control {
+  border-color: var(--c-error);
+}
+
+.form3 .error, .form-help, .password-complexity-label {
+  unicode-bidi: plaintext;
+  margin-top: .25rem;
+  font-size: 90%;
+}
+
+.form3 .error {
+  color: var(--c-error);
+}
+
+.form-help, .password-complexity-label {
+  color: var(--c-font-dim);
+}
+
+.form-help pre {
+  background: var(--c-bg-page);
+  margin: .2em 0;
+  padding: .2em 1em;
+}
+
+.form-actions {
+  border-top: 1px solid var(--c-border);
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+}
+
+.form-actions.single {
+  justify-content: flex-end;
+}
+
+.form3 hr {
+  border: 0;
+  border-top: 1px solid var(--c-border);
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.study-create form h2 {
+  margin-bottom: 1em;
+  font-size: 1.6em;
+}
+
+.study-create button {
+  font-weight: 500;
+}
+
+.study-create button.new {
+  align-items: center;
+  margin: 1.5em auto;
+  font-size: 2em;
+  display: flex;
+}
+
+.study-create button.study {
+  text-align: left;
+  text-transform: none;
+  width: 100%;
+  margin-bottom: 3px;
+  display: inline-block;
+}
+
+.study-create .studies {
+  flex-flow: row;
+  display: flex;
+}
+
+.study-create .studies > div {
+  flex: 0 50%;
+  overflow: hidden;
+}
+
+.study-create .studies > div:last-child {
+  margin-inline-start: 20px;
+}
+
+.study-create .studies .placeholder {
+  color: var(--c-font-dim);
+  line-height: 38px;
+}

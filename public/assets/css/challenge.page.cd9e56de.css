@@ -1,0 +1,349 @@
+.challenge-page .details-wrapper .content > div {
+  font-family: Roboto, sans-serif;
+  font-weight: 300;
+}
+
+.copy-me__target {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.challenge-page .details-wrapper .rules > div .challenge-rule, .challenge-page .details-wrapper .rules > div, .challenge-page .details-wrapper .content > div, .challenge-page .invite__user__recent {
+  flex-flow: wrap;
+  align-items: center;
+  display: flex;
+}
+
+.copy-me {
+  flex-flow: row;
+  align-items: center;
+  display: flex;
+}
+
+.challenge-page .mobile-instructions {
+  flex-flow: wrap;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.challenge-page .details-wrapper .content {
+  flex-flow: wrap;
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+
+.challenge-page .invite__qrcode {
+  flex-flow: row;
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+
+.copy-me, .challenge-page .details-wrapper, .challenge-page .invite > div {
+  border-radius: var(---ui-roundness, 7px);
+}
+
+.copy-me__target {
+  border-radius: var(---ui-roundness, 7px) 0 0 var(---ui-roundness, 7px);
+}
+
+.copy-me__target:-webkit-any(a):focus-visible {
+  border-radius: var(---ui-roundness, 7px) 0 0 var(---ui-roundness, 7px);
+}
+
+.copy-me__target:is(a):focus-visible {
+  border-radius: var(---ui-roundness, 7px) 0 0 var(---ui-roundness, 7px);
+}
+
+.copy-me__button {
+  border-radius: 0 var(---ui-roundness, 7px) var(---ui-roundness, 7px) 0;
+}
+
+.challenge-page .details-wrapper, .challenge-page .invite > div {
+  box-shadow: 0 2px 2px #00000014, 0 3px 1px -2px #0000002e, 0 1px 5px #0000001a;
+}
+
+:where(html.transp) .challenge-page .details-wrapper {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.challenge-page :where(html.transp) .details-wrapper {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+:where(html.transp) .challenge-page .invite > div {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.challenge-page :where(html.transp) .invite > div {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.pull-quote {
+  text-align: left;
+  direction: ltr;
+  margin: 0 auto;
+}
+
+.pull-quote p {
+  color: var(--c-font);
+  margin: 0 .7em;
+  padding: 1em 0;
+  font-size: 1.1rem;
+  font-style: italic;
+  position: relative;
+}
+
+html:not(.transp) .pull-quote p {
+  border: 1px solid var(--c-border);
+  border-width: 1px 0;
+}
+
+html:not(.transp) .pull-quote p:after {
+  content: "";
+  background: var(--c-bg-box);
+  border-left: 2px solid var(--c-border);
+  border-bottom: 1px solid var(--c-border);
+  width: 15px;
+  height: 15px;
+  position: absolute;
+  bottom: -9px;
+  left: 42px;
+  transform: skew(45deg) rotate(-45deg);
+}
+
+.pull-quote.long p {
+  font-size: 1rem;
+}
+
+.pull-quote footer {
+  text-align: right;
+  margin: 10px;
+  line-height: 20px;
+}
+
+.pull-quote footer:before {
+  content: "— ";
+}
+
+:where(html.transp) .copy-me {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.copy-me {
+  background: var(--c-bg-input);
+}
+
+.copy-me__target {
+  border: 1px solid var(--c-border);
+  background: none;
+  border-right: 0;
+  outline: 0;
+  flex: auto;
+  min-height: 44px;
+  padding: 0 1em;
+}
+
+.copy-me__target:-webkit-any(a) {
+  line-height: 40px;
+}
+
+.copy-me__target:is(a) {
+  line-height: 40px;
+}
+
+.copy-me__target:-webkit-any(a):focus-visible {
+  outline-offset: -2px;
+}
+
+.copy-me__target:is(a):focus-visible {
+  outline-offset: -2px;
+}
+
+.copy-me__button {
+  border: 1px solid var(--c-border);
+  border-left: 0;
+  flex: none;
+  min-height: 44px;
+  padding: 0 1em;
+}
+
+.challenge-page .invite {
+  gap: var(---block-gap);
+  grid-template-columns: repeat(auto-fill, minmax(25em, 1fr));
+  display: grid;
+}
+
+.challenge-page .invite h2 {
+  font-weight: bold;
+}
+
+.challenge-page .invite > div {
+  padding: var(---block-gap);
+  background: var(--c-bg-zebra);
+}
+
+.challenge-page .invite__qrcode {
+  gap: var(---block-gap);
+}
+
+.challenge-page .invite__user__recent {
+  gap: .5em;
+  margin-top: 1em;
+}
+
+.challenge-page .invite__user__recent .button {
+  text-align: start;
+  text-transform: none;
+}
+
+.challenge-page .invite__user .error {
+  color: var(--c-bad);
+  margin-top: 1em;
+}
+
+.challenge-page .waiting {
+  text-align: center;
+}
+
+.challenge-page .waiting .user-link {
+  font-size: 2em;
+}
+
+.challenge-page .waiting .spinner {
+  width: 13em;
+  height: 13em;
+  margin: 2em auto;
+}
+
+.challenge-page .waiting .correspondence-waiting {
+  margin: 2em auto;
+  font-size: 1.5em;
+}
+
+.challenge-page .waiting .correspondence-waiting:before {
+  color: var(--c-good);
+}
+
+.challenge-page .cancel {
+  text-align: center;
+  margin: 2em 0;
+}
+
+.challenge-page .details-wrapper {
+  ---font: var(--c-secondary);
+  ---bg: color-mix(in oklab, var(--c-secondary) 10%, var(--c-bg));
+}
+
+:where(html.transp) .challenge-page .details-wrapper {
+  ---bg: color-mix(in oklab, var(--c-secondary) 10%, transparent);
+}
+
+.challenge-page .details-wrapper {
+  padding: var(---block-gap) 4vw;
+  background: var(---bg);
+  border: 1px solid var(---font);
+  margin-bottom: 4rem;
+  font-size: 1.5em;
+}
+
+@media (min-width: 499.3px) {
+  .challenge-page .details-wrapper {
+    font-size: 2em;
+  }
+}
+
+.challenge-page .details-wrapper .content > div {
+  flex: 0 auto;
+}
+
+.challenge-page .details-wrapper .content > div:before {
+  color: var(---font);
+  margin-inline-end: .2em;
+  font-size: 6rem;
+}
+
+@media (max-width: 499.29px) {
+  .challenge-page .details-wrapper .content > div:before {
+    display: none;
+  }
+}
+
+.challenge-page .details-wrapper .content > div div {
+  line-height: 1.4;
+}
+
+.challenge-page .details-wrapper .content > div .clock {
+  font-weight: bold;
+}
+
+.challenge-page .details-wrapper .content .mode {
+  text-align: end;
+  color: var(---font);
+  font-size: .8em;
+  font-weight: bold;
+}
+
+.challenge-page .details-wrapper .rules {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+}
+
+.challenge-page .details-wrapper .rules > div {
+  gap: 1em;
+  margin-top: 1em;
+}
+
+.challenge-page .details-wrapper .rules > div .challenge-rule .icon-flair {
+  height: 1.5em;
+  margin: .2em .8em 0 0;
+}
+
+.challenge-page .mobile-instructions {
+  font-size: 1.5rem;
+}
+
+.challenge-page .mobile-instructions:before {
+  content: "";
+  padding-inline-end: 1rem;
+  font-family: lichess;
+  font-size: 3rem;
+}
+
+.challenge-page .mobile-instructions.is-ios:before {
+  content: "";
+}
+
+.challenge-page.challenge--declined .details {
+  ---font: var(--c-bad);
+  ---bg: c_bad_bg--mix-10;
+}
+
+.challenge-page .challenge-reason {
+  max-width: 70ch;
+  margin: 2em auto 5em;
+}
+
+.challenge-page .follow-up .button {
+  margin-top: 2em;
+  display: block;
+}
+
+.challenge-page .board-preview {
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.challenge-theirs .button-fat {
+  width: 100%;
+  margin-top: 2em;
+  display: block;
+}

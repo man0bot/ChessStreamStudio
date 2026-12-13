@@ -1,0 +1,65 @@
+body.blind-mode #top {
+  max-width: 1800px;
+  top: unset;
+  width: unset;
+  background: unset;
+  transform: unset;
+  ---site-header-sticky-padding: 0;
+  border-bottom-color: #0000;
+  padding: 0;
+  position: relative;
+}
+
+body.blind-mode #top #topnav, body.blind-mode #top .dropdown {
+  opacity: unset;
+  visibility: unset;
+  pointer-events: unset;
+  transition: unset;
+}
+
+body.blind-mode #main-wrap {
+  margin-top: var(---sticky-gap);
+}
+
+body.blind-mode .is:before, body.blind-mode .is:after, body.blind-mode [data-icon]:before {
+  content: none;
+  visibility: hidden;
+  display: none;
+}
+
+body.blind-mode .uflair {
+  display: none;
+}
+
+#blind-mode {
+  text-align: center;
+  background: #888;
+  height: auto;
+  padding: 5px 0;
+  position: static;
+}
+
+#topnav div {
+  visibility: visible;
+  font-size: .8em;
+}
+
+#main-wrap {
+  margin-top: 170px;
+}
+
+#clinput .link {
+  display: none;
+}
+
+#clinput input {
+  width: auto;
+}
+
+#nvui-button {
+  color: #fff;
+  background-color: #000;
+  border-radius: 10px;
+  padding: .5em 1em;
+  font-size: 2em;
+}

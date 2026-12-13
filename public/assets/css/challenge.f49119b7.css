@@ -1,0 +1,212 @@
+:where(html.transp) #challenge-app:before {
+  content: "";
+  z-index: -1;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+#challenge-app {
+  box-shadow: -1px 5px 6px #0000004d;
+}
+
+#challenge-app .challenge .content__text {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+#challenge-app .challenge .position, #challenge-app .challenge .content, #challenge-app .challenge .buttons {
+  flex-flow: row;
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+
+#challenge-app {
+  border-radius: var(---ui-roundness, 7px) 0 0 var(---ui-roundness, 7px);
+}
+
+.color-icon.white:before {
+  content: "";
+}
+
+.color-icon.black:before {
+  content: "";
+}
+
+:where(html.light) .color-icon.white:before {
+  content: "";
+}
+
+:where(html.light) .color-icon.black:before {
+  content: "";
+}
+
+.color-icon.random:before {
+  content: "";
+}
+
+#challenge-app {
+  text-align: center;
+  width: 300px;
+  max-height: 90vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#challenge-app .empty {
+  padding: 2rem 0;
+}
+
+#challenge-app .challenge {
+  border-bottom: 1px solid var(--c-border);
+  padding-bottom: .5em;
+}
+
+@media (hover: hover) {
+  #challenge-app .challenge:hover {
+    background: color-mix(in oklab, var(--c-primary) 30%, var(--c-bg));
+    outline: 1px solid var(--c-primary);
+    padding-bottom: 0;
+  }
+
+  #challenge-app .challenge:hover .perf {
+    color: var(--c-primary) !important;
+  }
+}
+
+#challenge-app .challenge.declined {
+  display: none;
+}
+
+#challenge-app .challenge .buttons {
+  align-items: stretch;
+}
+
+@media (hover: hover) {
+  #challenge-app .challenge .buttons {
+    display: none;
+  }
+}
+
+#challenge-app .challenge:hover .buttons, #challenge-app .challenge:focus-within .buttons, .blind-mode #challenge-app .challenge .buttons {
+  display: flex;
+}
+
+#challenge-app .challenge .buttons > * {
+  width: 33%;
+}
+
+#challenge-app .challenge a.view {
+  color: var(--c-primary);
+  font-size: 1.5rem;
+}
+
+#challenge-app .challenge a.view:hover {
+  background: var(--c-primary);
+  color: var(--c-over);
+}
+
+#challenge-app .challenge button {
+  cursor: pointer;
+  color: var(--c-good);
+  width: 100%;
+  box-shadow: none;
+  background: none;
+  border-radius: 0;
+  padding: 0;
+  font-size: 1.5rem;
+  transition: all .15s;
+  display: block;
+}
+
+#challenge-app .challenge button, #challenge-app .challenge .owner {
+  height: 3rem;
+}
+
+#challenge-app .challenge .owner {
+  color: var(--c-link);
+  line-height: 3rem;
+}
+
+@media (hover: hover) {
+  #challenge-app .challenge .owner .view, #challenge-app .challenge .owner:hover .waiting {
+    display: none;
+  }
+
+  #challenge-app .challenge .owner:hover .view {
+    background: var(--c-primary);
+    color: var(--c-over);
+    display: block;
+  }
+
+  #challenge-app .challenge .owner:hover .view:before {
+    vertical-align: middle;
+  }
+}
+
+#challenge-app .challenge button:before, #challenge-app .challenge a.view:before {
+  line-height: 3rem;
+}
+
+#challenge-app .challenge button.decline {
+  color: var(--c-bad);
+  border-inline-end: none;
+}
+
+#challenge-app .challenge button:hover {
+  background: var(--c-good);
+  color: var(--c-over);
+}
+
+#challenge-app .challenge button.decline:hover {
+  background: var(--c-bad);
+}
+
+#challenge-app .challenge .content {
+  padding-inline: 1em .8em;
+  padding-top: .5em;
+  padding-bottom: 0;
+}
+
+#challenge-app .challenge .content__text {
+  text-align: left;
+}
+
+#challenge-app .challenge .content .perf {
+  color: var(--c-font-dim);
+  font-size: 2.5em;
+}
+
+#challenge-app .challenge .head {
+  margin-bottom: .1em;
+  font-weight: bold;
+  display: block;
+}
+
+#challenge-app .challenge .head .user-link {
+  margin-inline-start: -5px;
+}
+
+#challenge-app .challenge .head signal {
+  margin-inline-start: 5px;
+}
+
+#challenge-app .challenge .color-icon:before {
+  vertical-align: text-top;
+}
+
+@media (hover: hover) {
+  #challenge-app .challenge .position {
+    display: none;
+  }
+}
+
+#challenge-app .challenge:hover .position, .blind-mode #challenge-app .challenge .position {
+  display: flex;
+}

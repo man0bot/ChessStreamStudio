@@ -1,0 +1,375 @@
+.video .card .reveal, .video .card .info {
+  box-shadow: inset 0 1px 3px -2px #737373, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 3)/.8), 0 1px 3px 0 #0003;
+}
+
+:where(html.light) .video .card .reveal {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+.video .card :where(html.light) .reveal {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+:where(html.light) .video .card .info {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+.video .card :where(html.light) .info {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+.video .card .reveal, .video .card .info {
+  background: linear-gradient(to bottom, var(--c-metal-top), var(--c-metal-bottom));
+  text-shadow: .5px .5px 0 rgb(from var(--c-dimmer) r g b/calc(alpha * .8)) !important;
+}
+
+.video .card .reveal:hover:not(.disabled, :disabled, [disabled]), .video .card .info:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #0000003d;
+}
+
+:where(html.light) .video .card .reveal:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+.video .card :where(html.light) .reveal:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+:where(html.light) .video .card .info:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+.video .card :where(html.light) .info:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+.video .card .reveal:hover:not(.disabled, :disabled, [disabled]), .video .card .info:hover:not(.disabled, :disabled, [disabled]) {
+  background: linear-gradient(to bottom, var(--c-metal-top-hover), var(--c-metal-bottom-hover));
+}
+
+:where(html.transp) .video .card .reveal:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+.video .card :where(html.transp) .reveal:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+:where(html.transp) .video .card .info:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+.video .card :where(html.transp) .info:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+:where(html.light) :where(html.transp) .video .card .reveal:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+.video .card :where(html.light) :where(html.transp) .reveal:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+:where(html.light) :where(html.transp) .video .card .info:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+.video .card :where(html.light) :where(html.transp) .info:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+.video .card {
+  box-shadow: 0 1px 3px #0003;
+}
+
+:where(html.light) .video .card {
+  box-shadow: 0 1px 3px #00000026;
+}
+
+.video :where(html.light) .card {
+  box-shadow: 0 1px 3px #00000026;
+}
+
+.video .card:hover {
+  box-shadow: 0 2px 4px #00000039;
+}
+
+:where(html.light) .video .card:hover {
+  box-shadow: 0 2px 4px #0000002e;
+}
+
+.video :where(html.light) .card:hover {
+  box-shadow: 0 2px 4px #0000002e;
+}
+
+.video .show .meta {
+  padding: 0 var(---box-padding);
+}
+
+.video .show .embed, .video .card .img {
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%;
+  display: block;
+  position: relative;
+}
+
+.video .show .embed > *, .video .card .img > * {
+  border: none;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+}
+
+.video .subnav a {
+  flex-flow: wrap;
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+
+.video .card .view, .video .card {
+  border-radius: var(---ui-roundness, 7px);
+}
+
+.video .subnav a.checked {
+  border-radius: var(---ui-roundness, 7px) 0 0 var(---ui-roundness, 7px);
+}
+
+.video .show .embed {
+  border-radius: var(---ui-roundness, 7px) var(---ui-roundness, 7px) 0 0;
+}
+
+.video .box__top form {
+  position: relative;
+}
+
+.video .box__top form span {
+  opacity: .6;
+  font-size: 1.4em;
+  position: absolute;
+  top: 7px;
+  left: 10px;
+}
+
+.video .page-menu__menu {
+  overflow-x: auto;
+}
+
+.video .list {
+  gap: var(---block-gap);
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  margin-bottom: 2em;
+  display: grid;
+}
+
+.video .card {
+  color: var(--c-font);
+  transition: all .15s;
+  position: relative;
+  overflow: hidden;
+}
+
+.video .card .img {
+  background-position: center;
+  background-size: cover;
+  transition: all .15s;
+}
+
+.video .card:hover .img {
+  opacity: .5;
+}
+
+.video .card .info {
+  border: 1px solid var(--c-border);
+  border-top: 0;
+  padding: 6px 8px;
+  display: block;
+}
+
+.video .card .title {
+  height: 40px;
+  font-weight: bold;
+  display: block;
+}
+
+.video .card .reveal {
+  transition: all .15s;
+}
+
+:where(html.transp) .video .card .reveal {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.video .card .reveal {
+  border-top: 1px solid var(--c-border);
+  z-index: 1;
+  opacity: 0;
+  width: 100%;
+  height: -webkit-fit-content;
+  height: fit-content;
+  padding: 10px 10px 0;
+  position: absolute;
+  top: 100%;
+}
+
+.video .card:hover .reveal {
+  opacity: 1;
+  transform: translateY(-100%);
+}
+
+.video .card .date {
+  display: none;
+}
+
+.video .card .view {
+  z-index: 2;
+  color: #ddd;
+  text-transform: uppercase;
+  background: #000000b3;
+  padding: 3px 5px;
+  font-weight: bold;
+  position: absolute;
+  top: 5px;
+  left: 5px;
+}
+
+.video .card .full-title {
+  font-weight: bold;
+  display: block;
+}
+
+.video .card .author {
+  opacity: .8;
+  margin-bottom: .8em;
+  display: block;
+}
+
+.video .card .target {
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: .8em;
+  display: block;
+}
+
+.video .show .embed {
+  margin-bottom: 2em;
+  overflow: hidden;
+}
+
+.video .show .meta {
+  padding-bottom: 10px;
+}
+
+.video .show .meta .target__wrapper {
+  display: flex;
+}
+
+.video .show .meta .target__box {
+  text-transform: uppercase;
+  background: var(--c-bg-zebra);
+  border-radius: 4px;
+  margin: .4em 0 .6em;
+  padding: 2px .5em;
+}
+
+.video .show .meta .author {
+  color: var(--c-font-dim);
+  margin-right: 15px;
+  font-size: 1.5em;
+}
+
+.video .show .meta .tag {
+  color: var(--c-font-dim);
+  align-items: center;
+  margin-right: .75em;
+  font-weight: bold;
+  display: inline-flex;
+}
+
+.video .show .meta .tag:before {
+  margin-right: .25em;
+}
+
+.video .show .meta .author:hover, .video .show .meta .tag:hover {
+  color: var(--c-link);
+}
+
+.video .show .meta .description {
+  margin-top: 1em;
+}
+
+.video .subnav {
+  text-transform: capitalize;
+}
+
+.video .subnav a {
+  padding: .5em .8em;
+}
+
+.video .subnav a em {
+  color: var(--c-font-dim);
+  margin-left: 1em;
+  font-weight: bold;
+}
+
+@media (max-width: 799.29px) {
+  .video .subnav a em {
+    display: none;
+  }
+}
+
+.video .subnav a.full span:before {
+  content: "+";
+  margin-right: .5em;
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+.video .subnav a.checked {
+  background: var(--c-bg-box);
+  border-bottom: 1px solid var(--c-border);
+  font-weight: bold;
+}
+
+.video .subnav a.checked span:before {
+  content: "-";
+}
+
+@media (max-width: 799.29px) {
+  .video .subnav a.checked {
+    background: var(--c-accent);
+    color: var(--c-over);
+    text-shadow: none;
+  }
+}
+
+.video .subnav a.empty {
+  color: var(--c-font-dimmer);
+  cursor: default;
+}
+
+.video .subnav a:hover span:before {
+  color: var(--c-accent);
+}
+
+.video .under-tags {
+  text-align: center;
+  margin: 1em 0;
+}
+
+.video #video .not_much {
+  text-align: center;
+  margin-top: 100px;
+}
+
+.video #video .not_much.nb_0 {
+  margin-top: 200px;
+}
+
+.video #video .explain {
+  text-align: center;
+  margin: 50px 0 35px;
+}

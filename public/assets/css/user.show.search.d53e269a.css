@@ -1,0 +1,353 @@
+:where(html.light) .cmn-toggle input:disabled + label:before {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.cmn-toggle :where(html.light) input:disabled + label:before {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+:where(html.light) .cmn-toggle input:disabled + label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.cmn-toggle :where(html.light) input:disabled + label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.cmn-toggle input:disabled + label:before, .cmn-toggle input:disabled + label:after {
+  background-image: linear-gradient(to bottom, var(--c-metal-top), var(--c-metal-bottom));
+}
+
+.cmn-toggle label:after {
+  box-shadow: inset 0 1px 3px -2px #737373, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 3)/.8), 0 1px 3px 0 #0003;
+}
+
+:where(html.light) .cmn-toggle label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+.cmn-toggle :where(html.light) label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+.cmn-toggle label:after {
+  background: linear-gradient(to bottom, var(--c-metal-top), var(--c-metal-bottom));
+  text-shadow: .5px .5px 0 rgb(from var(--c-dimmer) r g b/calc(alpha * .8)) !important;
+}
+
+.cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #0000003d;
+}
+
+:where(html.light) .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+.cmn-toggle :where(html.light) label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+.cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  background: linear-gradient(to bottom, var(--c-metal-top-hover), var(--c-metal-bottom-hover));
+}
+
+:where(html.transp) .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+.cmn-toggle :where(html.transp) label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+:where(html.light) :where(html.transp) .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+.cmn-toggle :where(html.light) :where(html.transp) label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+.form-check__input input:not(:disabled):focus-visible + .form-check__label {
+  box-shadow: 0 0 12px var(--c-font-dimmer);
+}
+
+.cmn-toggle label:before {
+  vertical-align: middle;
+  text-transform: none;
+  speak: none;
+  content: attr(data-icon);
+  opacity: .9;
+  unicode-bidi: isolate;
+  font-family: lichess;
+  font-size: 1.2em;
+  font-style: normal;
+  font-weight: normal;
+}
+
+.cmn-toggle input {
+  touch-action: manipulation;
+}
+
+.cmn-toggle input, .form-check__input input {
+  position: absolute;
+  inset-inline-start: -99999px;
+}
+
+.search__form table .two-columns, .search__form {
+  flex-flow: wrap;
+  display: flex;
+}
+
+.form-check__container {
+  flex-flow: row;
+  align-items: center;
+  display: flex;
+}
+
+.search__form table .two-columns > * {
+  flex-flow: row;
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+
+.cmn-toggle label:before, .cmn-toggle label, .form-check__label {
+  border-radius: var(---ui-roundness, 7px);
+}
+
+.form-check__container {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.form-check__container .form-label {
+  cursor: pointer;
+  margin-bottom: 0;
+}
+
+.form-check__container:has(.form-label:hover) .form-check__label {
+  border-color: var(--c-good);
+}
+
+.form-check__input {
+  cursor: pointer;
+  position: relative;
+}
+
+.form-check__input + .form-label {
+  margin-inline-start: .75rem;
+}
+
+.form-check__label {
+  background-color: var(--c-bg-input);
+  border: 1px solid var(--c-border);
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  transition: background-color .1s ease-in-out ease, border-color .1s ease-in-out ease;
+  margin-bottom: 0;
+  display: block;
+  position: relative;
+}
+
+.form-check__label:hover {
+  border-color: var(--c-good);
+}
+
+.form-check__label:after {
+  content: "";
+  opacity: 0;
+  border-top: none;
+  border-bottom: 2.5px solid #fff;
+  border-left: 2.5px solid #fff;
+  border-right: none;
+  width: 12px;
+  height: 6px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -58%) rotate(-45deg);
+}
+
+.form-check__input input {
+  position: absolute;
+}
+
+.form-check__input input:disabled + .form-check__label {
+  opacity: .6;
+  cursor: not-allowed !important;
+}
+
+.form-check__input input:not(:disabled):focus-visible + .form-check__label {
+  border-color: var(--c-font);
+}
+
+.form-check__input input:checked + .form-check__label {
+  background-color: var(--c-good);
+  border-color: var(--c-good);
+}
+
+.form-check__input input:checked:hover + .form-check__label {
+  background-color: rgb(from var(--c-good) r g b/calc(alpha * .8));
+}
+
+.form-check__input input:checked + .form-check__label:after {
+  opacity: 1;
+}
+
+.cmn-toggle-wrap {
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  align-items: center;
+  gap: .8ch;
+  display: inline-flex;
+}
+
+.cmn-toggle label {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+  border: 1px solid var(--c-border);
+  background-clip: padding-box;
+  background-color: var(--c-font-dimmer);
+  outline: none;
+  width: 40px;
+  height: 24px;
+  padding: 1px;
+  transition: background .15s, box-shadow .15s;
+  display: block;
+  position: relative;
+}
+
+.cmn-toggle label:before, .cmn-toggle label:after {
+  content: "";
+  width: 23px;
+  height: 23px;
+  display: block;
+  position: absolute;
+  bottom: 0;
+}
+
+html:not([dir="rtl"]) .cmn-toggle label:before, html:not([dir="rtl"]) .cmn-toggle label:after {
+  left: 0;
+}
+
+html[dir="rtl"] .cmn-toggle label:before, html[dir="rtl"] .cmn-toggle label:after {
+  right: 0;
+}
+
+.cmn-toggle label:before {
+  z-index: 1;
+  text-align: center;
+  content: "";
+  color: var(--c-font-dimmer);
+  font-size: 1em;
+  line-height: 23px;
+  transition: margin .15s, color .15s;
+}
+
+.cmn-toggle label:after {
+  border-radius: calc(var(---ui-roundness, 7px) - 1px);
+  transition: margin .15s, box-shadow .15s;
+}
+
+:where(html.transp) .cmn-toggle label:after {
+  background: linear-gradient(to bottom, hsl(var(---site-hue), 7%, 22%), hsl(var(---site-hue), 5%, 19%) 100%);
+}
+
+:where(html.transp.light) .cmn-toggle label:after {
+  background: linear-gradient(to bottom, hsl(var(---site-hue), 7%, 88%), hsl(var(---site-hue), 5%, 91%) 100%);
+}
+
+:where(html.transp) .cmn-toggle label:hover:after {
+  background: linear-gradient(to bottom, hsl(var(---site-hue), 7%, 26%), hsl(var(---site-hue), 5%, 23%) 100%);
+}
+
+:where(html.transp.light) .cmn-toggle label:hover:after {
+  background: linear-gradient(to bottom, hsl(var(---site-hue), 7%, 90%), hsl(var(---site-hue), 5%, 93%) 100%);
+}
+
+.cmn-toggle input:checked + label {
+  background-color: var(--c-good);
+}
+
+.cmn-toggle input:checked + label:before, .cmn-toggle input:checked + label:after {
+  margin-inline-start: 16px;
+}
+
+.cmn-toggle input:checked + label:before {
+  content: "";
+  color: var(--c-good);
+}
+
+.cmn-toggle input:disabled + label {
+  opacity: .6;
+  cursor: not-allowed !important;
+}
+
+.cmn-toggle input:disabled + label:before, .cmn-toggle input:disabled + label:after {
+  box-shadow: none;
+}
+
+.cmn-toggle input:focus-visible:not(:disabled) + label {
+  box-shadow: 0 0 12px var(--c-font-dimmer);
+  border-color: var(--c-primary);
+}
+
+.search__form {
+  white-space: nowrap;
+  align-items: flex-start;
+  margin: 1em 1em 1em 0;
+  font-size: .9em;
+}
+
+.search__form table {
+  flex: 0 48%;
+  margin-inline-start: 2%;
+}
+
+.search__form table .two-columns {
+  gap: 1em;
+}
+
+.search__form table .two-columns > * {
+  flex: 150px;
+  gap: 2ch;
+}
+
+.search__form td {
+  text-align: right;
+  padding: .4em 0;
+}
+
+.search__form input[type="text"], .search__form input[type="date"], .search__form select {
+  width: 100%;
+  padding: .3em 1em;
+}
+
+.search__form input[type="date"] {
+  padding-right: .3em;
+}
+
+.search__form label {
+  white-space: normal;
+  margin-inline-end: .5em;
+}
+
+.search__form .action {
+  text-align: right;
+}
+
+.search__form span.help {
+  color: var(--c-secondary);
+  -webkit-text-decoration: underline var(--c-secondary);
+  text-decoration: underline var(--c-secondary);
+  cursor: help;
+}
+
+.search__status {
+  text-align: right;
+  border-bottom: 1px solid var(--c-border);
+  padding: 1.5em;
+}

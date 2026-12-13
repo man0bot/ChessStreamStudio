@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../ui/mod/src/mod.emailConfirmation.ts"],
+  "sourcesContent": ["site.load.then(() => {\n  document.querySelectorAll('.mod-confirm form input')?.forEach((input: HTMLInputElement) => {\n    input.setSelectionRange(input.value.length, input.value.length);\n    input.addEventListener('paste', () => setTimeout(() => input.form?.submit(), 50));\n  });\n});\n"],
+  "mappings": ";AAAA,KAAK,KAAK,KAAK,MAAM;AAArB;AACE,iBAAS,iBAAiB,yBAAyB,MAAnD,mBAAsD,QAAQ,CAAC,UAA4B;AACzF,UAAM,kBAAkB,MAAM,MAAM,QAAQ,MAAM,MAAM,MAAM;AAC9D,UAAM,iBAAiB,SAAS,MAAM,WAAW,MAAG;AAHxD,UAAAA;AAG2D,cAAAA,MAAA,MAAM,SAAN,gBAAAA,IAAY;AAAA,OAAU,EAAE,CAAC;AAAA,EAClF;AACF,CAAC;",
+  "names": ["_a"]
+}

@@ -1,0 +1,72 @@
+.nav-tree .branch .links a, .nav-tree .branch .content {
+  border-radius: var(---ui-roundness, 7px);
+}
+
+.nav-tree h2 {
+  border-bottom: 1px solid var(--c-border);
+  margin-bottom: 1em;
+  padding-bottom: .3em;
+}
+
+.nav-tree .node {
+  opacity: 0;
+  height: 0;
+  transition: all 1s;
+  overflow: hidden;
+  transform: translateX(30px);
+}
+
+.nav-tree .node:target {
+  opacity: 1;
+  height: auto;
+  transform: translateX(0);
+}
+
+.nav-tree .node .back {
+  opacity: .8;
+}
+
+.nav-tree .node .back:hover {
+  opacity: 1;
+}
+
+.nav-tree .content p, .nav-tree .content ul {
+  margin-bottom: 1em;
+}
+
+.nav-tree .content ul {
+  padding-inline-start: 1.5em;
+}
+
+.nav-tree .content li {
+  margin-bottom: .4em;
+  list-style: outside;
+}
+
+.nav-tree .branch .content {
+  background: var(--c-bg-zebra);
+  margin: 3em 0;
+  padding: 2em 3em;
+}
+
+.nav-tree .branch .links a {
+  padding: 1em;
+  padding-inline-start: 30px;
+  font-size: 1.2em;
+  transition: all .15s;
+  display: block;
+}
+
+.nav-tree .branch .links a:hover {
+  color: var(--c-over);
+  background: var(--c-primary);
+}
+
+.nav-tree .leaf a {
+  color: #3893e8 !important;
+}
+
+.nav-tree .leaf .content {
+  padding: 1em 0;
+  font-size: 1.1em;
+}

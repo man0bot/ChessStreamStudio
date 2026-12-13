@@ -1,0 +1,63 @@
+.link-popup__content:before {
+  vertical-align: middle;
+  text-transform: none;
+  speak: none;
+  content: attr(data-icon);
+  opacity: .9;
+  unicode-bidi: isolate;
+  font-family: lichess;
+  font-size: 1.2em;
+  font-style: normal;
+  font-weight: normal;
+}
+
+.link-popup__content {
+  flex-flow: row;
+  align-items: center;
+  display: flex;
+}
+
+.link-popup__actions {
+  flex-flow: wrap;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.link-popup__content {
+  border-radius: var(---ui-roundness, 7px) var(---ui-roundness, 7px) 0 0;
+}
+
+.link-popup {
+  max-width: 600px;
+  font-size: 1.1em;
+  padding: 0 !important;
+}
+
+.link-popup__content {
+  background: var(--c-bg-zebra);
+  padding: 2em;
+}
+
+.link-popup__content:before {
+  content: "";
+  opacity: .5;
+  margin-inline: 0 2rem;
+  font-size: 5em;
+}
+
+.link-popup__content__title {
+  text-align: start;
+}
+
+.link-popup__content__advice {
+  color: var(--c-brag);
+  margin: 0;
+  margin-top: .3em;
+  font-size: 1.1em;
+}
+
+.link-popup__actions {
+  gap: 2em;
+  padding: 2em;
+}

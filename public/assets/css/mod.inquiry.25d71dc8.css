@@ -1,0 +1,756 @@
+#inquiry .dropper.counter > span {
+  font-family: Roboto, sans-serif;
+  font-weight: 300;
+}
+
+:where(html.light) .cmn-toggle input:disabled + label:before {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.cmn-toggle :where(html.light) input:disabled + label:before {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+:where(html.light) .cmn-toggle input:disabled + label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.cmn-toggle :where(html.light) input:disabled + label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.cmn-toggle input:disabled + label:before, .cmn-toggle input:disabled + label:after {
+  background-image: linear-gradient(to bottom, var(--c-metal-top), var(--c-metal-bottom));
+}
+
+.cmn-toggle label:after {
+  box-shadow: inset 0 1px 3px -2px #737373, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 3)/.8), 0 1px 3px 0 #0003;
+}
+
+:where(html.light) .cmn-toggle label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+.cmn-toggle :where(html.light) label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+.cmn-toggle label:after {
+  background: linear-gradient(to bottom, var(--c-metal-top), var(--c-metal-bottom));
+  text-shadow: .5px .5px 0 rgb(from var(--c-dimmer) r g b/calc(alpha * .8)) !important;
+}
+
+.cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #0000003d;
+}
+
+:where(html.light) .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+.cmn-toggle :where(html.light) label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+.cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  background: linear-gradient(to bottom, var(--c-metal-top-hover), var(--c-metal-bottom-hover));
+}
+
+:where(html.transp) .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+.cmn-toggle :where(html.transp) label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+:where(html.light) :where(html.transp) .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+.cmn-toggle :where(html.light) :where(html.transp) label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+:where(html.transp) #inquiry .dropper > div:before {
+  content: "";
+  z-index: -1;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+#inquiry :where(html.transp) .dropper > div:before {
+  content: "";
+  z-index: -1;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+:where(html.transp) #inquiry .docs:hover .expendable:before {
+  content: "";
+  z-index: -1;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+#inquiry .docs:hover :where(html.transp) .expendable:before {
+  content: "";
+  z-index: -1;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+#inquiry .dropper > div, #inquiry .docs:hover .expendable {
+  box-shadow: -1px 5px 6px #0000004d;
+}
+
+#inquiry .history li {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.cmn-toggle label:before {
+  vertical-align: middle;
+  text-transform: none;
+  speak: none;
+  content: attr(data-icon);
+  opacity: .9;
+  unicode-bidi: isolate;
+  font-family: lichess;
+  font-size: 1.2em;
+  font-style: normal;
+  font-weight: normal;
+}
+
+.cmn-toggle input {
+  touch-action: manipulation;
+  position: absolute;
+  inset-inline-start: -99999px;
+}
+
+#inquiry .actions, #inquiry .links, #inquiry .meat {
+  flex-flow: row;
+  align-items: center;
+  display: flex;
+}
+
+#inquiry .dropper.counter > span {
+  flex-flow: column;
+  display: flex;
+}
+
+.cmn-toggle label:before, .cmn-toggle label {
+  border-radius: var(---ui-roundness, 7px);
+}
+
+#inquiry .dropper > div, #inquiry .docs:hover .expendable {
+  border-radius: 0 0 var(---ui-roundness, 7px) var(---ui-roundness, 7px);
+}
+
+#inquiry .costello, #inquiry {
+  box-shadow: 0 2px 2px #00000014, 0 3px 1px -2px #0000002e, 0 1px 5px #0000001a;
+}
+
+.cmn-toggle-wrap {
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  align-items: center;
+  gap: .8ch;
+  display: inline-flex;
+}
+
+.cmn-toggle label {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+  border: 1px solid var(--c-border);
+  background-clip: padding-box;
+  background-color: var(--c-font-dimmer);
+  outline: none;
+  width: 40px;
+  height: 24px;
+  padding: 1px;
+  transition: background .15s, box-shadow .15s;
+  display: block;
+  position: relative;
+}
+
+.cmn-toggle label:before, .cmn-toggle label:after {
+  content: "";
+  width: 23px;
+  height: 23px;
+  display: block;
+  position: absolute;
+  bottom: 0;
+}
+
+html:not([dir="rtl"]) .cmn-toggle label:before, html:not([dir="rtl"]) .cmn-toggle label:after {
+  left: 0;
+}
+
+html[dir="rtl"] .cmn-toggle label:before, html[dir="rtl"] .cmn-toggle label:after {
+  right: 0;
+}
+
+.cmn-toggle label:before {
+  z-index: 1;
+  text-align: center;
+  content: "";
+  color: var(--c-font-dimmer);
+  font-size: 1em;
+  line-height: 23px;
+  transition: margin .15s, color .15s;
+}
+
+.cmn-toggle label:after {
+  border-radius: calc(var(---ui-roundness, 7px) - 1px);
+  transition: margin .15s, box-shadow .15s;
+}
+
+:where(html.transp) .cmn-toggle label:after {
+  background: linear-gradient(to bottom, hsl(var(---site-hue), 7%, 22%), hsl(var(---site-hue), 5%, 19%) 100%);
+}
+
+:where(html.transp.light) .cmn-toggle label:after {
+  background: linear-gradient(to bottom, hsl(var(---site-hue), 7%, 88%), hsl(var(---site-hue), 5%, 91%) 100%);
+}
+
+:where(html.transp) .cmn-toggle label:hover:after {
+  background: linear-gradient(to bottom, hsl(var(---site-hue), 7%, 26%), hsl(var(---site-hue), 5%, 23%) 100%);
+}
+
+:where(html.transp.light) .cmn-toggle label:hover:after {
+  background: linear-gradient(to bottom, hsl(var(---site-hue), 7%, 90%), hsl(var(---site-hue), 5%, 93%) 100%);
+}
+
+.cmn-toggle input:checked + label {
+  background-color: var(--c-good);
+}
+
+.cmn-toggle input:checked + label:before, .cmn-toggle input:checked + label:after {
+  margin-inline-start: 16px;
+}
+
+.cmn-toggle input:checked + label:before {
+  content: "";
+  color: var(--c-good);
+}
+
+.cmn-toggle input:disabled + label {
+  opacity: .6;
+  cursor: not-allowed !important;
+}
+
+.cmn-toggle input:disabled + label:before, .cmn-toggle input:disabled + label:after {
+  box-shadow: none;
+}
+
+.cmn-toggle input:focus-visible:not(:disabled) + label {
+  box-shadow: 0 0 12px var(--c-font-dimmer);
+  border-color: var(--c-primary);
+}
+
+.fbt {
+  color: var(--c-font);
+  text-transform: uppercase;
+  line-height: 1.5;
+  transition: all .15s;
+}
+
+@media (hover: hover) {
+  .fbt:hover:not(.disabled, [disabled]) {
+    background: color-mix(in oklab, var(--c-secondary) 75%, var(--c-bg));
+    color: #fff;
+  }
+}
+
+.fbt.active {
+  color: var(--c-over);
+  background: var(--c-secondary) !important;
+}
+
+.fbt.disabled, .fbt[disabled] {
+  opacity: .5;
+  cursor: default;
+}
+
+#top {
+  max-width: 1800px;
+  top: unset;
+  width: unset;
+  background: unset;
+  transform: unset;
+  ---site-header-sticky-padding: 0;
+  border-bottom-color: #0000;
+  padding: 0;
+  position: relative;
+}
+
+#top #topnav, #top .dropdown {
+  opacity: unset;
+  visibility: unset;
+  pointer-events: unset;
+  transition: unset;
+}
+
+#main-wrap {
+  margin-top: var(---sticky-gap);
+}
+
+body, .mz-section--menu .inner {
+  margin-top: 53px !important;
+}
+
+body.no-inquiry {
+  margin-top: 0;
+  transition: margin .3s;
+}
+
+@keyframes octopus {
+  50% {
+    background-color: var(--c-bg-low);
+    transform: scale(1.03);
+  }
+
+  100% {
+    background-color: var(--c-bg-zebra);
+    transform: scale(1);
+  }
+}
+
+::highlight(lichess-highlight) {
+  color: #000;
+  background-color: #ff0;
+}
+
+:where(html.transp) #inquiry {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+#inquiry {
+  background: var(--c-bg-header-dropdown);
+  border-bottom: 1px solid var(--c-border);
+  z-index: 112;
+  flex-flow: row;
+  justify-content: space-between;
+  height: 48px;
+  display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+#inquiry .costello {
+  background: var(--c-bg-zebra) no-repeat url("../hashed/octopus.f615a70c.svg");
+  border: 2px solid var(--c-border);
+  cursor: pointer;
+  background-position: 81% 81%;
+  background-size: 35% 35%;
+  border-radius: 0 0 50%;
+  flex: 0 0 160px;
+  width: 160px;
+  height: 160px;
+  margin: -80px 0 0 -80px;
+}
+
+#inquiry .costello:hover {
+  animation: .5s ease-in-out octopus;
+}
+
+:where(html.light) #inquiry .costello {
+  filter: invert(.75);
+}
+
+#inquiry.hidden {
+  border: none;
+  height: 0;
+  transition: height .3s;
+}
+
+#inquiry.hidden > div {
+  display: none;
+}
+
+#inquiry.hidden .costello {
+  opacity: .5;
+  transition: opacity .3s;
+}
+
+#inquiry a {
+  color: var(--c-link);
+}
+
+#inquiry a.user-link {
+  color: var(--c-font-clear);
+}
+
+#inquiry .meat {
+  flex: 100%;
+  height: 100%;
+}
+
+#inquiry .meat > .user-link {
+  font-size: 1.3em;
+}
+
+#inquiry .docs {
+  height: 100%;
+  color: var(--c-font-clear);
+  flex: 0 0 43%;
+  margin-inline-start: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+#inquiry .reports {
+  flex: 4 auto;
+}
+
+#inquiry .counter {
+  flex: none;
+  margin-inline-start: .3em;
+}
+
+:where(html.transp) #inquiry .docs .expendable {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+#inquiry .docs .expendable {
+  background: var(--c-bg-zebra2);
+  padding: 4px 20px 20px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+:where(html.transp) #inquiry .docs .expendable {
+  background: var(--c-bg-header-dropdown);
+}
+
+#inquiry .docs:hover {
+  overflow: visible;
+}
+
+#inquiry .docs:hover .expendable {
+  z-index: 2;
+  border-bottom: 1px solid var(--c-border);
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+#inquiry .doc:not(:last-child) {
+  border-bottom: 1px dotted var(--c-border-light);
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+}
+
+#inquiry .docs h2 {
+  margin-bottom: 5px;
+  line-height: 35px;
+}
+
+#inquiry .doc h3 {
+  margin: 0;
+}
+
+#inquiry .doc.note {
+  margin-top: 1em;
+}
+
+#inquiry .doc.note p {
+  margin: 0;
+}
+
+#inquiry .report .atom {
+  border-bottom: 1px solid var(--c-border-light);
+  margin-bottom: .8em;
+  padding-bottom: .8em;
+}
+
+#inquiry .report .atom:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+#inquiry .score {
+  white-space: nowrap;
+  border-radius: .3em;
+  padding: .1em .5em;
+  font-size: .9em;
+  font-weight: bold;
+  display: inline-block;
+}
+
+#inquiry .score.green {
+  background-color: #2077c066;
+}
+
+#inquiry .score.yellow {
+  background-color: #ddcf3f66;
+}
+
+#inquiry .score.orange {
+  background-color: #e79b6466;
+}
+
+#inquiry .score.red {
+  background-color: #e73b3866;
+}
+
+#inquiry form.note {
+  padding-top: 1em;
+}
+
+#inquiry form.note textarea {
+  resize: vertical;
+  width: 100%;
+  height: 8em;
+  padding: .5em 1em;
+}
+
+#inquiry .actions, #inquiry .links {
+  white-space: nowrap;
+  text-align: center;
+  height: 100%;
+  margin-inline-end: 10px;
+}
+
+#inquiry .actions:not(.close), #inquiry .links {
+  border-inline-end: 1px solid var(--c-border);
+  padding-inline-end: 10px;
+}
+
+#inquiry .actions > form {
+  height: 100%;
+}
+
+#inquiry .fbt {
+  background: none;
+  height: 100%;
+  padding: 0 1em;
+  transition: none;
+  color: var(--c-font) !important;
+}
+
+#inquiry .fbt:hover {
+  background: color-mix(in oklab, var(--c-primary) 50%, var(--c-bg));
+}
+
+#inquiry .fbt.icon:before, #inquiry .warn icon:before, #inquiry .alt icon {
+  font-size: 1.7em;
+}
+
+#inquiry .fbt.active {
+  color: var(--c-clearer) !important;
+}
+
+#inquiry .links {
+  border-inline-start: 1px solid var(--c-border);
+  padding: 0 10px;
+}
+
+#inquiry .links a {
+  color: var(--c-font);
+  padding: 0 13px;
+}
+
+#inquiry a.user-link:hover, #inquiry .report a:hover {
+  color: var(--c-link-hover);
+}
+
+#inquiry .process button {
+  background: var(--c-bg-zebra2);
+  padding: 0 25px;
+  font-size: 1.8em;
+}
+
+#inquiry .process button:hover {
+  background: var(--c-secondary);
+}
+
+#inquiry .cancel button {
+  margin-inline-start: 5px;
+  padding: 0 8px;
+  font-size: .8em;
+}
+
+#inquiry .accuracy {
+  float: right;
+}
+
+#inquiry .dropper {
+  height: 100%;
+  position: relative;
+}
+
+#inquiry .dropper > span, #inquiry .dropper > icon, #inquiry .dropper .main {
+  height: 100%;
+  display: block;
+}
+
+#inquiry .dropper > span:not(form), #inquiry .dropper > icon:not(form), #inquiry .dropper .main:not(form) {
+  padding: 0 10px;
+}
+
+html:not([dir="rtl"]) #inquiry .dropper > div {
+  right: 0;
+}
+
+html[dir="rtl"] #inquiry .dropper > div {
+  left: 0;
+}
+
+:where(html.transp) #inquiry .dropper > div {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+#inquiry .dropper > div {
+  background: var(--c-bg-zebra2);
+  max-height: 80vh;
+  padding: .4em 0;
+  display: none;
+  position: absolute;
+  top: 100%;
+  overflow: auto;
+}
+
+:where(html.transp) #inquiry .dropper > div {
+  background: var(--c-bg-header-dropdown);
+}
+
+#inquiry .dropper:hover > span, #inquiry .dropper:hover > icon, #inquiry .dropper:hover .main {
+  background: var(--c-bg-zebra2);
+}
+
+#inquiry .dropper:hover > div {
+  display: block;
+}
+
+#inquiry .dropper button {
+  text-align: left;
+  width: 100%;
+}
+
+#inquiry .dropper > icon {
+  line-height: 40px;
+}
+
+#inquiry .dropper.buttons button {
+  text-transform: initial;
+  padding: .5em 1.3em;
+}
+
+#inquiry .dropper.counter > span {
+  text-align: center;
+  justify-content: center;
+}
+
+#inquiry .dropper.counter.empty > span {
+  opacity: .5;
+}
+
+#inquiry .dropper.counter:not(.empty) > span {
+  background: var(--c-bg-zebra2);
+}
+
+#inquiry .dropper.counter > span count {
+  height: 1.1em;
+  font-size: 1.2em;
+  display: block;
+}
+
+#inquiry .dropper.counter > div {
+  padding: 4px 20px 20px;
+}
+
+#inquiry .dropper.counter > div, #inquiry .dropper.warn > div {
+  width: 360px;
+}
+
+html:not([dir="rtl"]) #inquiry .dropper.counter > div, html:not([dir="rtl"]) #inquiry .dropper.warn > div {
+  right: -155px;
+}
+
+html[dir="rtl"] #inquiry .dropper.counter > div, html[dir="rtl"] #inquiry .dropper.warn > div {
+  left: -155px;
+}
+
+#inquiry .dropper.counter > div, #inquiry .dropper.warn > div {
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+#inquiry .dropper .separator {
+  border-top: 1px solid var(--c-border);
+  margin: .6em 0;
+}
+
+#inquiry .view-games {
+  text-align: center;
+  flex-flow: column;
+  justify-content: center;
+  display: flex;
+}
+
+#inquiry .view-games .view-games-dropdown a {
+  text-transform: initial;
+  text-align: left;
+  padding: .5em 1.3em;
+  display: block;
+}
+
+#inquiry .history li {
+  padding: 6px 0;
+}
+
+#inquiry .cmn-toggle {
+  transform: scale(.7);
+}
+
+#inquiry .notes span {
+  transition: all 1s ease-out;
+}
+
+#inquiry .notes span.note-flash {
+  background: var(--c-primary);
+  box-shadow: 0 0 15px var(--c-primary);
+  transition: none;
+}
+
+#inquiry .notes span.note-flash.warning {
+  background: var(--c-warn);
+  box-shadow: 0 0 15px var(--c-warn);
+}
+
+#inquiry .notes .submission {
+  gap: 1em;
+  margin-top: .5em;
+  display: flex;
+}

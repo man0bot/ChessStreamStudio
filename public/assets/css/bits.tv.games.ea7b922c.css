@@ -1,0 +1,113 @@
+.tv-channel > span {
+  flex-flow: row;
+  align-items: center;
+  display: flex;
+}
+
+.tv-games .page-menu__content {
+  border-radius: var(---ui-roundness, 7px);
+  overflow: hidden;
+}
+
+.now-playing {
+  ---np-min-width: 200px;
+  display: grid;
+}
+
+@media (max-width: 499.29px) {
+  .now-playing {
+    ---np-min-width: 50%;
+  }
+}
+
+.now-playing {
+  grid-template-columns: repeat(auto-fill, minmax(var(---np-min-width), 1fr));
+}
+
+.now-playing > a {
+  color: var(--c-font);
+  padding: .3em;
+}
+
+.now-playing > a:focus-visible {
+  outline-offset: -2px;
+}
+
+.now-playing .indicator {
+  color: var(--c-accent);
+  margin-top: -3px;
+  display: block;
+}
+
+.now-playing cg-board {
+  box-shadow: none;
+}
+
+.tv-channel {
+  padding-inline: 0 .8rem !important;
+  padding-top: .4rem !important;
+  padding-bottom: .4rem !important;
+}
+
+.tv-channel > span {
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.tv-channel > span:before {
+  color: color-mix(in oklab, var(--c-brag) 60%, var(--c-bg-page));
+  order: 2;
+  margin-inline-start: .8rem;
+  font-size: 2.5em;
+}
+
+.tv-channel > span > span {
+  text-align: end;
+}
+
+.tv-channel > span > span strong {
+  text-transform: uppercase;
+  display: block;
+}
+
+.tv-channel .champion {
+  white-space: nowrap;
+  font-size: .9em;
+  display: block;
+}
+
+.tv-channel.active > span:before {
+  color: var(--c-accent);
+}
+
+@media (max-width: 799.29px) {
+  .round__side {
+    overflow: hidden;
+  }
+
+  .subnav strong {
+    letter-spacing: -1px;
+  }
+}
+
+.game__meta {
+  margin-bottom: var(---block-gap);
+}
+
+body.no-rating rating {
+  display: none;
+}
+
+body {
+  overflow-y: scroll;
+}
+
+.tv-games .page-menu__menu {
+  max-width: 100vw;
+}
+
+.tv-games .page-menu__content {
+  grid-template-columns: repeat(auto-fill, minmax(15em, 1fr));
+  align-content: start;
+  max-width: 100vw;
+}

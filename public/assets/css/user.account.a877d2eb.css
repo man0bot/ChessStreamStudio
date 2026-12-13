@@ -1,0 +1,1235 @@
+.oauth .scopes div em, .oauth .scopes legend, .slist thead {
+  font-family: Roboto, sans-serif;
+  font-weight: 300;
+}
+
+.cmn-toggle input:disabled + label:before, .cmn-toggle input:disabled + label:after, .slist thead {
+  box-shadow: inset 0 1px 3px -2px #737373, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 3)/.8);
+}
+
+:where(html.light) .cmn-toggle input:disabled + label:before {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.cmn-toggle :where(html.light) input:disabled + label:before {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+:where(html.light) .cmn-toggle input:disabled + label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.cmn-toggle :where(html.light) input:disabled + label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+:where(html.light) .slist thead {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.slist :where(html.light) thead {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.cmn-toggle input:disabled + label:before, .cmn-toggle input:disabled + label:after, .slist thead {
+  background-image: linear-gradient(to bottom, var(--c-metal-top), var(--c-metal-bottom));
+}
+
+group.radio label, group.radio .label, .cmn-toggle label:after {
+  box-shadow: inset 0 1px 3px -2px #737373, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 3)/.8), 0 1px 3px 0 #0003;
+}
+
+:where(html.light) group.radio label {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+group.radio :where(html.light) label {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+:where(html.light) group.radio .label {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+group.radio :where(html.light) .label {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+:where(html.light) .cmn-toggle label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+.cmn-toggle :where(html.light) label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+group.radio label, group.radio .label, .cmn-toggle label:after {
+  background: linear-gradient(to bottom, var(--c-metal-top), var(--c-metal-bottom));
+  text-shadow: .5px .5px 0 rgb(from var(--c-dimmer) r g b/calc(alpha * .8)) !important;
+}
+
+group.radio label:hover:not(.disabled, :disabled, [disabled]), group.radio .label:hover:not(.disabled, :disabled, [disabled]), .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #0000003d;
+}
+
+:where(html.light) group.radio label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+group.radio :where(html.light) label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+:where(html.light) group.radio .label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+group.radio :where(html.light) .label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+:where(html.light) .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+.cmn-toggle :where(html.light) label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+group.radio label:hover:not(.disabled, :disabled, [disabled]), group.radio .label:hover:not(.disabled, :disabled, [disabled]), .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  background: linear-gradient(to bottom, var(--c-metal-top-hover), var(--c-metal-bottom-hover));
+}
+
+:where(html.transp) group.radio label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+group.radio :where(html.transp) label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+:where(html.transp) group.radio .label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+group.radio :where(html.transp) .label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+:where(html.transp) .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+.cmn-toggle :where(html.transp) label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+:where(html.light) :where(html.transp) group.radio label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+group.radio :where(html.light) :where(html.transp) label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+:where(html.light) :where(html.transp) group.radio .label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+group.radio :where(html.light) :where(html.transp) .label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+:where(html.light) :where(html.transp) .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+.cmn-toggle :where(html.light) :where(html.transp) label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+.account .active-soft, .account .active-soft:hover, .account group.radio input:checked + label, group.radio input:checked + label:not(.disabled):hover, group.radio input:checked + label {
+  box-shadow: inset 0 3px 4px #00000026 !important;
+}
+
+group.radio input:checked + label {
+  background: var(--c-accent);
+  color: #fff;
+  text-shadow: 0 1px 1px #000 !important;
+}
+
+@media (hover: hover) {
+  group.radio input:checked + label:not(.disabled):hover {
+    background: hsl(from var(--c-accent) h s calc(l + 5));
+  }
+}
+
+.account .active-soft, .account .active-soft:hover, .account group.radio input:checked + label {
+  color: var(--c-font-clearer);
+  font-weight: bold;
+  background: var(--c-shade) !important;
+  text-shadow: 1px 1px 1px var(--c-font-shadow) !important;
+}
+
+:where(html.transp) .select-search__menu {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.select-search__menu {
+  box-shadow: 0 14px 28px #00000026, 0 10px 10px #0000001f;
+}
+
+.form-check__input input:not(:disabled):focus-visible + .form-check__label {
+  box-shadow: 0 0 12px var(--c-font-dimmer);
+}
+
+.personal-data .raw-text, .security .slist {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.toggle-box--toggle legend:after, .flash:before, .cmn-toggle label:before {
+  vertical-align: middle;
+  text-transform: none;
+  speak: none;
+  content: attr(data-icon);
+  opacity: .9;
+  unicode-bidi: isolate;
+  font-family: lichess;
+  font-size: 1.2em;
+  font-style: normal;
+  font-weight: normal;
+}
+
+.cmn-toggle input {
+  touch-action: manipulation;
+}
+
+group.radio input, .form-check__input input, .cmn-toggle input {
+  position: absolute;
+  inset-inline-start: -99999px;
+}
+
+group.radio {
+  flex-flow: wrap;
+  display: flex;
+}
+
+.oauth .scopes div, .flash, .form-check__container {
+  flex-flow: row;
+  align-items: center;
+  display: flex;
+}
+
+group.radio label, group.radio .label {
+  flex-flow: wrap;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.personal-data__header, .security__header, .form-actions, .form-split {
+  flex-flow: wrap;
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+
+.personal-data .raw-text, .account .saved, .select-search__input, .select-search__menu, .select-search__toggle, .form-help pre, .toggle-box legend, .toggle-box, .flash, .form-check__label, .cmn-toggle label:before, .cmn-toggle label, .oauth .scopes fieldset, .oauth .brand, group.radio, .flash-box, .flash-quiet {
+  border-radius: var(---ui-roundness, 7px);
+}
+
+.oauth .scopes legend {
+  border-radius: var(---ui-roundness, 7px) var(---ui-roundness, 7px) 0 0;
+}
+
+.flash, .oauth .scopes fieldset, .oauth .brand, group.radio, .flash-box, .flash-quiet {
+  box-shadow: 0 2px 2px #00000014, 0 3px 1px -2px #0000002e, 0 1px 5px #0000001a;
+}
+
+:where(html.transp) .oauth .scopes fieldset {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.oauth .scopes :where(html.transp) fieldset {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+:where(html.transp) .oauth .brand {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.oauth :where(html.transp) .brand {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+:where(html.transp) group.radio {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+:where(html.transp) .flash-box {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+:where(html.transp) .flash-quiet {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.slist {
+  border-bottom: 1px solid var(--c-border);
+  width: 100%;
+}
+
+.slist thead th {
+  border-bottom: 1px solid var(--c-border);
+  padding: .5rem .8rem;
+}
+
+:where(html.light) .slist thead th {
+  border-top: 1px solid var(--c-border);
+}
+
+.slist thead th.large {
+  font-size: 1.2rem;
+}
+
+.slist td {
+  padding: 1rem;
+}
+
+.slist td .label {
+  font-family: monospace;
+  font-size: .8rem;
+}
+
+.slist tbody tr:nth-child(2n) {
+  background: var(--c-bg-zebra);
+}
+
+.slist td:first-child, .slist th:first-child {
+  padding-inline-start: 1.5rem;
+}
+
+.slist-pad td:first-child, .slist-pad th:first-child {
+  padding-inline-start: var(---box-padding);
+}
+
+.slist-pad td:last-child, .slist-pad th:last-child {
+  padding-inline-end: var(---box-padding);
+}
+
+.slist-invert tbody tr:nth-child(odd) {
+  background: var(--c-bg-zebra);
+}
+
+.slist-invert tbody tr:nth-child(2n) {
+  background: none;
+}
+
+.slist-wrapper {
+  max-width: calc(100vw - var(---box-padding) * 2);
+  scrollbar-width: thin;
+  min-width: auto;
+  overflow-x: auto;
+}
+
+.slist-wrapper:has(.slist-pad) {
+  max-width: 100vw;
+}
+
+ol .slist-wrapper, ul .slist-wrapper {
+  max-width: calc(100vw - var(---box-padding) * 2 - 30px);
+}
+
+ol .slist-wrapper .slist, ul .slist-wrapper .slist {
+  margin-top: 0;
+}
+
+@media (max-width: 649.29px) {
+  .slist-wrapper .slist {
+    min-width: calc(max(100vw, 650px) - var(---box-padding) * 2);
+  }
+
+  .slist.slist-resp {
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .slist.slist-resp thead {
+    clip-path: rect(0 0 0 0);
+    border: none;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    position: absolute;
+    overflow: hidden;
+  }
+
+  .slist.slist-resp tr {
+    border-top: 1px solid var(--c-border);
+    display: block;
+  }
+
+  .slist.slist-resp td {
+    padding: .5rem var(---box-padding);
+    border-top: 1px solid var(--c-border);
+    flex-flow: wrap;
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+  }
+
+  .slist.slist-resp td:before {
+    content: attr(data-label);
+  }
+}
+
+@media (max-width: 499.29px) {
+  .stack-row {
+    flex-direction: column;
+    display: flex;
+  }
+
+  .stack-row td {
+    width: 100%;
+    padding-inline: var(---box-padding);
+  }
+}
+
+.cmn-toggle-wrap {
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  align-items: center;
+  gap: .8ch;
+  display: inline-flex;
+}
+
+.cmn-toggle label {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+  border: 1px solid var(--c-border);
+  background-clip: padding-box;
+  background-color: var(--c-font-dimmer);
+  outline: none;
+  width: 40px;
+  height: 24px;
+  padding: 1px;
+  transition: background .15s, box-shadow .15s;
+  display: block;
+  position: relative;
+}
+
+.cmn-toggle label:before, .cmn-toggle label:after {
+  content: "";
+  width: 23px;
+  height: 23px;
+  display: block;
+  position: absolute;
+  bottom: 0;
+}
+
+html:not([dir="rtl"]) .cmn-toggle label:before, html:not([dir="rtl"]) .cmn-toggle label:after {
+  left: 0;
+}
+
+html[dir="rtl"] .cmn-toggle label:before, html[dir="rtl"] .cmn-toggle label:after {
+  right: 0;
+}
+
+.cmn-toggle label:before {
+  z-index: 1;
+  text-align: center;
+  content: "";
+  color: var(--c-font-dimmer);
+  font-size: 1em;
+  line-height: 23px;
+  transition: margin .15s, color .15s;
+}
+
+.cmn-toggle label:after {
+  border-radius: calc(var(---ui-roundness, 7px) - 1px);
+  transition: margin .15s, box-shadow .15s;
+}
+
+:where(html.transp) .cmn-toggle label:after {
+  background: linear-gradient(to bottom, hsl(var(---site-hue), 7%, 22%), hsl(var(---site-hue), 5%, 19%) 100%);
+}
+
+:where(html.transp.light) .cmn-toggle label:after {
+  background: linear-gradient(to bottom, hsl(var(---site-hue), 7%, 88%), hsl(var(---site-hue), 5%, 91%) 100%);
+}
+
+:where(html.transp) .cmn-toggle label:hover:after {
+  background: linear-gradient(to bottom, hsl(var(---site-hue), 7%, 26%), hsl(var(---site-hue), 5%, 23%) 100%);
+}
+
+:where(html.transp.light) .cmn-toggle label:hover:after {
+  background: linear-gradient(to bottom, hsl(var(---site-hue), 7%, 90%), hsl(var(---site-hue), 5%, 93%) 100%);
+}
+
+.cmn-toggle input:checked + label {
+  background-color: var(--c-good);
+}
+
+.cmn-toggle input:checked + label:before, .cmn-toggle input:checked + label:after {
+  margin-inline-start: 16px;
+}
+
+.cmn-toggle input:checked + label:before {
+  content: "";
+  color: var(--c-good);
+}
+
+.cmn-toggle input:disabled + label {
+  opacity: .6;
+  cursor: not-allowed !important;
+}
+
+.cmn-toggle input:disabled + label:before, .cmn-toggle input:disabled + label:after {
+  box-shadow: none;
+}
+
+.cmn-toggle input:focus-visible:not(:disabled) + label {
+  box-shadow: 0 0 12px var(--c-font-dimmer);
+  border-color: var(--c-primary);
+}
+
+.form-check__container {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.form-check__container .form-label {
+  cursor: pointer;
+  margin-bottom: 0;
+}
+
+.form-check__container:has(.form-label:hover) .form-check__label {
+  border-color: var(--c-good);
+}
+
+.form-check__input {
+  cursor: pointer;
+  position: relative;
+}
+
+.form-check__input + .form-label {
+  margin-inline-start: .75rem;
+}
+
+.form-check__label {
+  background-color: var(--c-bg-input);
+  border: 1px solid var(--c-border);
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  transition: background-color .1s ease-in-out ease, border-color .1s ease-in-out ease;
+  margin-bottom: 0;
+  display: block;
+  position: relative;
+}
+
+.form-check__label:hover {
+  border-color: var(--c-good);
+}
+
+.form-check__label:after {
+  content: "";
+  opacity: 0;
+  border-top: none;
+  border-bottom: 2.5px solid #fff;
+  border-left: 2.5px solid #fff;
+  border-right: none;
+  width: 12px;
+  height: 6px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -58%) rotate(-45deg);
+}
+
+.form-check__input input {
+  position: absolute;
+}
+
+.form-check__input input:disabled + .form-check__label {
+  opacity: .6;
+  cursor: not-allowed !important;
+}
+
+.form-check__input input:not(:disabled):focus-visible + .form-check__label {
+  border-color: var(--c-font);
+}
+
+.form-check__input input:checked + .form-check__label {
+  background-color: var(--c-good);
+  border-color: var(--c-good);
+}
+
+.form-check__input input:checked:hover + .form-check__label {
+  background-color: rgb(from var(--c-good) r g b/calc(alpha * .8));
+}
+
+.form-check__input input:checked + .form-check__label:after {
+  opacity: 1;
+}
+
+.flash {
+  background: var(--c-good);
+  margin: 1em 0 2em;
+  padding: 1em 2em;
+}
+
+.flash:before {
+  content: "";
+  margin-inline: 0 .5rem;
+  font-size: 1.5em;
+}
+
+.flash__content a {
+  color: var(--c-over);
+  unicode-bidi: plaintext;
+}
+
+.flash-success {
+  color: var(--c-over);
+}
+
+.flash-warning {
+  background: var(--c-warn);
+  color: var(--c-over);
+}
+
+.flash-warning:before {
+  content: "";
+}
+
+.flash-failure {
+  background: var(--c-bad);
+  color: var(--c-over);
+}
+
+.flash-failure:before {
+  content: "";
+}
+
+.flash-quiet, .flash-box {
+  background: var(--c-bg-zebra);
+}
+
+.flash-box a {
+  color: var(--c-primary);
+}
+
+.toggle-box {
+  border: 1px solid var(--c-border);
+  background: var(--c-bg-zebra);
+  padding: 2rem var(---box-padding) 0;
+  margin: 1rem 0 3rem;
+}
+
+.toggle-box legend {
+  -webkit-user-select: none;
+  user-select: none;
+  background: var(--c-bg-zebra);
+  text-align: right;
+  border: 1px solid #0000;
+  border-top-color: var(--c-border);
+  padding: .5em 1.5em;
+  font-size: 1.2em;
+  line-height: 26px;
+}
+
+.toggle-box legend:focus-visible {
+  outline: 2px solid var(--c-primary);
+}
+
+:where(html.transp) .toggle-box--toggle legend {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.toggle-box--toggle legend {
+  cursor: pointer;
+  padding: .5em 2.5em .5em 1.5em;
+  position: relative;
+}
+
+.toggle-box--toggle legend:after {
+  content: "";
+  opacity: .66;
+  margin-left: .5em;
+  font-size: 14px;
+  transition: transform .2s ease-in-out;
+  position: absolute;
+  transform: rotate(-90deg);
+}
+
+.toggle-box--toggle legend:hover {
+  color: var(--c-primary);
+}
+
+.toggle-box--toggle-off {
+  border-color: #0000;
+  border-top-color: var(--c-border);
+  background: none;
+  border-radius: 0;
+  padding-top: 0;
+}
+
+.toggle-box--toggle-off legend {
+  border: 1px solid var(--c-border);
+  background: none;
+}
+
+.toggle-box--toggle-off legend:hover {
+  background: var(--c-bg-zebra);
+}
+
+.toggle-box--toggle-off legend:after {
+  transform: rotate(90deg);
+}
+
+.toggle-box--toggle-off > :not(legend) {
+  display: none;
+}
+
+.form-group {
+  margin-bottom: 3rem;
+}
+
+.form-split {
+  align-items: inherit;
+}
+
+.form-half {
+  flex: 48%;
+  min-width: 200px;
+}
+
+.form-full {
+  flex: 100%;
+}
+
+.form-third {
+  flex: 31%;
+}
+
+@media (min-width: 499.3px) {
+  .form-half, .form-third {
+    flex-grow: 0;
+  }
+}
+
+.form-label {
+  cursor: text;
+  margin-bottom: .5rem;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.form-control {
+  background-clip: padding-box;
+  width: 100%;
+  height: calc(2.7em + 2px);
+  display: block;
+}
+
+.clipboard {
+  float: right;
+}
+
+textarea.form-control {
+  height: auto;
+}
+
+.form-control:invalid, .form-group.is-invalid .form-control {
+  border-color: var(--c-error);
+}
+
+.form3 .error, .form-help, .password-complexity-label {
+  unicode-bidi: plaintext;
+  margin-top: .25rem;
+  font-size: 90%;
+}
+
+.form3 .error {
+  color: var(--c-error);
+}
+
+.form-help, .password-complexity-label {
+  color: var(--c-font-dim);
+}
+
+.form-help pre {
+  background: var(--c-bg-page);
+  margin: .2em 0;
+  padding: .2em 1em;
+}
+
+.form-actions {
+  border-top: 1px solid var(--c-border);
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+}
+
+.form-actions.single {
+  justify-content: flex-end;
+}
+
+.form3 hr {
+  border: 0;
+  border-top: 1px solid var(--c-border);
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.select-search {
+  position: relative;
+}
+
+.select-search__toggle {
+  background: var(--c-bg-input);
+  border: 1px solid var(--c-border);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  padding: .6em 1em;
+}
+
+.select-search__toggle:after {
+  content: "▾";
+  float: right;
+  color: var(--c-font-dim);
+}
+
+.select-search__menu {
+  z-index: 109;
+  background: var(--c-bg-zebra);
+  border: 1px solid var(--c-border);
+  width: 100%;
+  margin-top: -1px;
+  display: none;
+  position: absolute;
+  overflow: hidden;
+}
+
+.select-search--open .select-search__menu {
+  display: block;
+}
+
+.select-search__input {
+  background: var(--c-bg-input);
+  border: 1px solid var(--c-border);
+  width: calc(100% - 1.2em);
+  margin: .6em;
+  padding: .5em .8em;
+  display: block;
+}
+
+.select-search__list {
+  border-top: 1px solid var(--c-border);
+  background: var(--c-bg-popup);
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.select-search__list::-webkit-scrollbar-track {
+  background: var(--c-bg-popup);
+}
+
+.select-search__item {
+  cursor: pointer;
+  color: var(--c-font);
+  padding: .5em 1em;
+}
+
+.select-search__item:hover, .select-search__item.focus {
+  background: var(--c-bg-zebra);
+}
+
+.select-search__item.selected {
+  color: var(--c-primary);
+  font-weight: bold;
+}
+
+group.radio {
+  overflow: hidden;
+}
+
+group.radio div {
+  flex: auto;
+  position: relative;
+}
+
+group.radio label, group.radio .label {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+  border-inline-end: 1px solid var(--c-border);
+  height: 100%;
+  padding: 10px;
+}
+
+group.radio label.disabled, group.radio .label.disabled {
+  background: var(--c-metal-top);
+}
+
+:where(html.light) group.radio label.disabled {
+  background: var(--c-metal-bottom);
+}
+
+:where(html.light) group.radio .label.disabled {
+  background: var(--c-metal-bottom);
+}
+
+@media (hover: hover) {
+  group.radio label:not(.disabled):hover, group.radio .label:not(.disabled):hover {
+    background: linear-gradient(to bottom, var(--c-metal-top-hover), var(--c-metal-bottom-hover));
+    text-shadow: 0 1px 0 var(--c-font-shadow);
+  }
+}
+
+group.radio div:last-child label {
+  border-inline-end: 0;
+}
+
+group.radio input:focus-visible + label {
+  outline: 2px solid var(--c-primary);
+  outline-offset: -2px;
+}
+
+input[type="password"]::-ms-reveal {
+  display: none;
+}
+
+.password-complexity {
+  margin-top: -2rem;
+  margin-bottom: 3rem;
+}
+
+.password-complexity-meter {
+  gap: .25rem;
+  height: .4rem;
+  margin-top: .5rem;
+  display: flex;
+}
+
+.password-complexity-meter > * {
+  background-color: gray;
+  width: 25%;
+}
+
+.password-reveal {
+  float: right;
+  margin-top: -2.2em;
+  margin-right: 1em;
+}
+
+.password-reveal:focus-visible {
+  outline: 2px solid var(--c-primary);
+}
+
+.password-reveal.revealed {
+  color: var(--c-bad);
+}
+
+@media (min-width: 649.3px) {
+  .security__header {
+    flex-wrap: nowrap;
+  }
+}
+
+.security__header {
+  gap: 2em;
+  margin-bottom: 3em;
+}
+
+.security__header .button {
+  white-space: nowrap;
+}
+
+.security .ua {
+  font-size: .9em;
+}
+
+.security .icon span {
+  font-size: 3.5em;
+}
+
+.security .ip {
+  font-family: monospace;
+  font-weight: bold;
+}
+
+.security .current {
+  color: var(--c-brag);
+  margin-inline-start: 1em;
+  font-weight: bold;
+}
+
+.security .box {
+  margin-bottom: 4em;
+}
+
+.security .box > p {
+  padding-bottom: 2em;
+}
+
+.twofactor canvas {
+  margin: 2em auto;
+  display: block;
+}
+
+.twofactor .redacted {
+  color: #000;
+  background: #000;
+  font-family: monospace;
+}
+
+.oauth table em, .oauth table .date {
+  font-size: 90%;
+}
+
+.oauth table .action {
+  justify-content: flex-end;
+  display: flex;
+}
+
+.oauth .codes {
+  background: #8080801a;
+  margin: 10px 0 20px;
+  padding: 10px 20px;
+  display: block;
+}
+
+.oauth .codes td {
+  padding: .5em 1em;
+  font-family: monospace;
+}
+
+.oauth .brand {
+  background: color-mix(in oklab, var(--c-accent) 10%, var(--c-bg));
+  margin: 20px;
+  padding: 1.5em;
+  display: flex;
+}
+
+.oauth .brand icon {
+  margin-inline-end: 15px;
+  font-size: 45px;
+}
+
+.oauth .brand code {
+  margin-top: 10px;
+  font-size: 1.5em;
+  font-weight: bold;
+  display: block;
+}
+
+.oauth h2 {
+  margin: -1em 0 .5em;
+  font-size: 1.2em;
+}
+
+.oauth .scopes {
+  flex-flow: wrap;
+  gap: 1em;
+  margin-bottom: 4em;
+  display: flex;
+}
+
+.oauth .scopes fieldset {
+  border: var(--c-border);
+  background: color-mix(in oklab, var(--c-accent) 10%, var(--c-bg));
+  flex: 49%;
+}
+
+.oauth .scopes legend {
+  text-transform: uppercase;
+  letter-spacing: .2ch;
+  background: color-mix(in oklab, var(--c-accent) 10%, var(--c-bg));
+  margin-left: 1em;
+  padding: .2em 1em;
+}
+
+.oauth .scopes .form-check__container {
+  margin-inline-start: 1em;
+}
+
+.oauth .scopes .form-label {
+  font-weight: normal;
+}
+
+.oauth .scopes div {
+  margin-top: 1em;
+}
+
+.oauth .scopes div:last-child {
+  margin-bottom: 1em;
+}
+
+.oauth .scopes div em {
+  color: var(--c-font-dimmer);
+  unicode-bidi: plaintext;
+  margin-inline-start: 1rem;
+}
+
+.oauth-used {
+  margin-bottom: 4em;
+}
+
+@media (min-width: 799.3px) {
+  .account {
+    min-height: 100%;
+  }
+}
+
+.account h1 {
+  color: var(--c-accent);
+}
+
+.account form section {
+  margin-bottom: 4rem;
+}
+
+.account section a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.account section a:focus-visible {
+  outline: none;
+}
+
+.account section a:focus-visible h2 {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.account h2 {
+  margin-bottom: 1.3rem;
+  font-size: 1.3em;
+}
+
+.account h2:target {
+  color: var(--c-accent);
+  font-weight: bold;
+}
+
+@media (min-width: 649.3px) {
+  .account h2 {
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .account h2:after {
+    content: "";
+    vertical-align: middle;
+    background: linear-gradient(to right, var(--c-accent-cloud), var(--c-bg-box) 80%);
+    width: 100%;
+    height: 1px;
+    margin-inline-start: 1em;
+    display: inline-block;
+  }
+
+  html[dir="rtl"] .account h2:after {
+    background: linear-gradient(to left, var(--c-accent-cloud), var(--c-bg-box) 80%);
+  }
+}
+
+.account table.allows {
+  table-layout: fixed;
+  width: 100%;
+  margin: 0 0 4em;
+  font-size: 1.1em;
+}
+
+.account table.allows tr:nth-child(odd) td {
+  background-color: var(--c-bg-zebra);
+}
+
+.account table.allows th, .account table.allows td {
+  text-align: center;
+  width: 15%;
+  padding: 1em;
+}
+
+.account table.allows th:first-child, .account table.allows td:first-child {
+  text-align: left;
+  width: 50%;
+}
+
+.account table.allows th div, .account table.allows td div {
+  color: color-mix(in oklab, var(--c-font) 50%, var(--c-dimmer));
+  background: none;
+}
+
+.account table.allows th div.always-on, .account table.allows td div.always-on {
+  color: var(--c-good);
+}
+
+.account table.allows th div.toggle, .account table.allows td div.toggle {
+  justify-content: center;
+  display: flex;
+}
+
+.account table.allows th {
+  vertical-align: bottom;
+  color: var(--c-font-dim);
+}
+
+.account table.allows th icon {
+  font-size: 2em;
+  display: block;
+}
+
+.account .saved {
+  text-align: center;
+  width: 100%;
+  color: var(--c-good);
+  border: 1px solid var(--c-good);
+  background: color-mix(in oklab, var(--c-secondary) 10%, var(--c-bg));
+  padding: 2rem;
+}
+
+@media (max-width: 499.29px) {
+  .account td.icon {
+    display: none;
+  }
+}
+
+.account .kiddo {
+  color: var(--c-font-dim);
+  font-size: 1.1em;
+  font-weight: bold;
+}
+
+.account .help {
+  color: var(--c-font-dim);
+  margin-top: .5em;
+}
+
+.personal-data__header {
+  margin-bottom: 3em;
+}
+
+.personal-data .raw-text {
+  background: var(--c-bg-page);
+  white-space: pre-wrap;
+  padding: 1em 2em;
+  font-family: monospace;
+  overflow: hidden;
+}

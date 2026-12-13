@@ -1,0 +1,45 @@
+.mod-permissions .permission-list h2 {
+  font-family: Roboto, sans-serif;
+  font-weight: 300;
+}
+
+.mod-permissions .permission-list div {
+  flex-flow: row;
+  align-items: center;
+  display: flex;
+}
+
+.mod-permissions form {
+  text-align: center;
+}
+
+.mod-permissions .permission-list {
+  text-align: left;
+  grid-template-columns: repeat(auto-fill, minmax(30%, 1fr));
+  gap: 1em;
+  display: grid;
+}
+
+.mod-permissions .permission-list section {
+  white-space: nowrap;
+  margin: 1em;
+}
+
+.mod-permissions .permission-list h2 {
+  text-transform: uppercase;
+  font-size: 1.4em;
+}
+
+.mod-permissions .permission-list div {
+  padding: .5em 0;
+}
+
+.mod-permissions .permission-list .form-check__input {
+  margin-inline-start: .5em;
+}
+
+.mod-permissions .granted {
+  background: color-mix(in oklab, var(--c-secondary) 10%, var(--c-bg));
+  color: var(--c-good);
+  padding: .5em 0;
+}

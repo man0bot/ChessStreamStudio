@@ -1,0 +1,56 @@
+.not-found header {
+  flex-flow: wrap;
+  align-items: center;
+  display: flex;
+}
+
+.not-found {
+  flex-flow: column;
+  align-items: center;
+  display: flex;
+}
+
+.not-found header h1 {
+  color: var(--c-font-dim);
+  margin: 0 2rem 0 0;
+  font-size: 10em;
+}
+
+.not-found header strong {
+  text-transform: uppercase;
+  color: var(--c-font-dim);
+  margin-bottom: 1rem;
+  font-size: 3em;
+  display: block;
+}
+
+.not-found header em {
+  color: var(--c-font-dim);
+  margin: -1rem 0 1rem;
+  font-size: 1.5em;
+  font-style: italic;
+  text-decoration: underline;
+  display: block;
+}
+
+.not-found .game {
+  text-align: center;
+}
+
+.not-found .game iframe {
+  margin: 1em 0 2em;
+}
+
+.not-found .or-play, .not-found .game {
+  display: none;
+}
+
+@media (hover: hover) and (min-width: 799.3px) {
+  .not-found .or-play, .not-found .game {
+    display: inline-block;
+  }
+}
+
+.not-found .credits {
+  font-size: .9em;
+}

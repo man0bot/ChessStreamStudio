@@ -1,0 +1,273 @@
+.piece-letter .forecast san, .forecast .piece-letter san {
+  font-family: Noto Sans, sans-serif;
+}
+
+.forecast sans, .forecast san draw {
+  font-family: Roboto, sans-serif;
+  font-weight: 300;
+}
+
+.forecast san {
+  font-family: Noto Chess, Noto Sans;
+}
+
+.forecast san draw {
+  margin-inline-start: 1ch;
+  font-weight: normal;
+}
+
+.forecast .top {
+  box-shadow: inset 0 1px 3px -2px #737373, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 3)/.8);
+}
+
+:where(html.light) .forecast .top {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.forecast :where(html.light) .top {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.forecast .top {
+  background-image: linear-gradient(to bottom, var(--c-metal-top), var(--c-metal-bottom));
+}
+
+.forecast .add.enabled {
+  box-shadow: inset 0 1px 3px -2px #737373, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 3)/.8), 0 1px 3px 0 #0003;
+}
+
+:where(html.light) .forecast .add.enabled {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+.forecast :where(html.light) .add.enabled {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+.forecast .add.enabled {
+  background: linear-gradient(to bottom, var(--c-metal-top), var(--c-metal-bottom));
+  text-shadow: .5px .5px 0 rgb(from var(--c-dimmer) r g b/calc(alpha * .8)) !important;
+}
+
+.forecast .add.enabled:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #0000003d;
+}
+
+:where(html.light) .forecast .add.enabled:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+.forecast :where(html.light) .add.enabled:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+.forecast .add.enabled:hover:not(.disabled, :disabled, [disabled]) {
+  background: linear-gradient(to bottom, var(--c-metal-top-hover), var(--c-metal-bottom-hover));
+}
+
+:where(html.transp) .forecast .add.enabled:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+.forecast :where(html.transp) .add.enabled:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+:where(html.light) :where(html.transp) .forecast .add.enabled:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+.forecast :where(html.light) :where(html.transp) .add.enabled:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+.forecast .entry .del {
+  box-shadow: 0 1px 3px #0003;
+}
+
+:where(html.light) .forecast .entry .del {
+  box-shadow: 0 1px 3px #00000026;
+}
+
+.forecast .entry :where(html.light) .del {
+  box-shadow: 0 1px 3px #00000026;
+}
+
+.forecast .overlay {
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.forecast .add sans {
+  flex-flow: wrap;
+  display: flex;
+}
+
+.forecast sans, .forecast .overlay {
+  flex-flow: wrap;
+  align-items: center;
+  display: flex;
+}
+
+.forecast .on-my-turn, .forecast .add, .forecast .entry {
+  flex-flow: row;
+  align-items: center;
+  display: flex;
+}
+
+.forecast .on-my-turn > span {
+  flex-flow: column;
+  display: flex;
+}
+
+.forecast .box {
+  border-radius: var(---ui-roundness, 7px);
+  overflow: hidden;
+  box-shadow: 0 2px 2px #00000014, 0 3px 1px -2px #0000002e, 0 1px 5px #0000001a;
+}
+
+:where(html.transp) .forecast .box {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.forecast :where(html.transp) .box {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.forecast {
+  -webkit-user-select: none;
+  user-select: none;
+  transition: all .15s;
+  position: relative;
+}
+
+.forecast.loading .box, .forecast.loading .add {
+  opacity: .5;
+}
+
+.forecast .top {
+  border-bottom: 1px solid var(--c-border);
+  padding: .5em .7em;
+}
+
+.forecast .entry {
+  padding-inline: .6em .1em;
+  cursor: pointer;
+  border-bottom: 1px solid var(--c-border);
+  width: 100%;
+  margin-inline-start: -.1em;
+  padding-top: .7em;
+  padding-bottom: .7em;
+  transition: all .15s;
+  position: relative;
+}
+
+.forecast .entry:hover {
+  background: var(--c-primary);
+  color: var(--c-over);
+}
+
+.forecast .entry:before {
+  opacity: .4;
+  margin-inline-start: -.6em;
+}
+
+html:not([dir="rtl"]) .forecast .entry .del {
+  right: 8px;
+}
+
+html[dir="rtl"] .forecast .entry .del {
+  left: 8px;
+}
+
+.forecast .entry .del {
+  opacity: 0;
+  background: var(--c-bad);
+  width: 1.5em;
+  height: 1.5em;
+  color: var(--c-over);
+  z-index: 1;
+  border-radius: 50%;
+  justify-content: center;
+  align-items: center;
+  padding-inline-end: .5px;
+  line-height: 1;
+  transition: all .15s;
+  display: flex;
+  position: absolute;
+}
+
+.forecast .entry .del:before {
+  font-size: 1em;
+}
+
+.forecast .entry:hover .del {
+  opacity: .6;
+}
+
+.forecast .entry .del:hover {
+  opacity: 1;
+}
+
+.forecast .add {
+  text-align: left;
+  width: 100%;
+  color: var(--c-font-dim);
+  cursor: inherit;
+  padding: .7em;
+}
+
+.forecast .add:before {
+  opacity: .6;
+  font-size: 2.2em;
+}
+
+.forecast .add.enabled {
+  cursor: pointer;
+  color: var(--c-font);
+  transition: all .15s;
+}
+
+.forecast .add.enabled:before {
+  opacity: .7;
+  color: var(--c-good);
+}
+
+.forecast .add.enabled:hover:before {
+  opacity: 1;
+}
+
+.forecast .add > span {
+  font-size: .9em;
+}
+
+.forecast .add > span > span {
+  color: var(--c-font-dim);
+}
+
+.forecast sans > * {
+  margin-inline-end: .2em;
+  display: inline-block;
+}
+
+.forecast .on-my-turn {
+  text-transform: none;
+  text-align: left;
+  width: 100%;
+  margin-top: 1.3em;
+  font-weight: normal;
+}
+
+.forecast .on-my-turn:before {
+  font-size: 2.2em;
+}
+
+.forecast .on-my-turn strong {
+  font-weight: bold;
+}

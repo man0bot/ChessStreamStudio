@@ -1,0 +1,38 @@
+.clinput-help {
+  width: auto;
+}
+
+.clinput-help h3 {
+  color: var(--c-accent);
+  margin: .5em 0;
+  font-size: 2em;
+}
+
+.clinput-help h3:first-child {
+  margin-top: 0;
+}
+
+.clinput-help .command {
+  border-top: 1px solid var(--c-border);
+  flex-flow: row;
+  align-items: flex-start;
+  padding: .7em 0;
+  display: flex;
+}
+
+.clinput-help .command p {
+  text-align: left;
+  color: var(--c-accent);
+  margin: 0 2em 0 0;
+  font-family: monospace;
+  font-weight: bold;
+}
+
+.clinput-help .command span {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.clinput-help .command > * {
+  flex: 50%;
+}

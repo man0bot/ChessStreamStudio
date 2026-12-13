@@ -1,0 +1,315 @@
+.shepherd-button {
+  color: #ffffffbf;
+  cursor: pointer;
+  background: #3288e6;
+  border: 0;
+  border-radius: 3px;
+  margin-right: .5rem;
+  padding: .5rem 1.5rem;
+  transition: all .5s;
+}
+
+.shepherd-button.shepherd-button-secondary {
+  color: #000000bf;
+  background: #f1f2f3;
+}
+
+.shepherd-button.shepherd-button-secondary:not(:disabled):hover {
+  color: #000000bf;
+  background: #d6d9db;
+}
+
+.shepherd-button:disabled {
+  cursor: not-allowed;
+}
+
+.shepherd-footer {
+  border-bottom-right-radius: 5px;
+  border-bottom-left-radius: 5px;
+  justify-content: flex-end;
+  padding: 0 .75rem .75rem;
+  display: flex;
+}
+
+.shepherd-footer .shepherd-button:last-child {
+  margin-right: 0;
+}
+
+.shepherd-cancel-icon {
+  color: #808080bf;
+  cursor: pointer;
+  background: none;
+  border: none;
+  margin: 0;
+  padding: 0;
+  font-size: 2em;
+  font-weight: 400;
+  transition: color .5s;
+}
+
+.shepherd-cancel-icon:hover {
+  color: #000000bf;
+}
+
+.shepherd-has-title .shepherd-content .shepherd-cancel-icon {
+  color: #808080bf;
+}
+
+.shepherd-has-title .shepherd-content .shepherd-cancel-icon:hover {
+  color: #000000bf;
+}
+
+.shepherd-title {
+  color: #000000bf;
+  flex: 1 0 auto;
+  margin: 0;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  display: flex;
+}
+
+.shepherd-header {
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  justify-content: flex-end;
+  align-items: center;
+  padding: .75rem .75rem 0;
+  line-height: 2em;
+  display: flex;
+}
+
+.shepherd-has-title .shepherd-content .shepherd-header {
+  background: #e6e6e6;
+  padding: 1em;
+}
+
+.shepherd-text {
+  color: #000000bf;
+  padding: .75em;
+  font-size: 1rem;
+  line-height: 1.3em;
+}
+
+.shepherd-text p {
+  margin-top: 0;
+}
+
+.shepherd-text p:last-child {
+  margin-bottom: 0;
+}
+
+.shepherd-content {
+  border-radius: 5px;
+  outline: none;
+  padding: 0;
+}
+
+.shepherd-element {
+  opacity: 0;
+  visibility: hidden;
+  z-index: 9999;
+  background: #fff;
+  border-radius: 5px;
+  outline: none;
+  width: 100%;
+  max-width: 400px;
+  transition: opacity .3s, visibility .3s;
+  box-shadow: 0 1px 4px #0003;
+}
+
+.shepherd-enabled.shepherd-element {
+  opacity: 1;
+  visibility: visible;
+}
+
+.shepherd-element[data-popper-reference-hidden]:not(.shepherd-centered) {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.shepherd-element, .shepherd-element *, .shepherd-element :after, .shepherd-element :before {
+  box-sizing: border-box;
+}
+
+.shepherd-arrow, .shepherd-arrow:before {
+  z-index: -1;
+  width: 16px;
+  height: 16px;
+  position: absolute;
+}
+
+.shepherd-arrow:before {
+  content: "";
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.shepherd-element[data-popper-placement^="top"] > .shepherd-arrow {
+  bottom: -8px;
+}
+
+.shepherd-element[data-popper-placement^="bottom"] > .shepherd-arrow {
+  top: -8px;
+}
+
+.shepherd-element[data-popper-placement^="left"] > .shepherd-arrow {
+  right: -8px;
+}
+
+.shepherd-element[data-popper-placement^="right"] > .shepherd-arrow {
+  left: -8px;
+}
+
+.shepherd-element.shepherd-centered > .shepherd-arrow {
+  opacity: 0;
+}
+
+.shepherd-element.shepherd-has-title[data-popper-placement^="bottom"] > .shepherd-arrow:before {
+  background-color: #e6e6e6;
+}
+
+.shepherd-target-click-disabled.shepherd-enabled.shepherd-target, .shepherd-target-click-disabled.shepherd-enabled.shepherd-target * {
+  pointer-events: none;
+}
+
+.shepherd-modal-overlay-container {
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9997;
+  width: 100vw;
+  height: 0;
+  transition: all .3s ease-out, height 0s .3s, opacity .3s;
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+}
+
+.shepherd-modal-overlay-container.shepherd-modal-is-visible {
+  opacity: .5;
+  height: 100vh;
+  transition: all .3s ease-out, height, opacity .3s;
+  transform: translateZ(0);
+}
+
+.shepherd-modal-overlay-container.shepherd-modal-is-visible path {
+  pointer-events: all;
+}
+
+.shepherd-button {
+  font-family: Roboto, sans-serif;
+  font-weight: 300;
+}
+
+.shepherd-has-title .shepherd-content .shepherd-header {
+  box-shadow: inset 0 1px 3px -2px #737373, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 3)/.8);
+}
+
+:where(html.light) .shepherd-has-title .shepherd-content .shepherd-header {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.shepherd-has-title .shepherd-content :where(html.light) .shepherd-header {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.shepherd-has-title .shepherd-content .shepherd-header {
+  background-image: linear-gradient(to bottom, var(--c-metal-top), var(--c-metal-bottom));
+}
+
+.shepherd-button, .shepherd-content, .shepherd-element {
+  border-radius: var(---ui-roundness, 7px);
+}
+
+.shepherd-header {
+  border-radius: var(---ui-roundness, 7px) var(---ui-roundness, 7px) 0 0;
+}
+
+.shepherd-footer {
+  border-radius: 0 0 var(---ui-roundness, 7px) var(---ui-roundness, 7px);
+}
+
+.shepherd-element {
+  border: 1px solid var(--c-border);
+  background-color: rgb(from var(--c-bg) r g b/.92);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+:where(html.light) .shepherd-element {
+  background-color: rgb(from var(--c-bg) r g b/.84);
+}
+
+:where(html.transp) .shepherd-element {
+  background-color: rgb(from var(--c-bg) r g b/.82);
+}
+
+.shepherd-has-title .shepherd-content .shepherd-header {
+  border-bottom: 1px solid var(--c-border);
+  background-color: #0000;
+}
+
+.shepherd-has-title .shepherd-content .shepherd-header h3 {
+  color: var(--c-font);
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+.shepherd-has-title .shepherd-content .shepherd-header .shepherd-cancel-icon:hover {
+  color: var(--c-bad);
+}
+
+.shepherd-text {
+  color: var(--c-font);
+  padding-inline: 14px;
+}
+
+.shepherd-button {
+  background-color: var(--c-primary);
+  color: var(--c-over);
+  font-weight: bold;
+}
+
+.shepherd-button:not(:disabled):hover {
+  color: var(--c-over);
+  background: hsl(from var(--c-primary) h s calc(l + 7));
+}
+
+.shepherd-arrow:before {
+  background-color: var(--c-bg);
+  border: 1px solid var(--c-border);
+}
+
+.shepherd-element[data-popper-placement^="top"] > .shepherd-arrow {
+  clip-path: polygon(-20% 50%, 120% 50%, 50% 120%);
+}
+
+.shepherd-element[data-popper-placement^="top"] > .shepherd-arrow:before {
+  border-width: 0 1px 1px 0;
+}
+
+.shepherd-element[data-popper-placement^="bottom"] > .shepherd-arrow {
+  clip-path: polygon(-20% 50%, 120% 50%, 50% -20%);
+}
+
+.shepherd-element[data-popper-placement^="bottom"] > .shepherd-arrow:before {
+  border-width: 1px 0 0 1px;
+}
+
+.shepherd-element[data-popper-placement^="left"] > .shepherd-arrow {
+  clip-path: polygon(49% -20%, 49% 120%, 120% 50%);
+}
+
+.shepherd-element[data-popper-placement^="left"] > .shepherd-arrow:before {
+  border-width: 1px 1px 0 0;
+}
+
+.shepherd-element[data-popper-placement^="right"] > .shepherd-arrow {
+  clip-path: polygon(51% -20%, 51% 120%, -20% 50%);
+}
+
+.shepherd-element[data-popper-placement^="right"] > .shepherd-arrow:before {
+  border-width: 0 0 1px 1px;
+}

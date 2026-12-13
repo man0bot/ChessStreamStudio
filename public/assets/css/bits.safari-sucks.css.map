@@ -1,0 +1,1 @@
+{"version":3,"sourceRoot":"","sources":["../../../bits/css/build/bits.safari-sucks.scss"],"names":[],"mappings":"AAAA;AAAA;EAEE","file":"bits.safari-sucks.css","sourcesContent":["body.prevent-select,\nbody.prevent-select * {\n  user-select: none;\n}\n"]}

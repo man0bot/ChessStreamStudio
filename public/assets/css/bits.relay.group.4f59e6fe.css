@@ -1,0 +1,232 @@
+.relay-card__players {
+  font-family: Roboto, sans-serif;
+  font-weight: 300;
+}
+
+.relay-card__errors {
+  white-space: nowrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.relay-card__players {
+  flex-flow: wrap;
+  align-items: center;
+  display: flex;
+}
+
+.relay-card__info {
+  flex-flow: row;
+  align-items: center;
+  display: flex;
+}
+
+.relay-image--fallback, .relay-card__image:not(.relay-image--fallback):after {
+  flex-flow: wrap;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.relay-group .relay-card__info, .relay-card__live {
+  flex-flow: wrap;
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+
+.relay-card__body {
+  flex-flow: column;
+  display: flex;
+}
+
+.relay-card {
+  border-radius: var(---ui-roundness, 7px);
+  overflow: hidden;
+  box-shadow: 0 2px 2px #00000014, 0 3px 1px -2px #0000002e, 0 1px 5px #0000001a;
+}
+
+:where(html.transp) .relay-card {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.relay-cards {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1em;
+  margin-bottom: 1em;
+  display: grid;
+}
+
+.relay-cards--tier-best {
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+}
+
+@media (max-width: 499.29px) {
+  .relay-cards--tier-best {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+.relay-cards--tier-high {
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+.relay-card {
+  background: var(--c-bg-zebra);
+  color: var(--c-font);
+  text-align: left;
+  direction: ltr;
+  transition: box-shadow .15s;
+  position: relative;
+}
+
+.relay-card:hover {
+  box-shadow: 0 0 5px var(--c-link), 0 0 20px var(--c-link);
+}
+
+.relay-card--live {
+  outline: 3px solid rgb(from var(--c-bad) r g b/.5);
+}
+
+.relay-card--live:hover {
+  box-shadow: 0 0 5px var(--c-live), 0 0 20px var(--c-live);
+}
+
+.relay-card__image {
+  opacity: .7;
+  width: 100%;
+  height: auto;
+}
+
+.relay-card--live .relay-card__image {
+  opacity: .9;
+}
+
+.relay-card__image {
+  transition: opacity .15s;
+}
+
+.relay-card:hover .relay-card__image {
+  opacity: 1;
+}
+
+.relay-card__image:not(.relay-image--fallback) {
+  aspect-ratio: 2;
+  display: block;
+  position: relative;
+}
+
+.relay-card__image:not(.relay-image--fallback):after {
+  content: attr(alt);
+  background: var(--c-font-dimmer);
+  width: 100%;
+  height: 100%;
+  color: var(--c-font-dim);
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.relay-card__body {
+  padding: .6em 0 .6em 1em;
+}
+
+.relay-card__info {
+  color: var(--c-font-dim);
+  gap: 1ch;
+  margin-right: 1rem;
+}
+
+.relay-card__live {
+  color: var(--c-live);
+  flex: 1;
+  font-weight: bold;
+}
+
+.relay-card__finished {
+  color: var(--c-good);
+  font-weight: bold;
+}
+
+.relay-card__title {
+  -webkit-line-clamp: 2;
+  text-overflow: ellipsis;
+  color: var(--c-font-clearer);
+  -webkit-box-orient: vertical;
+  margin: .2em .3rem .3em 0;
+  font-size: 1.3em;
+  font-weight: normal;
+  display: -webkit-box;
+  overflow: hidden;
+}
+
+.relay-cards--tier-best .relay-card__title {
+  font-size: 1.4em;
+}
+
+.relay-card__players {
+  color: var(--c-font-dim);
+  height: 1.2em;
+  overflow: hidden;
+}
+
+.relay-card__players span:not(:first-child):before {
+  content: ", ";
+}
+
+.relay-card__errors {
+  color: var(--c-bad);
+  font-family: monospace;
+}
+
+.relay-image--fallback {
+  aspect-ratio: 2;
+  background: linear-gradient(to bottom, rgb(from var(--c-primary) r g b/.7), rgb(from var(--c-brag) r g b/.7));
+  width: 100%;
+  color: var(--c-font);
+  text-shadow: 0 0 40px #fff;
+  background-repeat: no-repeat;
+  font-size: 3em;
+  box-shadow: inset 0 0 40px #0000004d;
+}
+
+p .relay-group .relay-card--tier-3 .relay-card__title {
+  color: var(--c-font-clear);
+  font-size: 1.2em;
+}
+
+.relay-group .relay-card__info {
+  align-self: stretch;
+}
+
+.relay-group .relay-card__live {
+  flex: none;
+}
+
+@media (min-width: 499.3px) {
+  .relay-group .relay-card {
+    grid-area: span 2 / span 1;
+  }
+
+  .relay-group .relay-card--tier-3 {
+    grid-row: span 1;
+  }
+
+  .relay-group .relay-card--tier-5 {
+    flex-flow: column;
+    grid-area: span 4 / span 2;
+    display: flex;
+  }
+
+  .relay-group .relay-card--tier-5 .relay-card__body {
+    flex-flow: column;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    gap: 1em;
+    display: flex;
+  }
+}

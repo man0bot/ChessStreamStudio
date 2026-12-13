@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../ui/lib/src/game/perfIcons.ts"],
+  "sourcesContent": ["import { licon, type LiconValue } from '@/licon';\n\nconst perfIcons: Record<VariantKey | Speed, LiconValue> = {\n  ultraBullet: licon.UltraBullet,\n  bullet: licon.Bullet,\n  blitz: licon.FlameBlitz,\n  rapid: licon.Rabbit,\n  classical: licon.Turtle,\n  correspondence: licon.PaperAirplane,\n  standard: licon.CrownElite,\n  chess960: licon.DieSix,\n  kingOfTheHill: licon.FlagKingHill,\n  antichess: licon.Antichess,\n  atomic: licon.Atom,\n  threeCheck: licon.ThreeCheckStack,\n  horde: licon.Keypad,\n  racingKings: licon.FlagRacingKings,\n  crazyhouse: licon.Crazyhouse,\n  fromPosition: licon.Pencil,\n};\n\nexport default perfIcons;\n"],
+  "mappings": ";;;;;AAEA,IAAM,YAAoD;AAAA,EACxD,aAAa,MAAM;AAAA,EACnB,QAAQ,MAAM;AAAA,EACd,OAAO,MAAM;AAAA,EACb,OAAO,MAAM;AAAA,EACb,WAAW,MAAM;AAAA,EACjB,gBAAgB,MAAM;AAAA,EACtB,UAAU,MAAM;AAAA,EAChB,UAAU,MAAM;AAAA,EAChB,eAAe,MAAM;AAAA,EACrB,WAAW,MAAM;AAAA,EACjB,QAAQ,MAAM;AAAA,EACd,YAAY,MAAM;AAAA,EAClB,OAAO,MAAM;AAAA,EACb,aAAa,MAAM;AAAA,EACnB,YAAY,MAAM;AAAA,EAClB,cAAc,MAAM;AACtB;AAEA,IAAO,oBAAQ;",
+  "names": []
+}

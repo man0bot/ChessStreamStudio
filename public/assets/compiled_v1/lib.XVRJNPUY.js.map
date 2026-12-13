@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../ui/insight/src/insight.refresh.ts"],
+  "sourcesContent": ["export function registerFormHandler() {\n  $('form.insight-refresh').on('submit', function (this: HTMLFormElement) {\n    fetch(this.action, {\n      method: 'post',\n      credentials: 'same-origin',\n    }).then(site.reload);\n\n    $(this).replaceWith($(this).find('.crunching').removeClass('none'));\n\n    return false;\n  });\n}\n\nsite.load.then(registerFormHandler);\n"],
+  "mappings": ";AAAO,SAAS,sBAAsB;AACpC,IAAE,sBAAsB,EAAE,GAAG,UAAU,WAAiC;AACtE,UAAM,KAAK,QAAQ;AAAA,MACjB,QAAQ;AAAA,MACR,aAAa;AAAA,IACf,CAAC,EAAE,KAAK,KAAK,MAAM;AAEnB,MAAE,IAAI,EAAE,YAAY,EAAE,IAAI,EAAE,KAAK,YAAY,EAAE,YAAY,MAAM,CAAC;AAElE,WAAO;AAAA,EACT,CAAC;AACH;AAEA,KAAK,KAAK,KAAK,mBAAmB;",
+  "names": []
+}

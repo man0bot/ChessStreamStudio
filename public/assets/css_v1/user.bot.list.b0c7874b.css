@@ -1,0 +1,119 @@
+.bots__list__entry__rating {
+  flex-flow: row;
+  align-items: center;
+  display: flex;
+}
+
+.bots__list__entry__play {
+  flex-flow: wrap;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.bots__list__entry__head, .bots__list__entry, .bots {
+  flex-flow: column;
+  display: flex;
+}
+
+.bots__list__entry {
+  border-radius: var(---ui-roundness, 7px);
+}
+
+:where(html.transp) .bots__list__entry {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.bots__list__entry {
+  border: 1px solid var(--c-border);
+}
+
+.bots {
+  gap: var(---block-gap);
+}
+
+.bots__categ.box-pad {
+  padding: 3vh var(---box-padding);
+}
+
+.bots__categ .box__top {
+  padding-bottom: .5em;
+}
+
+.bots__categ p {
+  margin-bottom: 2em;
+}
+
+.bots__featured .bots__list__entry {
+  border-color: var(--c-brag);
+}
+
+.bots__featured .bots__list__entry__play {
+  color: var(--c-brag);
+}
+
+.bots__featured .bots__list__entry__play:hover {
+  background-color: var(--c-brag);
+}
+
+.bots__list {
+  --min-card-width: 300px;
+}
+
+@media (max-width: 649.29px) {
+  .bots__list {
+    --min-card-width: 240px;
+  }
+}
+
+.bots__list {
+  grid-template-columns: repeat(auto-fill, minmax(var(--min-card-width), 1fr));
+  -webkit-user-select: none;
+  user-select: none;
+  gap: 1em;
+  display: grid;
+}
+
+.bots__list__entry {
+  background: var(--c-bg-zebra);
+  justify-content: space-between;
+  gap: 1em;
+  overflow: hidden;
+}
+
+.bots__list__entry__head {
+  padding: 1em 1.5em 0;
+}
+
+.bots__list__entry__head .user-link {
+  color: var(--c-font);
+  font-size: 1.7em;
+}
+
+.bots__list__entry__bio {
+  -webkit-line-clamp: 4;
+  text-overflow: ellipsis;
+  color: var(--c-font-dim);
+  -webkit-box-orient: vertical;
+  padding: 0 1.5em;
+  font-size: .9em;
+  display: -webkit-box;
+  overflow: hidden;
+}
+
+.bots__list__entry__rating {
+  color: var(--c-font-dim);
+  gap: 1em;
+}
+
+.bots__list__entry__play {
+  color: var(--c-primary);
+  padding: 1em 0;
+  font-size: 1.1em;
+}
+
+.bots__list__entry__play:hover {
+  background: var(--c-primary);
+  color: var(--c-over);
+}

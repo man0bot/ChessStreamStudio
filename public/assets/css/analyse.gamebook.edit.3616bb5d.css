@@ -1,0 +1,94 @@
+.gamebook-edit .legend p, .study__buttons .right {
+  flex-flow: wrap;
+  align-items: center;
+  display: flex;
+}
+
+.study__buttons .fbt {
+  flex-flow: row;
+  align-items: center;
+  display: flex;
+}
+
+.gamebook-edit .legend icon {
+  flex-flow: wrap;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.gamebook-edit .deviation, .gamebook-edit .hint, .gamebook-edit {
+  flex-flow: column;
+  display: flex;
+}
+
+.study__buttons .fbt {
+  border-radius: var(---ui-roundness, 7px) var(---ui-roundness, 7px) 0 0;
+}
+
+.study__buttons {
+  align-items: stretch;
+}
+
+:where(html.transp) .study__buttons .right {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.study__buttons .right {
+  justify-content: flex-end;
+  align-items: stretch;
+}
+
+.study__buttons .fbt {
+  padding: 0 .5em;
+}
+
+.gamebook-edit {
+  background: var(--c-bg-low);
+}
+
+.gamebook-edit label {
+  padding: 0 0 8px 10px;
+  display: block;
+}
+
+.gamebook-edit .hint textarea {
+  height: 7em;
+}
+
+.gamebook-edit .legend {
+  border-bottom: 1px solid var(--c-border);
+  min-height: 3.5em;
+  display: flex;
+}
+
+.gamebook-edit .legend icon {
+  opacity: .7;
+  flex: 0 0 1.8em;
+  font-size: 1.8em;
+}
+
+.gamebook-edit .legend.clickable:hover {
+  cursor: pointer;
+  background: var(--c-primary);
+  color: var(--c-over);
+}
+
+.gamebook-edit .legend.clickable:hover icon {
+  opacity: .9;
+}
+
+.gamebook-edit .legend p {
+  flex: 100%;
+  padding: 8px 10px;
+}
+
+.gamebook-edit .todo icon {
+  background: var(--c-bad);
+  color: var(--c-over);
+}
+
+.gamebook-edit .done icon {
+  background: var(--c-good);
+}

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../ui/team/src/team.ts"],
+  "sourcesContent": ["import flairPickerLoader from 'bits/flairPicker';\n\nimport standaloneChat from 'lib/chat/standalone';\nimport { wsConnect } from 'lib/socket';\nimport { prompt } from 'lib/view';\n\ninterface TeamOpts {\n  id: string;\n  socketVersion: number;\n  chat?: any;\n}\n\nexport function initModule(opts: TeamOpts): void {\n  wsConnect('/team/' + opts.id, opts.socketVersion);\n\n  if (opts.chat) standaloneChat(opts.chat);\n}\n\n$('button.explain').on('click', async e => {\n  if (!e.isTrusted) return;\n  e.preventDefault();\n  const why = (await prompt('Please explain the reason for this action'))?.trim();\n  if (why && why.length > 3) {\n    $(e.target).parents('form').find('input[name=\"explain\"]').val(why);\n    (e.target as HTMLElement).click();\n  }\n});\n\n$('.emoji-details').each(async function (this: HTMLElement) {\n  await flairPickerLoader(this);\n});\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAYO,SAAS,WAAW,MAAsB;AAC/C,YAAU,WAAW,KAAK,IAAI,KAAK,aAAa;AAEhD,MAAI,KAAK,KAAM,gBAAe,KAAK,IAAI;AACzC;AAEA,EAAE,gBAAgB,EAAE,GAAG,SAAS,OAAM,MAAK;AAlB3C;AAmBE,MAAI,CAAC,EAAE,UAAW;AAClB,IAAE,eAAe;AACjB,QAAM,OAAO,WAAM,OAAO,2CAA2C,MAAxD,mBAA4D;AACzE,MAAI,OAAO,IAAI,SAAS,GAAG;AACzB,MAAE,EAAE,MAAM,EAAE,QAAQ,MAAM,EAAE,KAAK,uBAAuB,EAAE,IAAI,GAAG;AACjE,IAAC,EAAE,OAAuB,MAAM;AAAA,EAClC;AACF,CAAC;AAED,EAAE,gBAAgB,EAAE,KAAK,iBAAmC;AAC1D,QAAM,kBAAkB,IAAI;AAC9B,CAAC;",
+  "names": []
+}

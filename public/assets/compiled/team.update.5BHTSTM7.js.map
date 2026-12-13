@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../ui/team/src/team.update.ts"],
+  "sourcesContent": ["import { makeLinkPopups } from 'lib/view';\nimport * as xhr from 'lib/xhr';\n\nexport function initModule(): void {\n  $('#team-subscribe').on('change', function (this: HTMLInputElement) {\n    $(this)\n      .parents('form')\n      .each(function (this: HTMLFormElement) {\n        void xhr.formToXhr(this);\n      });\n  });\n\n  makeLinkPopups($('.team-update__convo__updates'));\n}\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;AAGO,SAAS,aAAmB;AACjC,IAAE,iBAAiB,EAAE,GAAG,UAAU,WAAkC;AAClE,MAAE,IAAI,EACH,QAAQ,MAAM,EACd,KAAK,WAAiC;AACrC,WAAS,UAAU,IAAI;AAAA,IACzB,CAAC;AAAA,EACL,CAAC;AAED,iBAAe,EAAE,8BAA8B,CAAC;AAClD;",
+  "names": []
+}

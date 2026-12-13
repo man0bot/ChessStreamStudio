@@ -1,0 +1,124 @@
+.round {
+  grid-template: "nvui"
+                 "side"
+                 "uchat"
+                 / auto;
+}
+
+.nvui h2 {
+  margin-top: .5em;
+  font-weight: bold;
+}
+
+.nvui .moves {
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.nvui .board {
+  border-collapse: collapse;
+  text-align: center;
+  margin: 0;
+  font-family: monospace;
+  font-size: 1.5em;
+  line-height: 32px;
+}
+
+.nvui .board td, .nvui .board th {
+  border: 1px solid #000;
+  width: 32px;
+}
+
+.nvui .board td .black, .nvui .board th .black {
+  color: #fff;
+  background-color: #000;
+}
+
+.nvui .board td .white, .nvui .board th .white {
+  color: #000;
+  background-color: #fff;
+}
+
+.nvui .pieces h3 {
+  margin: 0 5px 0 0;
+  font-weight: bold;
+  display: inline;
+}
+
+.nvui .notify {
+  color: var(--c-bad);
+  font-weight: bold;
+}
+
+.nvui .a1t {
+  color: var(--c-accent);
+  font-weight: bold;
+}
+
+.nvui .content a {
+  margin-inline-end: 1em;
+}
+
+@media screen {
+  .nvui .actions button, .nvui .actions div, .nvui .board-wrapper div button {
+    color: #0000;
+    aspect-ratio: 1;
+    white-space: nowrap;
+    background-repeat: no-repeat;
+    background-size: auto;
+    overflow: hidden;
+  }
+
+  .nvui .board-wrapper div button {
+    background-size: contain;
+  }
+
+  .nvui .board-wrapper div button.light {
+    background-color: #cecece;
+  }
+
+  .nvui .board-wrapper div button.dark {
+    background-color: #535353;
+  }
+
+  .nvui .board-wrapper div button.selected {
+    border: thick groove #303030;
+  }
+
+  .nvui .actions, .nvui .board-wrapper {
+    max-width: 500px;
+  }
+
+  .nvui .actions {
+    display: flex;
+  }
+}
+
+@media screen and (max-width: 499.29px) {
+  .nvui .actions button, .nvui .actions div, .nvui .board-wrapper div button {
+    width: 12vw;
+  }
+
+  .nvui .board {
+    text-align: left;
+  }
+
+  .nvui h2, .nvui .boardstatus {
+    width: 1px;
+    height: 1px;
+    position: absolute;
+    top: auto;
+    left: -10000px;
+    overflow: hidden;
+  }
+}
+
+@media screen and (min-width: 499.3px) {
+  .nvui .actions button, .nvui .actions div, .nvui .board-wrapper div button {
+    width: 12.5%;
+  }
+
+  .nvui .board {
+    text-align: center;
+  }
+}

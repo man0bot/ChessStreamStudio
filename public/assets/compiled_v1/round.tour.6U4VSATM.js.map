@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../ui/round/src/plugins/round.tour.ts"],
+  "sourcesContent": ["import Shepherd from 'shepherd.js';\n\nimport type { RoundTour } from '../interfaces';\n\nexport function initModule(): RoundTour {\n  return {\n    corresRematchOffline,\n  };\n\n  function corresRematchOffline() {\n    const tour = new Shepherd.Tour();\n\n    tour.addStep({\n      title: 'Challenged to a rematch',\n      text: 'Your opponent is offline, but they can accept this challenge later!',\n      attachTo: {\n        element: 'button.rematch',\n        on: 'bottom',\n      },\n      buttons: [\n        {\n          action() {\n            return this.next();\n          },\n          text: 'Ok, got it',\n        },\n      ],\n    });\n\n    tour.start();\n  }\n}\n"],
+  "mappings": ";;;;;;AAIO,SAAS,aAAwB;AACtC,SAAO;AAAA,IACL;AAAA,EACF;AAEA,WAAS,uBAAuB;AAC9B,UAAM,OAAO,IAAI,SAAS,KAAK;AAE/B,SAAK,QAAQ;AAAA,MACX,OAAO;AAAA,MACP,MAAM;AAAA,MACN,UAAU;AAAA,QACR,SAAS;AAAA,QACT,IAAI;AAAA,MACN;AAAA,MACA,SAAS;AAAA,QACP;AAAA,UACE,SAAS;AACP,mBAAO,KAAK,KAAK;AAAA,UACnB;AAAA,UACA,MAAM;AAAA,QACR;AAAA,MACF;AAAA,IACF,CAAC;AAED,SAAK,MAAM;AAAA,EACb;AACF;",
+  "names": []
+}

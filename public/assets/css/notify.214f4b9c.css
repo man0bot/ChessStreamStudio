@@ -1,0 +1,150 @@
+#notify-app .content time {
+  font-family: Roboto, sans-serif;
+  font-weight: 300;
+}
+
+#notify-app .content span:last-child {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+#notify-app .content span:first-child {
+  flex-flow: wrap;
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+
+#notify-app {
+  border-radius: var(---ui-roundness, 7px) 0 0 var(---ui-roundness, 7px);
+  width: 25rem;
+  max-width: 100vw;
+  overflow: hidden;
+}
+
+#notify-app .empty {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+#notify-app .delete, #notify-app .settings {
+  padding: .5rem;
+  position: absolute;
+  top: 0;
+}
+
+html:not([dir="rtl"]) #notify-app .settings {
+  right: 0;
+}
+
+html[dir="rtl"] #notify-app .settings {
+  left: 0;
+}
+
+#notify-app .settings:hover {
+  color: var(--c-link);
+}
+
+html:not([dir="rtl"]) #notify-app .delete {
+  left: 0;
+}
+
+html[dir="rtl"] #notify-app .delete {
+  right: 0;
+}
+
+#notify-app .delete:hover {
+  color: var(--c-bad);
+}
+
+#notify-app .spinner {
+  margin: 50px auto;
+}
+
+#notify-app .notifications {
+  transition: opacity .15s;
+}
+
+#notify-app .notifications.scrolling {
+  opacity: .5;
+}
+
+#notify-app .pager {
+  text-align: center;
+  padding: .5rem;
+  display: block;
+}
+
+#notify-app .pager.disabled:before {
+  opacity: .3;
+}
+
+#notify-app .pager:not(.disabled) {
+  cursor: pointer;
+  color: var(--c-link);
+  transition: all .15s;
+}
+
+#notify-app .pager:not(.disabled):hover {
+  background: var(--c-primary);
+  color: var(--c-over);
+}
+
+#notify-app .pager.prev {
+  border-bottom: 1px solid var(--c-border);
+}
+
+#notify-app .browser-notification {
+  background: var(--c-brag);
+  color: var(--c-over);
+  padding: .5em 1em;
+  display: block;
+}
+
+#notify-app .content {
+  flex: 0 100%;
+  overflow: hidden;
+}
+
+#notify-app .content span:last-child {
+  display: block;
+}
+
+.site_notification {
+  border-bottom: 1px solid var(--c-border);
+  padding: .6rem .6rem .6rem 1rem;
+  display: flex;
+  position: relative;
+}
+
+.site_notification:hover {
+  background: var(--c-bg-zebra);
+}
+
+.site_notification:hover icon {
+  color: var(--c-link);
+  opacity: .9;
+}
+
+.site_notification.new {
+  background: color-mix(in oklab, var(--c-secondary) 27%, var(--c-bg-popup));
+}
+
+.site_notification.new icon {
+  color: var(--c-secondary);
+  opacity: .7;
+}
+
+.site_notification.new:hover {
+  background: color-mix(in oklab, var(--c-secondary) 36%, var(--c-bg-popup));
+}
+
+.site_notification.new:hover icon {
+  opacity: 1;
+}
+
+.site_notification icon {
+  opacity: .5;
+  margin-inline-end: 1rem;
+  font-size: 2em;
+}

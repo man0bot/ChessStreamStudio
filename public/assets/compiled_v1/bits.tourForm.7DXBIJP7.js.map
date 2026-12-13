@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../ui/bits/src/bits.tourForm.ts"],
+  "sourcesContent": ["import flatpickr from 'flatpickr';\n\nimport { use24h } from 'lib/i18n';\n\nsite.load.then(() => {\n  const $variant = $('#form3-variant');\n  const showPosition = () =>\n    $('.form3 .position').toggleClass('none', !['1', 'standard'].includes($variant.val() as string));\n\n  $variant.on('change', showPosition);\n  showPosition();\n\n  $('.flatpickr').each(function (this: HTMLInputElement) {\n    flatpickr(this, {\n      minDate: 'today',\n      maxDate: new Date(Date.now() + 1000 * 3600 * 24 * 31 * 6),\n      dateFormat: 'Z',\n      altInput: true,\n      altFormat: 'Y-m-d h:i K',\n      monthSelectorType: 'static',\n      disableMobile: true,\n      time_24hr: use24h(),\n    });\n  });\n});\n"],
+  "mappings": ";;;;;;;;;AAIA,KAAK,KAAK,KAAK,MAAM;AACnB,QAAM,WAAW,EAAE,gBAAgB;AACnC,QAAM,eAAe,MACnB,EAAE,kBAAkB,EAAE,YAAY,QAAQ,CAAC,CAAC,KAAK,UAAU,EAAE,SAAS,SAAS,IAAI,CAAW,CAAC;AAEjG,WAAS,GAAG,UAAU,YAAY;AAClC,eAAa;AAEb,IAAE,YAAY,EAAE,KAAK,WAAkC;AACrD,gBAAU,MAAM;AAAA,MACd,SAAS;AAAA,MACT,SAAS,IAAI,KAAK,KAAK,IAAI,IAAI,MAAO,OAAO,KAAK,KAAK,CAAC;AAAA,MACxD,YAAY;AAAA,MACZ,UAAU;AAAA,MACV,WAAW;AAAA,MACX,mBAAmB;AAAA,MACnB,eAAe;AAAA,MACf,WAAW,OAAO;AAAA,IACpB,CAAC;AAAA,EACH,CAAC;AACH,CAAC;",
+  "names": []
+}

@@ -1,0 +1,319 @@
+.gamebook-buttons, .study__buttons .right {
+  flex-flow: wrap;
+  align-items: center;
+  display: flex;
+}
+
+.study__buttons .fbt {
+  flex-flow: row;
+  align-items: center;
+  display: flex;
+}
+
+.gamebook .feedback.end button, .gamebook .feedback, .gamebook .comment, .gamebook {
+  flex-flow: column;
+  display: flex;
+}
+
+.gamebook .feedback.end button:last-child:first-child, .gamebook .feedback, .gamebook .feedback.act {
+  border-radius: var(---ui-roundness, 7px);
+}
+
+.gamebook .feedback.end button:first-child {
+  border-radius: var(---ui-roundness, 7px) 0 0 var(---ui-roundness, 7px);
+}
+
+.gamebook .feedback.end button:last-child {
+  border-radius: 0 var(---ui-roundness, 7px) var(---ui-roundness, 7px) 0;
+}
+
+.gamebook-buttons .fbt, .study__buttons .fbt {
+  border-radius: var(---ui-roundness, 7px) var(---ui-roundness, 7px) 0 0;
+}
+
+.gamebook .comment, .gamebook .feedback.act {
+  box-shadow: 0 2px 2px #00000014, 0 3px 1px -2px #0000002e, 0 1px 5px #0000001a;
+}
+
+:where(html.transp) .gamebook .feedback.act {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.gamebook :where(html.transp) .feedback.act {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.study__buttons {
+  align-items: stretch;
+}
+
+:where(html.transp) .study__buttons .right {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.study__buttons .right {
+  justify-content: flex-end;
+  align-items: stretch;
+}
+
+.study__buttons .fbt {
+  padding: 0 .5em;
+}
+
+@keyframes rubber-band {
+  0% {
+    transform: scale3d(1, 1, 1);
+  }
+
+  6% {
+    transform: scale3d(1.25, .75, 1);
+  }
+
+  8% {
+    transform: scale3d(.75, 1.25, 1);
+  }
+
+  10% {
+    transform: scale3d(1.15, .85, 1);
+  }
+
+  13% {
+    transform: scale3d(.95, 1.05, 1);
+  }
+
+  15% {
+    transform: scale3d(1.05, .95, 1);
+  }
+
+  20% {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.gamebook {
+  grid-area: tools;
+  justify-content: flex-end;
+}
+
+@media (max-width: 799.29px) and (orientation: portrait) {
+  .gamebook {
+    margin: 2rem var(---block-gap) 0 var(---block-gap);
+    justify-content: start;
+  }
+}
+
+.gamebook .comment {
+  border-radius: var(---ui-roundness, 7px);
+}
+
+:where(html.transp) .gamebook .comment {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.gamebook .comment {
+  background: var(--c-bg-box);
+  border: 1px solid var(--c-border);
+  min-height: 0;
+  font-size: 1.1em;
+  position: relative;
+}
+
+html:not([dir="rtl"]) .gamebook .comment:after {
+  right: 20%;
+}
+
+html[dir="rtl"] .gamebook .comment:after {
+  left: 20%;
+}
+
+:where(html.transp) .gamebook .comment:after {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.gamebook .comment:after {
+  content: "";
+  background: var(--c-bg-box);
+  border-inline-end: 1px solid var(--c-border);
+  border-bottom: 1.5px solid var(--c-border);
+  z-index: 1;
+  width: 15px;
+  height: 15px;
+  position: absolute;
+  bottom: -8px;
+  transform: skew(45deg) rotate(45deg);
+}
+
+:where(html.transp) .gamebook .comment:after {
+  clip-path: polygon(100% 0%, 100% 0%, 100% 100%, 0% 100%);
+  opacity: .8;
+}
+
+.gamebook .comment.hinted:after {
+  background: var(--c-primary);
+}
+
+.gamebook .comment .content {
+  z-index: 2;
+  min-height: 2.5em;
+  padding: 1em;
+  overflow-y: auto;
+}
+
+.gamebook .comment button {
+  text-align: start;
+}
+
+.gamebook .comment button.hint {
+  color: var(--c-primary);
+  padding: .8em 1em;
+  font-size: 1rem;
+}
+
+.gamebook .comment button div.hint {
+  background: var(--c-primary);
+  color: var(--c-over);
+  cursor: pointer;
+  z-index: 2;
+  border-radius: 0 0 1rem 1rem;
+  padding: .8em 1em;
+  font-size: .9em;
+}
+
+.gamebook .floor {
+  flex: 0 0 8rem;
+  margin-top: 1em;
+  display: flex;
+}
+
+.gamebook .mascot {
+  flex: 0 0 8rem;
+  margin-inline-start: 1em;
+}
+
+.gamebook .feedback {
+  text-align: center;
+  flex: 100%;
+  justify-content: center;
+  align-items: center;
+  height: 8rem;
+}
+
+.gamebook .feedback kbd {
+  margin-top: .5rem;
+  font-size: 1rem;
+}
+
+.gamebook .feedback.info {
+  font-size: 1.6em;
+}
+
+.gamebook .feedback.good.init {
+  visibility: hidden;
+}
+
+.gamebook .feedback.act {
+  color: var(--c-over);
+  cursor: pointer;
+  opacity: .85;
+  font-size: 2em;
+  transition: all .15s;
+}
+
+.gamebook .feedback.act:hover {
+  opacity: 1;
+}
+
+.gamebook .feedback.act.com span {
+  animation: 7s infinite rubber-band;
+}
+
+.gamebook .feedback.play {
+  text-align: left;
+  font-size: .8em;
+}
+
+.gamebook .feedback.play strong {
+  font-size: 1.5em;
+}
+
+.gamebook .feedback.play > div {
+  align-items: center;
+  margin: 0 10px;
+  display: flex;
+}
+
+.gamebook .feedback.play .no-square {
+  flex: 0 0 64px;
+  height: 64px;
+  margin-inline-end: 10px;
+}
+
+.gamebook .feedback .instruction > * {
+  display: block;
+}
+
+.is3d .gamebook .feedback.play div.no-square {
+  height: 82px;
+}
+
+.gamebook .feedback.play piece {
+  position: inherit;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.gamebook .feedback.bad {
+  background: #dc322f;
+}
+
+.gamebook .feedback.good {
+  color: #fff;
+  background: #639b24;
+}
+
+.gamebook .feedback.end {
+  flex-flow: row;
+  align-items: stretch;
+  font-size: .8em;
+}
+
+.gamebook .feedback.end button {
+  background: color-mix(in oklab, var(--c-primary) 80%, var(--c-bg));
+  color: var(--c-over);
+  text-align: center;
+  flex: 100%;
+  justify-content: center;
+  align-items: center;
+  padding: .5em;
+  font-size: 1.2em;
+  line-height: 1.2em;
+  transition: all .15s;
+}
+
+.gamebook .feedback.end button:not(:first-child) {
+  border-inline-start: 1px solid #ffffff4d;
+}
+
+.gamebook .feedback.end button:before {
+  margin: .5em 0;
+  font-size: 2.2em;
+}
+
+.gamebook .feedback.end button:hover {
+  background: var(--c-primary);
+}
+
+.gamebook-buttons {
+  justify-content: flex-end;
+}
+
+.gamebook-buttons .fbt {
+  margin-inline-start: .7em;
+  padding: .2em .5em;
+}

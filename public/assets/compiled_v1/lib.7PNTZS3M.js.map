@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../node_modules/.pnpm/@emoji-mart+data@1.2.1/node_modules/@emoji-mart/data/i18n/it.json"],
+  "sourcesContent": ["{\n  \"search\": \"Cerca\",\n  \"search_no_results_1\": \"Oh no!\",\n  \"search_no_results_2\": \"Impossibile trovare l'emoji\",\n  \"pick\": \"Scegli un'emoji\u2026\",\n  \"add_custom\": \"Aggiungi emoji personalizzata\",\n  \"categories\": {\n    \"activity\": \"Attivit\u00E0\",\n    \"custom\": \"Personalizzate\",\n    \"flags\": \"Bandiere\",\n    \"foods\": \"Cibi e bevande\",\n    \"frequent\": \"Usate di frequente\",\n    \"nature\": \"Animali e natura\",\n    \"objects\": \"Oggetti\",\n    \"people\": \"Faccine e persone\",\n    \"places\": \"Viaggi e luoghi\",\n    \"search\": \"Risultati della ricerca\",\n    \"symbols\": \"Simboli\"\n  },\n  \"skins\": {\n    \"choose\": \"Scegli tono della pelle predefinito\",\n    \"1\": \"Predefinito\",\n    \"2\": \"Chiaro\",\n    \"3\": \"Medio-chiaro\",\n    \"4\": \"Medio\",\n    \"5\": \"Medio-scuro\",\n    \"6\": \"Scuro\"\n  }\n}\n"],
+  "mappings": ";;;AACE,aAAU;AACV,0BAAuB;AACvB,0BAAuB;AACvB,WAAQ;AACR,iBAAc;AACd,iBAAc;AAAA,EACZ,UAAY;AAAA,EACZ,QAAU;AAAA,EACV,OAAS;AAAA,EACT,OAAS;AAAA,EACT,UAAY;AAAA,EACZ,QAAU;AAAA,EACV,SAAW;AAAA,EACX,QAAU;AAAA,EACV,QAAU;AAAA,EACV,QAAU;AAAA,EACV,SAAW;AACb;AACA,YAAS;AAAA,EACP,QAAU;AAAA,EACV,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AACP;AA3BF;AAAA,EACE;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EAaA;AASF;",
+  "names": []
+}

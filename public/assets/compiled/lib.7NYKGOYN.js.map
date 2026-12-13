@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../ui/lib/src/chat/standalone.ts"],
+  "sourcesContent": ["import { init, attributesModule, classModule } from 'snabbdom';\n\nimport { ChatCtrl } from './chatCtrl';\nimport type { ChatOpts } from './interfaces';\nimport { renderChat } from './renderChat';\n\n// standalone chat app, can be instanciated outside of a snabbdom context\nexport default function standaloneChat(data: Partial<ChatOpts>): ChatCtrl {\n  const opts = { el: document.querySelector('.mchat')!, ...data } as { el: HTMLElement } & ChatOpts;\n  const patch = init([classModule, attributesModule]);\n\n  const ctrl = new ChatCtrl(opts, redraw);\n\n  const blueprint = renderChat(ctrl);\n  opts.el.innerHTML = '';\n  let vnode = patch(opts.el, blueprint);\n\n  function redraw() {\n    vnode = patch(vnode, renderChat(ctrl));\n  }\n\n  return ctrl;\n}\n"],
+  "mappings": ";;;;;;;;;;;;;AAOe,SAAR,eAAgC,MAAmC;AACxE,QAAM,OAAO,EAAE,IAAI,SAAS,cAAc,QAAQ,GAAI,GAAG,KAAK;AAC9D,QAAM,QAAQ,KAAK,CAAC,aAAa,gBAAgB,CAAC;AAElD,QAAM,OAAO,IAAI,SAAS,MAAM,MAAM;AAEtC,QAAM,YAAY,WAAW,IAAI;AACjC,OAAK,GAAG,YAAY;AACpB,MAAI,QAAQ,MAAM,KAAK,IAAI,SAAS;AAEpC,WAAS,SAAS;AAChB,YAAQ,MAAM,OAAO,WAAW,IAAI,CAAC;AAAA,EACvC;AAEA,SAAO;AACT;",
+  "names": []
+}

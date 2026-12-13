@@ -1,0 +1,101 @@
+.racer-home__buttons {
+  flex-flow: wrap;
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+
+.racer-home .button {
+  flex-flow: column;
+  display: flex;
+}
+
+.racer-home {
+  background-image: url("../hashed/checkered-flag-grey.1dbeec84.svg");
+  background-position: center;
+  background-size: 200%;
+}
+
+.racer-home__buttons {
+  margin: 4em 0 3em;
+}
+
+.racer-home form {
+  width: 45%;
+}
+
+.racer-home .button {
+  opacity: .75;
+  white-space: normal;
+  align-items: center;
+  width: 100%;
+  padding: 4em 0;
+  font-size: 1.5em;
+  transition: all .15s;
+  overflow: hidden;
+}
+
+.racer-home .button .car {
+  margin-top: -.5em;
+  font-family: racer-car;
+  font-size: 9em;
+  font-weight: normal;
+  display: block;
+  position: relative;
+}
+
+.racer-home .button:hover {
+  opacity: 1;
+}
+
+.racer-home .button:hover .car {
+  transition: all .15s ease-out;
+  transform: translateX(.1em) scaleX(.95) skewX(6deg) rotate(-3deg);
+}
+
+.racer-home .button:hover .car:before {
+  content: "A";
+  position: absolute;
+}
+
+html:not([dir="rtl"]) .racer-home .button:hover .car:before {
+  left: -.9em;
+}
+
+html[dir="rtl"] .racer-home .button:hover .car:before {
+  right: -.9em;
+}
+
+.racer-home .button:hover .car:before {
+  font-size: .3em;
+  animation: .1s ease-in infinite boost;
+  bottom: .6em;
+}
+
+@keyframes boost {
+  from {
+    opacity: 1;
+    transform: translateX(0%);
+  }
+
+  to {
+    opacity: .6;
+    transform: translateX(-3px);
+  }
+}
+
+@media (max-width: 799.29px) {
+  .racer-home__buttons {
+    display: block;
+  }
+
+  .racer-home form {
+    width: 100%;
+    margin-bottom: 4em;
+  }
+}
+
+.racer-home__about {
+  text-align: center;
+  margin: 5em auto 0;
+}

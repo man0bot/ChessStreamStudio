@@ -1,0 +1,116 @@
+main.tv-single .tv-history h2 {
+  color: var(--c-font-page);
+  text-shadow: 0 1px 0 var(--c-font-shadow);
+  font-family: Roboto, sans-serif;
+  font-weight: 300;
+}
+
+.tv-channel > span {
+  flex-flow: row;
+  align-items: center;
+  display: flex;
+}
+
+.tv-channel {
+  padding-inline: 0 .8rem !important;
+  padding-top: .4rem !important;
+  padding-bottom: .4rem !important;
+}
+
+.tv-channel > span {
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.tv-channel > span:before {
+  color: color-mix(in oklab, var(--c-brag) 60%, var(--c-bg-page));
+  order: 2;
+  margin-inline-start: .8rem;
+  font-size: 2.5em;
+}
+
+.tv-channel > span > span {
+  text-align: end;
+}
+
+.tv-channel > span > span strong {
+  text-transform: uppercase;
+  display: block;
+}
+
+.tv-channel .champion {
+  white-space: nowrap;
+  font-size: .9em;
+  display: block;
+}
+
+.tv-channel.active > span:before {
+  color: var(--c-accent);
+}
+
+@media (max-width: 799.29px) {
+  .round__side {
+    overflow: hidden;
+  }
+
+  .subnav strong {
+    letter-spacing: -1px;
+  }
+}
+
+.game__meta {
+  margin-bottom: var(---block-gap);
+}
+
+body.no-rating rating {
+  display: none;
+}
+
+main.tv-single {
+  grid-template-areas: "app"
+                       "under"
+                       "side"
+                       "uchat";
+}
+
+@media (min-width: 799.3px), (orientation: landscape) {
+  main.tv-single {
+    grid-template: "app app"
+                   "side under" fit-content(0)
+                   ". ." fit-content(0)
+                   / auto 1fr;
+  }
+
+  main.tv-single__app {
+    justify-self: center;
+  }
+}
+
+@media (min-width: 1259.3px) {
+  main.tv-single {
+    grid-template-columns: minmax(var(---col3-uniboard-side-min, 250px), 350px) var(---col3-uniboard-width) minmax(240px, 400px);
+    grid-template-rows: fit-content(0);
+    grid-template-areas: "side app app"
+                         "side under .";
+  }
+
+  main.tv-single .crosstable__users {
+    flex: 7 auto;
+  }
+}
+
+main.tv-single .round__underboard {
+  overflow: hidden;
+}
+
+main.tv-single .tv-history h2 {
+  text-transform: uppercase;
+  margin: var(---block-gap) 0;
+  text-align: center;
+  flex: 0 0 100%;
+  font-size: 1.3em;
+}
+
+main.tv-single .tv-history .now-playing {
+  grid-template-columns: 50% 50%;
+}

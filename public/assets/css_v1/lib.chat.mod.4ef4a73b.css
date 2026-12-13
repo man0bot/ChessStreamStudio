@@ -1,0 +1,88 @@
+.mchat-mod .moderation .timeout button {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.mchat-mod .top {
+  background: var(--c-accent);
+  color: #fff;
+  flex-flow: wrap;
+  flex: none;
+  justify-content: space-between;
+  align-items: center;
+  padding: .4em 10px;
+  line-height: 1.4em;
+  display: flex;
+}
+
+.mchat-mod .top a {
+  color: #fff;
+}
+
+.mchat-mod .moderation {
+  background: var(--c-bg-box);
+  overflow: auto;
+}
+
+.mchat-mod .moderation .block {
+  padding: 0 10px 10px;
+}
+
+.mchat-mod .moderation .history td {
+  padding-inline: 0 .5rem;
+  padding-top: .3rem;
+  padding-bottom: .3rem;
+}
+
+.mchat-mod .moderation .history table {
+  width: 100%;
+}
+
+.mchat-mod .moderation .history .reason {
+  text-transform: capitalize;
+}
+
+.mchat-mod .moderation .history .mod, .mchat-mod .moderation .history time {
+  opacity: .8;
+}
+
+.mchat-mod .moderation .line-text {
+  padding-top: 10px;
+  font-style: italic;
+}
+
+.mchat-mod .moderation .infos > * {
+  margin-inline-end: 5px;
+  display: inline-block;
+}
+
+.mchat-mod .moderation .timeout button {
+  color: var(--c-accent);
+  margin-inline-start: -10px;
+  line-height: 1.5em;
+  transition: all .15s;
+  display: block;
+}
+
+.mchat-mod .moderation .timeout button:before {
+  opacity: 0;
+  transition: all .3s;
+}
+
+.mchat-mod .moderation .timeout button:hover {
+  margin-inline-start: 0;
+}
+
+.mchat-mod .moderation .timeout button:hover:before {
+  opacity: 1;
+  margin-inline-end: 2px;
+}
+
+.mchat-mod .moderation .shadowban {
+  margin-top: 10px;
+}
+
+.mchat-mod .moderation .shadowban form {
+  display: inline;
+}

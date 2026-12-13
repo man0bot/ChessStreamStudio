@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../ui/lib/src/game/perf.ts"],
+  "sourcesContent": ["// Ordered by scalachess variant ids\nexport const variants: VariantKey[] = [\n  'standard',\n  'chess960',\n  'fromPosition',\n  'kingOfTheHill',\n  'threeCheck',\n  'antichess',\n  'atomic',\n  'horde',\n  'racingKings',\n  'crazyhouse',\n];\n\nexport const perfIsVariant = (perf: Speed | VariantKey): perf is VariantKey =>\n  variants.includes(perf as VariantKey);\n\n// !! Must have i18n.variant loaded !!\nexport const perfName = (perf: Speed | VariantKey): string =>\n  perfIsVariant(perf) ? i18n.variant[perf] : i18n.site[perf];\n"],
+  "mappings": ";AACO,IAAM,WAAyB;AAAA,EACpC;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EACA;AACF;AAEO,IAAM,gBAAgB,CAAC,SAC5B,SAAS,SAAS,IAAkB;AAG/B,IAAM,WAAW,CAAC,SACvB,cAAc,IAAI,IAAI,KAAK,QAAQ,IAAI,IAAI,KAAK,KAAK,IAAI;",
+  "names": []
+}

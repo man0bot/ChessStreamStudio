@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../node_modules/.pnpm/@emoji-mart+data@1.2.1/node_modules/@emoji-mart/data/i18n/pt.json"],
+  "sourcesContent": ["{\n  \"search\": \"Procurar\",\n  \"search_no_results_1\": \"Oh n\u00E3o!\",\n  \"search_no_results_2\": \"Esse emoji n\u00E3o foi encontrado\",\n  \"pick\": \"Escolha um emoji...\",\n  \"add_custom\": \"Adicione um emoji customizado\",\n  \"categories\": {\n    \"activity\": \"Atividade\",\n    \"custom\": \"Customizado\",\n    \"flags\": \"Bandeiras\",\n    \"foods\": \"Comidas & Bebidas\",\n    \"frequent\": \"Usados recentemente\",\n    \"nature\": \"Animais & Natureza\",\n    \"objects\": \"Objetos\",\n    \"people\": \"Carinhas & Pessoas\",\n    \"places\": \"Viagens & Lugares\",\n    \"search\": \"Resultados encontrados\",\n    \"symbols\": \"S\u00EDmbolos\"\n  },\n  \"skins\": {\n    \"choose\": \"Escolha a cor de pele padr\u00E3o\",\n    \"1\": \"Padr\u00E3o\",\n    \"2\": \"Clara\",\n    \"3\": \"Morena-Clara\",\n    \"4\": \"Morena\",\n    \"5\": \"Morena-Escura\",\n    \"6\": \"Escura\"\n  }\n}\n"],
+  "mappings": ";;;AACE,aAAU;AACV,0BAAuB;AACvB,0BAAuB;AACvB,WAAQ;AACR,iBAAc;AACd,iBAAc;AAAA,EACZ,UAAY;AAAA,EACZ,QAAU;AAAA,EACV,OAAS;AAAA,EACT,OAAS;AAAA,EACT,UAAY;AAAA,EACZ,QAAU;AAAA,EACV,SAAW;AAAA,EACX,QAAU;AAAA,EACV,QAAU;AAAA,EACV,QAAU;AAAA,EACV,SAAW;AACb;AACA,YAAS;AAAA,EACP,QAAU;AAAA,EACV,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AACP;AA3BF;AAAA,EACE;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EAaA;AASF;",
+  "names": []
+}

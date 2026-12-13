@@ -1,0 +1,469 @@
+.mselect__list {
+  font-family: Noto Sans, sans-serif;
+}
+
+.relay-card__players {
+  font-family: Roboto, sans-serif;
+  font-weight: 300;
+}
+
+.mselect__label {
+  background: linear-gradient(to bottom, var(--c-metal-top), var(--c-metal-bottom));
+  text-shadow: .5px .5px 0 rgb(from var(--c-dimmer) r g b/calc(alpha * .8)) !important;
+}
+
+.mselect__label:hover:not(.disabled, :disabled, [disabled]) {
+  background: linear-gradient(to bottom, var(--c-metal-top-hover), var(--c-metal-bottom-hover));
+}
+
+.mselect__label {
+  box-shadow: inset 0 1px 3px -2px #737373, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 3)/.8), 0 1px 3px 0 #0000001a;
+}
+
+:where(html.light) .mselect__label {
+  box-shadow: inset 0 2px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #00000014;
+}
+
+.mselect__label {
+  border: 1px solid var(--c-border);
+}
+
+.mselect__label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #0000001f;
+}
+
+:where(html.light) .mselect__label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001a;
+}
+
+:where(html.transp) .mselect__label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #0000000f;
+}
+
+:where(html.light) :where(html.transp) .mselect__label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000000d;
+}
+
+:where(html.transp) .mselect__list {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.mselect__list {
+  box-shadow: 0 14px 28px #00000026, 0 10px 10px #0000001f;
+}
+
+.relay-card__errors {
+  white-space: nowrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.mselect__label:after {
+  vertical-align: middle;
+  text-transform: none;
+  speak: none;
+  content: attr(data-icon);
+  opacity: .9;
+  unicode-bidi: isolate;
+  font-family: lichess;
+  font-size: 1.2em;
+  font-style: normal;
+  font-weight: normal;
+}
+
+.relay-card__players {
+  flex-flow: wrap;
+  align-items: center;
+  display: flex;
+}
+
+.relay-card__info {
+  flex-flow: row;
+  align-items: center;
+  display: flex;
+}
+
+.relay-image--fallback, .relay-card__image:not(.relay-image--fallback):after, .calendar-mselect__selects {
+  flex-flow: wrap;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.relay-card__live {
+  flex-flow: wrap;
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+
+.calendar-mselect, .mselect__label {
+  flex-flow: row;
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+
+.relay-card__body, .mselect__list {
+  flex-flow: column;
+  display: flex;
+}
+
+.mselect__list, .mselect__label, .relay__announcement, .calendar-mselect, .relay-card {
+  border-radius: var(---ui-roundness, 7px);
+}
+
+.relay-card {
+  overflow: hidden;
+}
+
+.relay-card, .relay__announcement {
+  box-shadow: 0 2px 2px #00000014, 0 3px 1px -2px #0000002e, 0 1px 5px #0000001a;
+}
+
+.calendar-mselect {
+  border: 1px solid var(--c-border);
+}
+
+:where(html.transp) .relay__announcement {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+:where(html.transp) .relay-card {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.mselect {
+  white-space: nowrap;
+  position: relative;
+}
+
+.mselect:has( > .mselect__toggle--mask:checked) {
+  z-index: 111;
+}
+
+.mselect__toggle {
+  z-index: -1;
+  opacity: 0;
+  position: absolute;
+}
+
+:where(html.transp) .mselect__label {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.mselect__label {
+  padding-inline: 1rem .6rem;
+  cursor: pointer;
+  gap: 1ch;
+  padding-top: .3rem;
+  padding-bottom: .3rem;
+}
+
+.mselect__label:after {
+  content: "";
+  color: var(--c-primary);
+  margin-inline: .4em 0;
+  font-size: 70%;
+}
+
+.mselect__label:focus-visible {
+  outline: 2px solid var(--c-primary);
+}
+
+.mselect__toggle:focus-visible ~ .mselect__label {
+  outline: 2px solid var(--c-primary);
+}
+
+html:not([dir="rtl"]) .mselect__list {
+  left: 0;
+}
+
+html[dir="rtl"] .mselect__list {
+  right: 0;
+}
+
+.mselect__list {
+  z-index: 111;
+  background: var(--c-bg-popup);
+  transform-origin: top;
+  min-width: 100%;
+  max-height: 60vh;
+  transition: transform .15s;
+  position: absolute;
+  top: 0;
+  overflow-y: auto;
+  transform: scale(1, 0);
+}
+
+.mselect__toggle:checked ~ .mselect__list {
+  transform: scale(1);
+}
+
+@media (max-width: 800px) {
+  .mselect__toggle:checked ~ .mselect__list {
+    top: calc(50vh - var(---site-header-height));
+    position: fixed;
+    transform: translateY(-50%) scale(1);
+  }
+
+  dialog .mselect__toggle:checked ~ .mselect__list {
+    position: absolute;
+    top: 0;
+    transform: scale(1);
+  }
+}
+
+.mselect__toggle:checked ~ .mselect__list * {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .125s ease-in-out .125s;
+}
+
+.mselect__item {
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+  color: var(--c-primary);
+  border-left: 3px solid #0000;
+  padding: .3em 1em;
+  transition: background-color .15s, border-color .15s;
+  display: block;
+}
+
+.mselect__item.current {
+  background: var(--c-bg-zebra);
+  border-color: var(--c-primary);
+}
+
+.mselect__item:hover {
+  background: var(--c-primary);
+  color: var(--c-over);
+}
+
+.mselect__item:focus-visible {
+  outline: 2px solid var(--c-primary);
+  outline-offset: -2px;
+}
+
+.mselect__item:before {
+  margin-inline-end: .4em;
+}
+
+.calendar-mselect {
+  background: var(--c-bg-zebra);
+  padding: 1em 2em;
+  font-size: 1.5em;
+}
+
+:where(html.transp) .calendar-mselect {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.calendar-mselect--top {
+  margin-bottom: 2em;
+}
+
+.calendar-mselect--bottom {
+  margin-top: 2em;
+}
+
+.calendar-mselect__selects {
+  gap: 1em;
+}
+
+.calendar-mselect > a {
+  font-size: 2em;
+}
+
+.calendar-mselect > a.disabled {
+  opacity: .3;
+}
+
+.relay-cards {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1em;
+  margin-bottom: 1em;
+  display: grid;
+}
+
+.relay-cards--tier-best {
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+}
+
+@media (max-width: 499.29px) {
+  .relay-cards--tier-best {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+.relay-cards--tier-high {
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+.relay-card {
+  background: var(--c-bg-zebra);
+  color: var(--c-font);
+  text-align: left;
+  direction: ltr;
+  transition: box-shadow .15s;
+  position: relative;
+}
+
+.relay-card:hover {
+  box-shadow: 0 0 5px var(--c-link), 0 0 20px var(--c-link);
+}
+
+.relay-card--live {
+  outline: 3px solid rgb(from var(--c-bad) r g b/.5);
+}
+
+.relay-card--live:hover {
+  box-shadow: 0 0 5px var(--c-live), 0 0 20px var(--c-live);
+}
+
+.relay-card__image {
+  opacity: .7;
+  width: 100%;
+  height: auto;
+}
+
+.relay-card--live .relay-card__image {
+  opacity: .9;
+}
+
+.relay-card__image {
+  transition: opacity .15s;
+}
+
+.relay-card:hover .relay-card__image {
+  opacity: 1;
+}
+
+.relay-card__image:not(.relay-image--fallback) {
+  aspect-ratio: 2;
+  display: block;
+  position: relative;
+}
+
+.relay-card__image:not(.relay-image--fallback):after {
+  content: attr(alt);
+  background: var(--c-font-dimmer);
+  width: 100%;
+  height: 100%;
+  color: var(--c-font-dim);
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.relay-card__body {
+  padding: .6em 0 .6em 1em;
+}
+
+.relay-card__info {
+  color: var(--c-font-dim);
+  gap: 1ch;
+  margin-right: 1rem;
+}
+
+.relay-card__live {
+  color: var(--c-live);
+  flex: 1;
+  font-weight: bold;
+}
+
+.relay-card__finished {
+  color: var(--c-good);
+  font-weight: bold;
+}
+
+.relay-card__title {
+  -webkit-line-clamp: 2;
+  text-overflow: ellipsis;
+  color: var(--c-font-clearer);
+  -webkit-box-orient: vertical;
+  margin: .2em .3rem .3em 0;
+  font-size: 1.3em;
+  font-weight: normal;
+  display: -webkit-box;
+  overflow: hidden;
+}
+
+.relay-cards--tier-best .relay-card__title {
+  font-size: 1.4em;
+}
+
+.relay-card__players {
+  color: var(--c-font-dim);
+  height: 1.2em;
+  overflow: hidden;
+}
+
+.relay-card__players span:not(:first-child):before {
+  content: ", ";
+}
+
+.relay-card__errors {
+  color: var(--c-bad);
+  font-family: monospace;
+}
+
+.relay-image--fallback {
+  aspect-ratio: 2;
+  background: linear-gradient(to bottom, rgb(from var(--c-primary) r g b/.7), rgb(from var(--c-brag) r g b/.7));
+  width: 100%;
+  color: var(--c-font);
+  text-shadow: 0 0 40px #fff;
+  background-repeat: no-repeat;
+  font-size: 3em;
+  box-shadow: inset 0 0 40px #0000004d;
+}
+
+.relay__announcement {
+  border: 1px solid var(--c-brag);
+  background-color: var(--c-bg-zebra);
+  margin: -2em 0 2em;
+  padding: 1em 3em;
+}
+
+.relay-calendar .page-menu__content {
+  overflow: visible;
+}
+
+.relay-calendar .relay-card--tier-3 .relay-card__title {
+  color: var(--c-font-clear);
+  font-size: 1.2em;
+}
+
+@media (min-width: 499.3px) {
+  .relay-calendar .relay-card {
+    grid-area: span 2 / span 1;
+  }
+
+  .relay-calendar .relay-card--tier-3 {
+    grid-row: span 1;
+  }
+
+  .relay-calendar .relay-card--tier-5 {
+    flex-flow: column;
+    grid-area: span 4 / span 2;
+    display: flex;
+  }
+
+  .relay-calendar .relay-card--tier-5 .relay-card__body {
+    flex-flow: column;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    gap: 1em;
+    display: flex;
+  }
+}

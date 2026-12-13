@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../ui/fide/src/fidePlayerForm.ts"],
+  "sourcesContent": ["import { wireCropDialog } from 'bits/crop';\n\nexport function initModule(): void {\n  $('.fide-player__photo-edit').each(function (this: HTMLElement) {\n    const form = this;\n    wireCropDialog({\n      aspectRatio: 1,\n      post: { url: $(form).data('post-url')!, field: 'photo' },\n      selectClicks: $('.select-image'),\n    });\n  });\n}\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;AAEO,SAAS,aAAmB;AACjC,IAAE,0BAA0B,EAAE,KAAK,WAA6B;AAC9D,UAAM,OAAO;AACb,mBAAe;AAAA,MACb,aAAa;AAAA,MACb,MAAM,EAAE,KAAK,EAAE,IAAI,EAAE,KAAK,UAAU,GAAI,OAAO,QAAQ;AAAA,MACvD,cAAc,EAAE,eAAe;AAAA,IACjC,CAAC;AAAA,EACH,CAAC;AACH;",
+  "names": []
+}

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../ui/lib/src/game/router.ts"],
+  "sourcesContent": ["import type { GameData } from './interfaces';\n\nexport function game(data: GameData | string, color?: Color, embed?: boolean): string {\n  const id = typeof data === 'string' ? data : data.game.id;\n  return (embed ? '/embed/' : '/game/') + id + (color ? '/' + color : '');\n}\n"],
+  "mappings": ";AAEO,SAAS,KAAK,MAAyB,OAAe,OAAyB;AACpF,QAAM,KAAK,OAAO,SAAS,WAAW,OAAO,KAAK,KAAK;AACvD,UAAQ,QAAQ,YAAY,YAAY,MAAM,QAAQ,MAAM,QAAQ;AACtE;",
+  "names": []
+}

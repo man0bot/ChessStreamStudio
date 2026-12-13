@@ -1,0 +1,24 @@
+.crop-viewer > .dialog-actions {
+  flex-flow: wrap;
+  justify-content: space-around;
+  align-items: center;
+  display: flex;
+}
+
+.crop-viewer {
+  flex-flow: column;
+  row-gap: 2em;
+  display: flex;
+}
+
+.crop-viewer .spinner {
+  margin: auto;
+}
+
+.crop-viewer > .dialog-actions > .submit {
+  padding: 1em 2em;
+}
+
+.crop-viewer > .dialog-actions > .cancel {
+  color: var(--c-bad);
+}

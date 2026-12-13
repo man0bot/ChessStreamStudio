@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../ui/lib/src/data.ts"],
+  "sourcesContent": ["/* kind like $.data, except simpler */\n\nconst makeKey = (key: string) => `lichess-${key}`;\n\n// should be\n// export const get = <A>(owner: Element, key: string): A | undefined => (owner as any)[makeKey(key)];\nexport const get = (owner: Element, key: string): any => (owner as any)[makeKey(key)];\n\nexport const set = (owner: Element, key: string, value: any): void => ((owner as any)[makeKey(key)] = value);\n"],
+  "mappings": ";AAEA,IAAM,UAAU,CAAC,QAAgB,WAAW,GAAG;AAIxC,IAAM,MAAM,CAAC,OAAgB,QAAsB,MAAc,QAAQ,GAAG,CAAC;AAE7E,IAAM,MAAM,CAAC,OAAgB,KAAa,UAAuB,MAAc,QAAQ,GAAG,CAAC,IAAI;",
+  "names": []
+}

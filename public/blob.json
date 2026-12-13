@@ -1,0 +1,110 @@
+{
+  "data": {
+    "game": {
+      "id": "studio-test",
+      "variant": {
+        "key": "standard",
+        "name": "Standard",
+        "short": "Std"
+      },
+      "speed": "blitz",
+      "perf": "blitz",
+      "rated": false,
+      "source": "lobby",
+      "createdAt": 1796750451129,
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "turns": 0,
+      "status": {
+        "id": 20,
+        "name": "started"
+      },
+      "player": "white"
+    },
+    "player": {
+      "color": "white",
+      "rating": 2172,
+      "id": "leelajester",
+      "user": {
+        "id": "leelajester",
+        "username": "LeelaJester",
+        "title": "BOT",
+        "online": true,
+        "perfs": {}
+      },
+      "version": 0
+    },
+    "opponent": {
+      "color": "black",
+      "rating": 2111,
+      "id": "peedie12",
+      "user": {
+        "id": "peedie12",
+        "username": "peedie12",
+        "online": true,
+        "perfs": {}
+      },
+      "version": 0
+    },
+    "userId": "leelajester",
+    "url": null,
+    "pref": {
+      "animationDuration": 100,
+      "coords": 1,
+      "resizeHandle": 2,
+      "replay": 2,
+      "autoQueen": 2,
+      "clockTenths": 1,
+      "moveEvent": 2,
+      "clockBar": true,
+      "clockSound": true,
+      "confirmResign": true,
+      "rookCastle": true,
+      "highlight": true,
+      "destination": true,
+      "enablePremove": true,
+      "showCaptured": true
+    },
+    "clock": {
+      "running": false,
+      "initial": 2700,
+      "increment": 15,
+      "white": 2700,
+      "black": 2700,
+      "emerg": 15,
+      "moretime": 15
+    },
+    "takebackable": true,
+    "moretimeable": true,
+    "possibleMoves": "b1a3c3 g1f3h3 a2a3a4 b2b3b4 c2c3c4 d2d3d4 e2e3e4 f2f3f4 g2g3g4 h2h3h4",
+    "expiration": {
+      "idleMillis": 0,
+      "millisToMove": 25000
+    },
+    "steps": [
+      {
+        "ply": 0,
+        "uci": null,
+        "san": null,
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      }
+    ]
+  },
+  "userId": "leelajester",
+  "chat": {
+    "data": {
+      "id": "studio-test",
+      "name": "Chat room",
+      "lines": [],
+      "resourceType": "player",
+      "resourceId": "studio-test",
+      "userId": "leelajester",
+      "opponentId": "peedie12",
+      "restricted": true
+    },
+    "writeable": true,
+    "public": false,
+    "permissions": {
+      "local": false
+    }
+  }
+}

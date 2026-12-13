@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../node_modules/.pnpm/@emoji-mart+data@1.2.1/node_modules/@emoji-mart/data/i18n/de.json"],
+  "sourcesContent": ["{\n  \"search\": \"Suchen\",\n  \"search_no_results_1\": \"Oh nein!\",\n  \"search_no_results_2\": \"Das Emoji konnte nicht gefunden werden\",\n  \"pick\": \"W\u00E4hle ein Emoji\u2026\",\n  \"add_custom\": \"F\u00FCge ein benutzerdefiniertes Emoji hinzu\",\n  \"categories\": {\n    \"activity\": \"Aktivit\u00E4t\",\n    \"custom\": \"Benutzerdefiniert\",\n    \"flags\": \"Flaggen\",\n    \"foods\": \"Essen & Trinken\",\n    \"frequent\": \"Oft genutzt\",\n    \"nature\": \"Tiere & Natur\",\n    \"objects\": \"Objekte\",\n    \"people\": \"Smileys & Personen\",\n    \"places\": \"Reisen & Orte\",\n    \"search\": \"Suchergebnisse\",\n    \"symbols\": \"Symbole\"\n  },\n  \"skins\": {\n    \"choose\": \"W\u00E4hle eine Standard-Hautfarbe\",\n    \"1\": \"Standard\",\n    \"2\": \"Hell\",\n    \"3\": \"Mittelhell\",\n    \"4\": \"Mittel\",\n    \"5\": \"Mitteldunkel\",\n    \"6\": \"Dunkel\"\n  }\n}\n"],
+  "mappings": ";;;AACE,aAAU;AACV,0BAAuB;AACvB,0BAAuB;AACvB,WAAQ;AACR,iBAAc;AACd,iBAAc;AAAA,EACZ,UAAY;AAAA,EACZ,QAAU;AAAA,EACV,OAAS;AAAA,EACT,OAAS;AAAA,EACT,UAAY;AAAA,EACZ,QAAU;AAAA,EACV,SAAW;AAAA,EACX,QAAU;AAAA,EACV,QAAU;AAAA,EACV,QAAU;AAAA,EACV,SAAW;AACb;AACA,YAAS;AAAA,EACP,QAAU;AAAA,EACV,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AACP;AA3BF;AAAA,EACE;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EAaA;AASF;",
+  "names": []
+}

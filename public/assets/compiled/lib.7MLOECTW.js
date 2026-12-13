@@ -1,0 +1,50 @@
+import "./lib.KO2KTNGK.js";
+
+// ../../node_modules/.pnpm/@emoji-mart+data@1.2.1/node_modules/@emoji-mart/data/i18n/hi.json
+var search = "\u0916\u094B\u091C";
+var search_no_results_1 = "\u0927\u0924\u094D\u0924\u0947\u0930\u0947 \u0915\u0940!";
+var search_no_results_2 = "\u0935\u0939 \u092D\u093E\u0935 \u091A\u093F\u0924\u094D\u0930 \u0928\u0939\u0940\u0902 \u092E\u093F\u0932\u093E";
+var pick = "\u0915\u094B\u0908 \u092D\u093E\u0935 \u091A\u093F\u0924\u094D\u0930 \u091A\u0941\u0928\u0947\u0902...";
+var add_custom = "\u0930\u0940\u0924\u093F \u092D\u093E\u0935 \u091A\u093F\u0924\u094D\u0930 \u091C\u094B\u0921\u093C\u0947\u0902";
+var categories = {
+  activity: "\u0917\u0924\u093F\u0935\u093F\u0927\u093F",
+  custom: "\u0930\u0940\u0924\u093F",
+  flags: "\u091D\u0902\u0921\u0947",
+  foods: "\u092D\u094B\u091C\u0928 \u092A\u0947\u092F",
+  frequent: "\u092C\u0939\u0941\u0927\u093E \u092A\u094D\u0930\u092F\u0941\u0915\u094D\u0924",
+  nature: "\u092A\u0936\u0941 \u0914\u0930 \u092A\u094D\u0930\u0915\u0943\u0924\u093F",
+  objects: "\u0935\u0938\u094D\u0924\u0941\u0913\u0902",
+  people: "\u092E\u0941\u0938\u094D\u0915\u0941\u0930\u093E\u0939\u091F \u0914\u0930 \u0932\u094B\u0917",
+  places: "\u092F\u093E\u0924\u094D\u0930\u093E \u0914\u0930 \u0938\u094D\u0925\u093E\u0928",
+  search: "\u0916\u094B\u091C \u0915\u0947 \u092A\u0930\u093F\u0923\u093E\u092E",
+  symbols: "\u092A\u094D\u0930\u0924\u0940\u0915"
+};
+var skins = {
+  choose: "\u0936\u0941\u0930\u0941\u0906\u0924\u0940 \u0930\u0942\u092A \u091A\u0941\u0928\u0947\u0902",
+  "1": "\u0936\u0941\u0930\u0941\u0906\u0924\u0940",
+  "2": "\u0939\u0932\u094D\u0915\u093E",
+  "3": "\u092E\u0927\u094D\u092F\u092E-\u0939\u0932\u094D\u0915\u093E",
+  "4": "\u092E\u0927\u094D\u092F\u092E",
+  "5": "\u092E\u0927\u094D\u092F\u092E-\u0917\u0939\u0930\u093E",
+  "6": "\u0917\u0939\u0930\u093E"
+};
+var hi_default = {
+  search,
+  search_no_results_1,
+  search_no_results_2,
+  pick,
+  add_custom,
+  categories,
+  skins
+};
+export {
+  add_custom,
+  categories,
+  hi_default as default,
+  pick,
+  search,
+  search_no_results_1,
+  search_no_results_2,
+  skins
+};
+//# sourceMappingURL=lib.7MLOECTW.js.map

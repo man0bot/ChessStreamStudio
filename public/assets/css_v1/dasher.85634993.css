@@ -1,0 +1,1061 @@
+#dasher_app .status .ping, #dasher_app .status .server {
+  font-family: Roboto, sans-serif;
+  font-weight: 300;
+}
+
+:where(html.light) .cmn-toggle input:disabled + label:before {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.cmn-toggle :where(html.light) input:disabled + label:before {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+:where(html.light) .cmn-toggle input:disabled + label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.cmn-toggle :where(html.light) input:disabled + label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8);
+}
+
+.cmn-toggle input:disabled + label:before, .cmn-toggle input:disabled + label:after {
+  background-image: linear-gradient(to bottom, var(--c-metal-top), var(--c-metal-bottom));
+}
+
+.cmn-toggle label:after {
+  box-shadow: inset 0 1px 3px -2px #737373, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 3)/.8), 0 1px 3px 0 #0003;
+}
+
+:where(html.light) .cmn-toggle label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+.cmn-toggle :where(html.light) label:after {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+.cmn-toggle label:after {
+  background: linear-gradient(to bottom, var(--c-metal-top), var(--c-metal-bottom));
+  text-shadow: .5px .5px 0 rgb(from var(--c-dimmer) r g b/calc(alpha * .8)) !important;
+}
+
+.cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #0000003d;
+}
+
+:where(html.light) .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+.cmn-toggle :where(html.light) label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+.cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  background: linear-gradient(to bottom, var(--c-metal-top-hover), var(--c-metal-bottom-hover));
+}
+
+:where(html.transp) .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+.cmn-toggle :where(html.transp) label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+:where(html.light) :where(html.transp) .cmn-toggle label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+.cmn-toggle :where(html.light) :where(html.transp) label:hover:not(.disabled, :disabled, [disabled]):after {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+#dasher_app .links a, #dasher_app .links button, #dasher_app .subs .sub {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.cmn-toggle label:before {
+  vertical-align: middle;
+  text-transform: none;
+  speak: none;
+  content: attr(data-icon);
+  opacity: .9;
+  unicode-bidi: isolate;
+  font-family: lichess;
+  font-size: 1.2em;
+  font-style: normal;
+  font-weight: normal;
+}
+
+.cmn-toggle input {
+  touch-action: manipulation;
+  position: absolute;
+  inset-inline-start: -99999px;
+}
+
+#dasher_app .piece .list, #dasher_app .board .list {
+  flex-flow: wrap;
+  display: flex;
+}
+
+#dasher_app .board .list button {
+  flex-flow: wrap;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+#dasher_app .theme .image .bg-opacity .slider-label, #dasher_app .theme .ui-roundness .slider-label, #dasher_app .theme .bg-opacity .slider-label {
+  flex-flow: wrap;
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+
+#dasher_app .theme #dasher-theme-gallery, .cmn-toggle label:before, .cmn-toggle label {
+  border-radius: var(---ui-roundness, 7px);
+}
+
+#dasher_app {
+  border-radius: var(---ui-roundness, 7px) 0 0 var(---ui-roundness, 7px);
+}
+
+:where(html.transp) #dasher_app:before {
+  border-radius: var(---ui-roundness, 7px) 0 0 var(---ui-roundness, 7px);
+}
+
+#dasher_app .links {
+  border-radius: var(---ui-roundness, 7px) 0 0 0;
+}
+
+#dasher_app .button.more, #dasher_app .langs .help:hover {
+  border-radius: 0 0 0 var(---ui-roundness, 7px);
+}
+
+.cmn-toggle-wrap {
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  align-items: center;
+  gap: .8ch;
+  display: inline-flex;
+}
+
+.cmn-toggle label {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+  border: 1px solid var(--c-border);
+  background-clip: padding-box;
+  background-color: var(--c-font-dimmer);
+  outline: none;
+  width: 40px;
+  height: 24px;
+  padding: 1px;
+  transition: background .15s, box-shadow .15s;
+  display: block;
+  position: relative;
+}
+
+.cmn-toggle label:before, .cmn-toggle label:after {
+  content: "";
+  width: 23px;
+  height: 23px;
+  display: block;
+  position: absolute;
+  bottom: 0;
+}
+
+html:not([dir="rtl"]) .cmn-toggle label:before, html:not([dir="rtl"]) .cmn-toggle label:after {
+  left: 0;
+}
+
+html[dir="rtl"] .cmn-toggle label:before, html[dir="rtl"] .cmn-toggle label:after {
+  right: 0;
+}
+
+.cmn-toggle label:before {
+  z-index: 1;
+  text-align: center;
+  content: "";
+  color: var(--c-font-dimmer);
+  font-size: 1em;
+  line-height: 23px;
+  transition: margin .15s, color .15s;
+}
+
+.cmn-toggle label:after {
+  border-radius: calc(var(---ui-roundness, 7px) - 1px);
+  transition: margin .15s, box-shadow .15s;
+}
+
+:where(html.transp) .cmn-toggle label:after {
+  background: linear-gradient(to bottom, hsl(var(---site-hue), 7%, 22%), hsl(var(---site-hue), 5%, 19%) 100%);
+}
+
+:where(html.transp.light) .cmn-toggle label:after {
+  background: linear-gradient(to bottom, hsl(var(---site-hue), 7%, 88%), hsl(var(---site-hue), 5%, 91%) 100%);
+}
+
+:where(html.transp) .cmn-toggle label:hover:after {
+  background: linear-gradient(to bottom, hsl(var(---site-hue), 7%, 26%), hsl(var(---site-hue), 5%, 23%) 100%);
+}
+
+:where(html.transp.light) .cmn-toggle label:hover:after {
+  background: linear-gradient(to bottom, hsl(var(---site-hue), 7%, 90%), hsl(var(---site-hue), 5%, 93%) 100%);
+}
+
+.cmn-toggle input:checked + label {
+  background-color: var(--c-good);
+}
+
+.cmn-toggle input:checked + label:before, .cmn-toggle input:checked + label:after {
+  margin-inline-start: 16px;
+}
+
+.cmn-toggle input:checked + label:before {
+  content: "";
+  color: var(--c-good);
+}
+
+.cmn-toggle input:disabled + label {
+  opacity: .6;
+  cursor: not-allowed !important;
+}
+
+.cmn-toggle input:disabled + label:before, .cmn-toggle input:disabled + label:after {
+  box-shadow: none;
+}
+
+.cmn-toggle input:focus-visible:not(:disabled) + label {
+  box-shadow: 0 0 12px var(--c-font-dimmer);
+  border-color: var(--c-primary);
+}
+
+input.range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: none;
+  border: 0;
+}
+
+input.range:focus {
+  outline: none;
+}
+
+input.range::-webkit-slider-runnable-track {
+  border-radius: var(---ui-roundness, 7px);
+  cursor: pointer;
+  background: var(--c-shade);
+  width: 100%;
+  height: 1em;
+}
+
+input.range::-webkit-slider-thumb {
+  border-radius: var(---ui-roundness, 7px);
+  border: 1px solid var(--c-font-dimmer);
+  background: var(--c-bg-box);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.5em;
+  height: 1em;
+}
+
+input.range::-moz-range-track {
+  border-radius: var(---ui-roundness, 7px);
+  cursor: pointer;
+  background: var(--c-shade);
+  width: 100%;
+  height: 1em;
+}
+
+input.range::-moz-range-thumb {
+  border-radius: var(---ui-roundness, 7px);
+  border: 1px solid var(--c-font-dimmer);
+  background: var(--c-bg-box);
+  cursor: pointer;
+  width: 1.5em;
+  height: 1em;
+}
+
+input.range::-ms-track {
+  border-radius: var(---ui-roundness, 7px);
+  cursor: pointer;
+  background: var(--c-shade);
+  width: 100%;
+  height: 1em;
+}
+
+input.range::-ms-fill-lower {
+  background: #bfbfbfc7;
+}
+
+input.range::-ms-fill-upper {
+  background: #d6d6d6c7;
+}
+
+input.range::-ms-thumb {
+  border-radius: var(---ui-roundness, 7px);
+  border: 1px solid var(--c-font-dimmer);
+  background: var(--c-bg-box);
+  cursor: pointer;
+  color: #0000;
+  border-color: #0000;
+  width: 1.5em;
+  height: 1em;
+}
+
+input.range:-moz-focusring::-moz-range-thumb {
+  outline: 2px solid var(--c-primary);
+}
+
+input.range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--c-primary);
+}
+
+#dasher_app .theme label {
+  padding-inline: 14px;
+  color: var(--c-font-dim);
+  padding-top: 6px;
+  display: block;
+}
+
+#dasher_app .theme .ui-roundness .slider-label, #dasher_app .theme .bg-opacity .slider-label {
+  color: var(--c-font-dim);
+  border-top: 1px solid var(--c-border);
+  padding: 6px 14px;
+}
+
+#dasher_app .theme .ui-roundness .slider-label label, #dasher_app .theme .bg-opacity .slider-label label {
+  padding: 0;
+}
+
+#dasher_app .theme .ui-roundness .slider-label span, #dasher_app .theme .bg-opacity .slider-label span {
+  font-family: monospace;
+  font-size: .9rem;
+}
+
+#dasher_app .theme .bg-opacity .slider-label {
+  border-top: none;
+}
+
+#dasher_app .theme .range {
+  width: 100%;
+  padding: 0 14px;
+  font-size: 1.5em;
+}
+
+#dasher_app .theme .image {
+  padding: 12px;
+}
+
+#dasher_app .theme .image label, #dasher_app .theme .image span {
+  padding: 0 5px 5px;
+  font-size: .9em;
+  display: block;
+}
+
+#dasher_app .theme .image .bg-opacity {
+  margin-top: 8px;
+}
+
+#dasher_app .theme .image .bg-opacity input {
+  padding: 0;
+}
+
+#dasher_app .theme input:not([type="range"]) {
+  width: 100%;
+  padding: 5px;
+}
+
+#dasher_app .theme .cmn-toggle-wrap {
+  flex-flow: row-reverse;
+  justify-content: space-between;
+  width: 100%;
+  display: inline-flex;
+}
+
+html:not([dir="rtl"]) #dasher_app .theme #dasher-theme-gallery {
+  right: 0;
+}
+
+html[dir="rtl"] #dasher_app .theme #dasher-theme-gallery {
+  left: 0;
+}
+
+:where(html.transp) #dasher_app .theme #dasher-theme-gallery {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+#dasher_app .theme #dasher-theme-gallery {
+  background-color: var(--c-bg-header-dropdown);
+  border-top-right-radius: 0;
+  position: absolute;
+  top: 100%;
+  overflow: hidden;
+}
+
+#dasher_app .theme #dasher-theme-gallery #dasher-theme-images-viewport {
+  max-height: 30vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#dasher_app .theme #dasher-theme-gallery #dasher-theme-images-grid {
+  grid-template-columns: repeat(2, 1fr);
+  display: grid;
+}
+
+@media (min-width: 649.3px) {
+  #dasher_app .theme #dasher-theme-gallery #dasher-theme-images-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+#dasher_app .theme #dasher-theme-gallery #dasher-theme-images-grid {
+  background-attachment: scroll;
+}
+
+#dasher_app .theme #dasher-theme-gallery #dasher-theme-images-grid div {
+  cursor: pointer;
+  background-color: #0000;
+  width: 160px;
+  height: 90px;
+  margin: 1px;
+}
+
+#dasher_app .theme #dasher-theme-gallery #dasher-theme-images-grid div:hover {
+  background-color: #ffffff16;
+}
+
+#dasher_app .theme #dasher-theme-gallery #dasher-theme-images-grid div.selected {
+  outline: 1px solid #afa;
+}
+
+#dasher_app .board .list {
+  margin: 5px 0;
+}
+
+#dasher_app .board .list button {
+  flex: 0 0 33.33%;
+  height: 40px;
+}
+
+#dasher_app .board .list button .preview {
+  border: 1px solid var(--c-border);
+  width: 64px;
+  height: 32px;
+  transition: transform .2s;
+  display: block;
+}
+
+#dasher_app .board .list button .preview > span {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+body:not(.simple-board) #dasher_app .board .list button .preview > span {
+  filter: brightness(calc(var(---board-brightness) / 100)) brightness(var(--preview-hover-brightness, 1)) contrast(calc(var(---board-contrast) / 100)) hue-rotate(calc(var(---board-hue) * 3.6deg));
+}
+
+html.transp #dasher_app .board .list button .preview > span {
+  opacity: calc(var(---board-opacity) / 100);
+}
+
+#dasher_app .board .list button:hover .preview {
+  transform: scale(1.05);
+}
+
+#dasher_app .board .list button.active {
+  background-color: var(--c-good);
+}
+
+#dasher_app .board .reset {
+  padding: .5rem 1rem;
+}
+
+#dasher_app .board .reset:hover {
+  color: var(--c-primary);
+}
+
+#dasher_app .board .selector {
+  justify-content: stretch;
+  display: flex;
+}
+
+#dasher_app .board .zoom, #dasher_app .board .board-brightness, #dasher_app .board .board-contrast, #dasher_app .board .board-opacity, #dasher_app .board .board-hue {
+  grid-template-columns: 45% 55%;
+  align-items: center;
+  padding: .5rem 1rem;
+  display: grid;
+}
+
+#dasher_app .board .zoom label, #dasher_app .board .board-brightness label, #dasher_app .board .board-contrast label, #dasher_app .board .board-opacity label, #dasher_app .board .board-hue label {
+  white-space: nowrap;
+}
+
+#dasher_app .board .zoom {
+  display: none;
+}
+
+@media (min-width: 799.3px) {
+  #dasher_app .board .zoom {
+    display: grid;
+  }
+}
+
+#dasher_app .board .range {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: 1.5em;
+}
+
+#dasher_app .board.d2 .blue {
+  background-image: url("../hashed/blue.thumbnail.ef3fdd46.png");
+}
+
+#dasher_app .board.d2 .blue2 {
+  background-image: url("../hashed/blue2.thumbnail.b96077d6.jpg");
+}
+
+#dasher_app .board.d2 .blue3 {
+  background-image: url("../hashed/blue3.thumbnail.a5807814.jpg");
+}
+
+#dasher_app .board.d2 .blue-marble {
+  background-image: url("../hashed/blue-marble.thumbnail.3fa46c6e.jpg");
+}
+
+#dasher_app .board.d2 .canvas {
+  background-image: url("../hashed/canvas2.thumbnail.35ff4d04.jpg");
+}
+
+#dasher_app .board.d2 .wood {
+  background-image: url("../hashed/wood.thumbnail.6c2e85a3.jpg");
+}
+
+#dasher_app .board.d2 .wood2 {
+  background-image: url("../hashed/wood2.thumbnail.5fdc4e3c.jpg");
+}
+
+#dasher_app .board.d2 .wood3 {
+  background-image: url("../hashed/wood3.thumbnail.aa272523.jpg");
+}
+
+#dasher_app .board.d2 .wood4 {
+  background-image: url("../hashed/wood4.thumbnail.7e427c66.jpg");
+}
+
+#dasher_app .board.d2 .maple {
+  background-image: url("../hashed/maple.thumbnail.d45e2ab1.jpg");
+}
+
+#dasher_app .board.d2 .maple2 {
+  background-image: url("../hashed/maple2.thumbnail.48ae606a.jpg");
+}
+
+#dasher_app .board.d2 .leather {
+  background-image: url("../hashed/leather.thumbnail.3be9c775.jpg");
+}
+
+#dasher_app .board.d2 .green {
+  background-image: url("../hashed/green.thumbnail.a8554e7d.png");
+}
+
+#dasher_app .board.d2 .brown {
+  background-image: url("../hashed/brown.thumbnail.b13b7c6d.png");
+}
+
+#dasher_app .board.d2 .pink {
+  background-image: url("../hashed/pink-pyramid.thumbnail.03e1c619.png");
+}
+
+#dasher_app .board.d2 .marble {
+  background-image: url("../hashed/marble.thumbnail.6489018c.jpg");
+}
+
+#dasher_app .board.d2 .green-plastic {
+  background-image: url("../hashed/green-plastic.thumbnail.98fe867d.png");
+}
+
+#dasher_app .board.d2 .grey {
+  background-image: url("../hashed/grey.thumbnail.1ab23371.jpg");
+}
+
+#dasher_app .board.d2 .metal {
+  background-image: url("../hashed/metal.thumbnail.71e7890d.jpg");
+}
+
+#dasher_app .board.d2 .olive {
+  background-image: url("../hashed/olive.thumbnail.f8d10f69.jpg");
+}
+
+#dasher_app .board.d2 .newspaper {
+  background-image: url("../hashed/newspaper.08a7258b.svg");
+  background-size: 256px;
+}
+
+#dasher_app .board.d2 .purple {
+  background-image: url("../hashed/purple.thumbnail.006b1711.png");
+}
+
+#dasher_app .board.d2 .purple-diag {
+  background-image: url("../hashed/purple-diag.thumbnail.6e242b53.png");
+}
+
+#dasher_app .board.d2 .ic {
+  background-image: url("../hashed/ic.thumbnail.28ba62ed.png");
+}
+
+#dasher_app .board.d2 .horsey {
+  background-image: url("../hashed/horsey.thumbnail.74ca5e06.jpg");
+}
+
+#dasher_app .board.d2 .wood-worn {
+  background-image: url("../images/board/wood-worn.thumbnail.webp");
+}
+
+#dasher_app .board.d2 .putt-putt {
+  background-image: url("../images/board/putt-putt.thumbnail.webp");
+}
+
+#dasher_app .board.d2 .cocoa {
+  background-image: url("../images/board/cocoa.thumbnail.webp");
+}
+
+#dasher_app .board.d2 .parchment {
+  background-image: url("../images/board/parchment.thumbnail.webp");
+}
+
+#dasher_app .board.d3 .Black-White-Aluminium {
+  background-image: url("../hashed/Black-White-Aluminium.thumbnail.7d693aaf.webp");
+}
+
+#dasher_app .board.d3 .Brushed-Aluminium {
+  background-image: url("../hashed/Brushed-Aluminium.thumbnail.7e4c0415.webp");
+}
+
+#dasher_app .board.d3 .China-Blue {
+  background-image: url("../hashed/China-Blue.thumbnail.5eac3751.webp");
+}
+
+#dasher_app .board.d3 .China-Green {
+  background-image: url("../hashed/China-Green.thumbnail.97136e49.webp");
+}
+
+#dasher_app .board.d3 .China-Grey {
+  background-image: url("../hashed/China-Grey.thumbnail.5133a3a0.webp");
+}
+
+#dasher_app .board.d3 .China-Scarlet {
+  background-image: url("../hashed/China-Scarlet.thumbnail.33a4ad94.webp");
+}
+
+#dasher_app .board.d3 .China-Yellow {
+  background-image: url("../hashed/China-Yellow.thumbnail.8cb48128.webp");
+}
+
+#dasher_app .board.d3 .Classic-Blue {
+  background-image: url("../hashed/Classic-Blue.thumbnail.8f542fd5.webp");
+}
+
+#dasher_app .board.d3 .Gold-Silver {
+  background-image: url("../hashed/Gold-Silver.thumbnail.9551fde4.webp");
+}
+
+#dasher_app .board.d3 .Green-Glass {
+  background-image: url("../hashed/Green-Glass.thumbnail.21e14a01.webp");
+}
+
+#dasher_app .board.d3 .Light-Wood {
+  background-image: url("../hashed/Light-Wood.thumbnail.7c34e306.webp");
+}
+
+#dasher_app .board.d3 .Power-Coated {
+  background-image: url("../hashed/Power-Coated.thumbnail.df365100.webp");
+}
+
+#dasher_app .board.d3 .Purple-Black {
+  background-image: url("../hashed/Purple-Black.thumbnail.e2ea336c.webp");
+}
+
+#dasher_app .board.d3 .Rosewood {
+  background-image: url("../hashed/Rosewood.thumbnail.e1993d3b.webp");
+}
+
+#dasher_app .board.d3 .Wood-Glass {
+  background-image: url("../hashed/Wood-Glass.thumbnail.320df1e6.webp");
+}
+
+#dasher_app .board.d3 .Marble {
+  background-image: url("../hashed/Marble.thumbnail.2e478cf5.webp");
+}
+
+#dasher_app .board.d3 .Wax {
+  background-image: url("../hashed/Wax.thumbnail.87f6c957.webp");
+}
+
+#dasher_app .board.d3 .Jade {
+  background-image: url("../hashed/Jade.thumbnail.72909a1e.webp");
+}
+
+#dasher_app .board.d3 .Woodi {
+  background-image: url("../hashed/Woodi.thumbnail.9e7b88e2.webp");
+}
+
+#dasher_app .links {
+  overflow: hidden;
+}
+
+#dasher_app .links, #dasher_app .subs {
+  padding: 5px 0;
+}
+
+#dasher_app .links a, #dasher_app .links button, #dasher_app .subs .sub {
+  text-align: start;
+  width: 100%;
+  padding: .5rem 1rem;
+  display: block;
+}
+
+#dasher_app .links a:before, #dasher_app .links button:before {
+  position: relative;
+  bottom: .05em;
+}
+
+#dasher_app .links .line {
+  width: auto;
+}
+
+#dasher_app .links .line:before {
+  margin-inline: 0 .4em;
+  display: inline-block;
+}
+
+html[dir="rtl"] #dasher_app .links .line:before {
+  transform: scaleX(-1);
+}
+
+#dasher_app .links a:hover, #dasher_app .links a:hover:before, #dasher_app .links a:hover .line:before, #dasher_app .links button:hover, #dasher_app .subs .sub:hover {
+  background: var(--c-dasher);
+  opacity: 1;
+  color: var(--c-over) !important;
+}
+
+#dasher_app .logout button:hover {
+  background: var(--c-error);
+}
+
+#dasher_app .links button {
+  text-align: start;
+  width: 100%;
+}
+
+#dasher_app .subs:not(:first-child) {
+  border-top: 1px solid var(--c-border);
+}
+
+#dasher_app .sub:before {
+  float: inline-end;
+  color: var(--c-dasher);
+  margin-top: .25rem;
+  font-size: 80%;
+}
+
+#dasher_app .sub:hover:before {
+  color: var(--c-over);
+  opacity: .9;
+}
+
+#dasher_app .subs .sub {
+  align-items: center;
+  height: 34px;
+  display: flex;
+}
+
+#dasher_app .subs .sub.language:before {
+  content: "";
+}
+
+#dasher_app .subs .sub:before {
+  margin: 0;
+  margin-inline-end: .4em;
+  font-family: lichess;
+  font-size: 1.2em;
+}
+
+#dasher_app .subs .sub:after {
+  color: var(--c-dasher);
+  content: "";
+  margin-inline-start: auto;
+  font-family: lichess;
+}
+
+#dasher_app .subs .sub:hover:after, #dasher_app .subs .sub:hover:before {
+  color: var(--c-over);
+  opacity: .9;
+}
+
+html:not([dir="rtl"]) #dasher_app .piece piece {
+  left: 0;
+}
+
+html[dir="rtl"] #dasher_app .piece piece {
+  right: 0;
+}
+
+#dasher_app .piece piece {
+  z-index: 2;
+  pointer-events: none;
+  background-size: cover;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+}
+
+#dasher_app .piece .list {
+  background: url("../hashed/darksquares.bc36e2e3.jpg");
+  box-shadow: inset 0 7px 20px 3px #777;
+}
+
+#dasher_app .piece .no-square {
+  width: 75px;
+  height: 75px;
+  position: relative;
+}
+
+#dasher_app .piece .no-square:hover {
+  background: #fafafa26;
+}
+
+#dasher_app .piece .no-square.active {
+  background: rgb(from var(--c-secondary) r g b/calc(alpha * .7));
+}
+
+#dasher_app .piece.d3 piece {
+  background-position: 0 67%;
+  background-size: cover;
+  top: 0;
+}
+
+#dasher_app {
+  width: 225px;
+}
+
+#dasher_app .spinner {
+  margin: 20px auto;
+}
+
+#dasher_app .status {
+  border-top: 1px solid var(--c-border);
+  padding: .8rem;
+  display: block;
+  position: relative;
+}
+
+html:not([dir="rtl"]) #dasher_app .status signal {
+  right: 1rem;
+}
+
+html[dir="rtl"] #dasher_app .status signal {
+  left: 1rem;
+}
+
+#dasher_app .status signal {
+  font-size: 1.7rem;
+  position: absolute;
+  top: 1rem;
+}
+
+#dasher_app .status .ping, #dasher_app .status .server {
+  display: block;
+}
+
+#dasher_app .status strong {
+  padding: 0 5px;
+}
+
+#dasher_app .head {
+  border-bottom: 1px solid var(--c-border);
+  text-align: start;
+  width: 100%;
+  padding: 1rem;
+  display: block;
+}
+
+#dasher_app .head:before {
+  color: var(--c-dasher);
+  opacity: .8;
+}
+
+#dasher_app .head:hover:before {
+  opacity: 1;
+}
+
+#dasher_app .langs form {
+  border-bottom: 1px solid var(--c-border);
+  max-height: 408px;
+  overflow: auto;
+}
+
+#dasher_app .langs form button {
+  border-inline-start: 4px solid #0000;
+  justify-content: space-between;
+  width: 100%;
+  padding: .7rem;
+  display: flex;
+}
+
+#dasher_app .langs form button:hover {
+  background: var(--c-dasher-light);
+}
+
+#dasher_app .langs .accepted {
+  border-color: var(--c-dasher);
+}
+
+#dasher_app .langs .current {
+  background: var(--c-dasher) !important;
+  color: var(--c-over) !important;
+}
+
+#dasher_app .langs .current .lang-code {
+  color: var(--c-over);
+}
+
+#dasher_app .langs .help {
+  color: var(--c-link);
+  padding: .7rem .7rem .7rem 1rem;
+  display: block;
+}
+
+#dasher_app .langs .help:hover {
+  background: var(--c-link);
+  color: var(--c-over);
+}
+
+#dasher_app .langs .lang-code {
+  color: var(--c-font-dimmer);
+  font-family: monospace;
+  font-size: 80%;
+  line-height: 18px;
+}
+
+#dasher_app .zen {
+  margin: 0;
+}
+
+#dasher_app .zen button {
+  padding: .5rem 1rem;
+}
+
+#dasher_app .zen button:before {
+  opacity: .5;
+  margin-inline: 0 .4em;
+  font-size: 18px;
+}
+
+#dasher_app .zen:hover button:before {
+  opacity: 1;
+}
+
+#dasher_app .sound .content {
+  margin: 5px 0 5px 5px;
+  display: flex;
+}
+
+#dasher_app .sound input[type="range"]:not(.rate) {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  flex: 0 0 1em;
+  width: 1em;
+  margin: 1rem;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+#dasher_app .sound.silent input[type="range"] {
+  opacity: .2;
+}
+
+#dasher_app .piece .list {
+  overflow: auto;
+}
+
+#dasher_app .button.more {
+  width: 100%;
+  color: var(--c-over);
+  padding: .4em 0;
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+#dasher_app .selector, .voice-selection .selector {
+  flex: 100%;
+  margin: .5rem 0;
+}
+
+#dasher_app .selector button, .voice-selection .selector button {
+  text-align: start;
+  width: 100%;
+  padding: .7rem 1rem;
+  transition: background .15s;
+  display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #dasher_app .selector button:hover, .voice-selection .selector button:hover {
+    background: var(--c-dasher-light);
+  }
+}
+
+#dasher_app .selector button.active, .voice-selection .selector button.active {
+  background: var(--c-dasher) !important;
+  color: var(--c-over) !important;
+}
+
+#dasher_app .selector button:before, .voice-selection .selector button:before {
+  opacity: 0;
+  justify-content: center;
+  align-items: center;
+  margin-inline: 0 8px;
+  font-size: 19px;
+  transition: opacity .15s;
+}
+
+#dasher_app .selector button.active:before, .voice-selection .selector button.active:before {
+  opacity: 1;
+  color: var(--c-over) !important;
+}
+
+#dasher_app .selector.zen button:before, .voice-selection .selector.zen button:before {
+  opacity: .5;
+}
+
+#dasher_app .selector.large button, .voice-selection .selector.large button {
+  padding: 1rem;
+}
+
+.voice-selection {
+  min-width: 240px;
+}
+
+.voice-selection .rate {
+  color: var(--c-font-dim);
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  display: flex;
+}
+
+.voice-selection .rate input {
+  cursor: pointer;
+}

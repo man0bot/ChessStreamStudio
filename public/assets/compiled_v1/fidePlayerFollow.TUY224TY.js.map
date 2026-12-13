@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../ui/fide/src/fidePlayerFollow.ts"],
+  "sourcesContent": ["import { debounce } from 'lib/async';\nimport { pubsub } from 'lib/pubsub';\nimport { text } from 'lib/xhr';\n\nexport function initModule(): void {\n  fidePlayerFollow();\n  pubsub.on('content-loaded', fidePlayerFollow);\n}\n\nfunction fidePlayerFollow(el?: HTMLElement): void {\n  (el || document.body)\n    .querySelectorAll<HTMLInputElement>('.fide-player__follow input:not(.loaded)')\n    .forEach(el => {\n      el.addEventListener(\n        'change',\n        debounce(\n          e =>\n            text(\n              $(e.target)\n                .data('action')\n                .replace(/follow=[^&]+/, `follow=${$(e.target).prop('checked')}`),\n              { method: 'post' },\n            ),\n          1000,\n          true,\n        ),\n      );\n      el.classList.add('loaded');\n    });\n}\n"],
+  "mappings": ";;;;;;;;;;;;;;AAIO,SAAS,aAAmB;AACjC,mBAAiB;AACjB,SAAO,GAAG,kBAAkB,gBAAgB;AAC9C;AAEA,SAAS,iBAAiB,IAAwB;AAChD,GAAC,MAAM,SAAS,MACb,iBAAmC,yCAAyC,EAC5E,QAAQ,CAAAA,QAAM;AACb,IAAAA,IAAG;AAAA,MACD;AAAA,MACA;AAAA,QACE,OACE;AAAA,UACE,EAAE,EAAE,MAAM,EACP,KAAK,QAAQ,EACb,QAAQ,gBAAgB,UAAU,EAAE,EAAE,MAAM,EAAE,KAAK,SAAS,CAAC,EAAE;AAAA,UAClE,EAAE,QAAQ,OAAO;AAAA,QACnB;AAAA,QACF;AAAA,QACA;AAAA,MACF;AAAA,IACF;AACA,IAAAA,IAAG,UAAU,IAAI,QAAQ;AAAA,EAC3B,CAAC;AACL;",
+  "names": ["el"]
+}

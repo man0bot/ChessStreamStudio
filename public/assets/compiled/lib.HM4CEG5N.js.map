@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../node_modules/.pnpm/@emoji-mart+data@1.2.1/node_modules/@emoji-mart/data/i18n/fi.json"],
+  "sourcesContent": ["{\n  \"search\": \"Hae\",\n  \"search_no_results_1\": \"Voi ei!\",\n  \"search_no_results_2\": \"Hakemaasi emojia ei l\u00F6ytynyt\",\n  \"pick\": \"Valitse emoji\u2026\",\n  \"add_custom\": \"Lis\u00E4\u00E4 r\u00E4\u00E4t\u00E4l\u00F6ity emoji\",\n  \"categories\": {\n    \"activity\": \"Toiminta\",\n    \"custom\": \"R\u00E4\u00E4t\u00E4l\u00F6ity\",\n    \"flags\": \"Liput\",\n    \"foods\": \"Ruoka & Juoma\",\n    \"frequent\": \"Usein k\u00E4ytetyt\",\n    \"nature\": \"El\u00E4imet & Luonto\",\n    \"objects\": \"Esineet\",\n    \"people\": \"Hymi\u00F6t & Ihmiset\",\n    \"places\": \"Matkustelu & Paikat\",\n    \"search\": \"Hakutulokset\",\n    \"symbols\": \"Symbolit\"\n  },\n  \"skins\": {\n    \"choose\": \"Valitse oletusihonv\u00E4ri\",\n    \"1\": \"Oletus\",\n    \"2\": \"Vaalea\",\n    \"3\": \"Keskivaalea\",\n    \"4\": \"Keskimm\u00E4inen\",\n    \"5\": \"Keskitumma\",\n    \"6\": \"Tumma\"\n  }\n}\n"],
+  "mappings": ";;;AACE,aAAU;AACV,0BAAuB;AACvB,0BAAuB;AACvB,WAAQ;AACR,iBAAc;AACd,iBAAc;AAAA,EACZ,UAAY;AAAA,EACZ,QAAU;AAAA,EACV,OAAS;AAAA,EACT,OAAS;AAAA,EACT,UAAY;AAAA,EACZ,QAAU;AAAA,EACV,SAAW;AAAA,EACX,QAAU;AAAA,EACV,QAAU;AAAA,EACV,QAAU;AAAA,EACV,SAAW;AACb;AACA,YAAS;AAAA,EACP,QAAU;AAAA,EACV,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AAAA,EACL,KAAK;AACP;AA3BF;AAAA,EACE;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EACA;AAAA,EAaA;AASF;",
+  "names": []
+}

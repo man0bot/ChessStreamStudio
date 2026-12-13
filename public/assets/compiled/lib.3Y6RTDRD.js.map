@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../ui/lib/src/view/zen.ts"],
+  "sourcesContent": ["import { throttlePromiseDelay } from '@/async';\nimport * as xhr from '@/xhr';\n\nexport const setZen: (zen: boolean) => Promise<void> = throttlePromiseDelay(\n  () => 1000,\n  zen =>\n    xhr.text('/pref/zen', {\n      method: 'post',\n      body: xhr.form({ zen: zen ? 1 : 0 }),\n    }),\n);\n\nexport function toggleZenMode({ unconditional }: { unconditional?: boolean } = {}): void {\n  const $body = $('body');\n  const zen = $body.toggleClass('zen').hasClass('zen');\n  window.dispatchEvent(new Event('resize'));\n  if (unconditional || !$body.hasClass('zen-auto')) {\n    setZen(zen);\n  }\n}\n"],
+  "mappings": ";;;;;;;;;AAGO,IAAM,SAA0C;AAAA,EACrD,MAAM;AAAA,EACN,SACM,KAAK,aAAa;AAAA,IACpB,QAAQ;AAAA,IACR,MAAU,KAAK,EAAE,KAAK,MAAM,IAAI,EAAE,CAAC;AAAA,EACrC,CAAC;AACL;AAEO,SAAS,cAAc,EAAE,cAAc,IAAiC,CAAC,GAAS;AACvF,QAAM,QAAQ,EAAE,MAAM;AACtB,QAAM,MAAM,MAAM,YAAY,KAAK,EAAE,SAAS,KAAK;AACnD,SAAO,cAAc,IAAI,MAAM,QAAQ,CAAC;AACxC,MAAI,iBAAiB,CAAC,MAAM,SAAS,UAAU,GAAG;AAChD,WAAO,GAAG;AAAA,EACZ;AACF;",
+  "names": []
+}

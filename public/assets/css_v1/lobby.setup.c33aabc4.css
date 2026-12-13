@@ -1,0 +1,851 @@
+.mselect__list {
+  font-family: Noto Sans, sans-serif;
+}
+
+group.radio label, group.radio .label, .game-setup .lobby__start__button, .mselect__label {
+  box-shadow: inset 0 1px 3px -2px #737373, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 3)/.8), 0 1px 3px 0 #0003;
+}
+
+:where(html.light) group.radio label {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+group.radio :where(html.light) label {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+:where(html.light) group.radio .label {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+group.radio :where(html.light) .label {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+:where(html.light) .game-setup .lobby__start__button {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+.game-setup :where(html.light) .lobby__start__button {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+:where(html.light) .mselect__label {
+  box-shadow: inset 0 3px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #0000002e;
+}
+
+group.radio label, group.radio .label, .game-setup .lobby__start__button, .mselect__label {
+  background: linear-gradient(to bottom, var(--c-metal-top), var(--c-metal-bottom));
+  text-shadow: .5px .5px 0 rgb(from var(--c-dimmer) r g b/calc(alpha * .8)) !important;
+}
+
+group.radio label:hover:not(.disabled, :disabled, [disabled]), group.radio .label:hover:not(.disabled, :disabled, [disabled]), .game-setup .lobby__start__button:hover:not(.disabled, :disabled, [disabled]), .mselect__label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #0000003d;
+}
+
+:where(html.light) group.radio label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+group.radio :where(html.light) label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+:where(html.light) group.radio .label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+group.radio :where(html.light) .label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+:where(html.light) .game-setup .lobby__start__button:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+.game-setup :where(html.light) .lobby__start__button:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+:where(html.light) .mselect__label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #00000036;
+}
+
+group.radio label:hover:not(.disabled, :disabled, [disabled]), group.radio .label:hover:not(.disabled, :disabled, [disabled]), .game-setup .lobby__start__button:hover:not(.disabled, :disabled, [disabled]), .mselect__label:hover:not(.disabled, :disabled, [disabled]) {
+  background: linear-gradient(to bottom, var(--c-metal-top-hover), var(--c-metal-bottom-hover));
+}
+
+:where(html.transp) group.radio label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+group.radio :where(html.transp) label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+:where(html.transp) group.radio .label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+group.radio :where(html.transp) .label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+:where(html.transp) .game-setup .lobby__start__button:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+.game-setup :where(html.transp) .lobby__start__button:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+:where(html.transp) .mselect__label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #00000026;
+}
+
+:where(html.light) :where(html.transp) group.radio label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+group.radio :where(html.light) :where(html.transp) label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+:where(html.light) :where(html.transp) group.radio .label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+group.radio :where(html.light) :where(html.transp) .label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+:where(html.light) :where(html.transp) .game-setup .lobby__start__button:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+.game-setup :where(html.light) :where(html.transp) .lobby__start__button:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+:where(html.light) :where(html.transp) .mselect__label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001f;
+}
+
+.game-setup .lobby__start__button, .mselect__label {
+  box-shadow: inset 0 1px 3px -2px #737373, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 3)/.8), 0 1px 3px 0 #0000001a;
+}
+
+:where(html.light) .game-setup .lobby__start__button {
+  box-shadow: inset 0 2px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #00000014;
+}
+
+.game-setup :where(html.light) .lobby__start__button {
+  box-shadow: inset 0 2px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #00000014;
+}
+
+:where(html.light) .mselect__label {
+  box-shadow: inset 0 2px 3px -2px #fff6, inset 0 -4px 8px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 1px 3px 0 #00000014;
+}
+
+.game-setup .lobby__start__button, .mselect__label {
+  border: 1px solid var(--c-border);
+}
+
+.game-setup .lobby__start__button:hover:not(.disabled, :disabled, [disabled]), .mselect__label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #0000001f;
+}
+
+:where(html.light) .game-setup .lobby__start__button:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001a;
+}
+
+.game-setup :where(html.light) .lobby__start__button:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001a;
+}
+
+:where(html.light) .mselect__label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000001a;
+}
+
+:where(html.transp) .game-setup .lobby__start__button:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #0000000f;
+}
+
+.game-setup :where(html.transp) .lobby__start__button:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #0000000f;
+}
+
+:where(html.transp) .mselect__label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 1px 3px -2px var(--c-border-light), inset 0 -5px 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 5)/.8), 0 2px 4px 0 #0000000f;
+}
+
+:where(html.light) :where(html.transp) .game-setup .lobby__start__button:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000000d;
+}
+
+.game-setup :where(html.light) :where(html.transp) .lobby__start__button:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000000d;
+}
+
+:where(html.light) :where(html.transp) .mselect__label:hover:not(.disabled, :disabled, [disabled]) {
+  box-shadow: inset 0 4px 3px -2px #fff6, inset 0 -5px 8 16px -3px hsl(from var(--c-body-gradient) h s calc(l + 7)/.8), 0 2px 4px 0 #0000000d;
+}
+
+group.radio input:checked + label:not(.disabled):hover, group.radio input:checked + label {
+  box-shadow: inset 0 3px 4px #00000026 !important;
+}
+
+group.radio input:checked + label {
+  background: var(--c-accent);
+  color: #fff;
+  text-shadow: 0 1px 1px #000 !important;
+}
+
+@media (hover: hover) {
+  group.radio input:checked + label:not(.disabled):hover {
+    background: hsl(from var(--c-accent) h s calc(l + 5));
+  }
+}
+
+:where(html.transp) .mselect__list {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.mselect__list {
+  box-shadow: 0 14px 28px #00000026, 0 10px 10px #0000001f;
+}
+
+.game-setup .color-cards {
+  box-shadow: 0 1px 3px #0003;
+}
+
+:where(html.light) .game-setup .color-cards {
+  box-shadow: 0 1px 3px #00000026;
+}
+
+.game-setup :where(html.light) .color-cards {
+  box-shadow: 0 1px 3px #00000026;
+}
+
+.game-setup .mselect .mselect__label .text .desc {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.mselect__label:after {
+  vertical-align: middle;
+  text-transform: none;
+  speak: none;
+  content: attr(data-icon);
+  opacity: .9;
+  unicode-bidi: isolate;
+  font-family: lichess;
+  font-size: 1.2em;
+  font-style: normal;
+  font-weight: normal;
+}
+
+group.radio input {
+  position: absolute;
+  inset-inline-start: -99999px;
+}
+
+.game-setup .time-control-tabs .time-panel .presets, group.radio {
+  flex-flow: wrap;
+  display: flex;
+}
+
+.game-setup .rating-range, .game-setup .fen__form, .game-setup .mselect .mselect__label .text {
+  flex-flow: row;
+  align-items: center;
+  display: flex;
+}
+
+.game-setup .footer, group.radio label, group.radio .label {
+  flex-flow: wrap;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.game-setup .time-control-tabs .time-panel .slider-container .label-row, .mselect__label {
+  flex-flow: row;
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+
+.game-setup .color-cards .card-radio, .game-setup .time-control-tabs .time-panel .slider-container, .game-setup .time-control-tabs .time-panel, .game-setup .config-group, .game-setup .setup-content, .mselect__list {
+  flex-flow: column;
+  display: flex;
+}
+
+.game-setup .time-control-tabs .time-panel .presets .preset-btn, .game-setup .failure, .mselect__list, .mselect__label, group.radio {
+  border-radius: var(---ui-roundness, 7px);
+}
+
+group.radio {
+  box-shadow: 0 2px 2px #00000014, 0 3px 1px -2px #0000002e, 0 1px 5px #0000001a;
+}
+
+:where(html.transp) group.radio {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+input.range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: none;
+  border: 0;
+}
+
+input.range:focus {
+  outline: none;
+}
+
+input.range::-webkit-slider-runnable-track {
+  border-radius: var(---ui-roundness, 7px);
+  cursor: pointer;
+  background: var(--c-shade);
+  width: 100%;
+  height: 1em;
+}
+
+input.range::-webkit-slider-thumb {
+  border-radius: var(---ui-roundness, 7px);
+  border: 1px solid var(--c-font-dimmer);
+  background: var(--c-bg-box);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.5em;
+  height: 1em;
+}
+
+input.range::-moz-range-track {
+  border-radius: var(---ui-roundness, 7px);
+  cursor: pointer;
+  background: var(--c-shade);
+  width: 100%;
+  height: 1em;
+}
+
+input.range::-moz-range-thumb {
+  border-radius: var(---ui-roundness, 7px);
+  border: 1px solid var(--c-font-dimmer);
+  background: var(--c-bg-box);
+  cursor: pointer;
+  width: 1.5em;
+  height: 1em;
+}
+
+input.range::-ms-track {
+  border-radius: var(---ui-roundness, 7px);
+  cursor: pointer;
+  background: var(--c-shade);
+  width: 100%;
+  height: 1em;
+}
+
+input.range::-ms-fill-lower {
+  background: #bfbfbfc7;
+}
+
+input.range::-ms-fill-upper {
+  background: #d6d6d6c7;
+}
+
+input.range::-ms-thumb {
+  border-radius: var(---ui-roundness, 7px);
+  border: 1px solid var(--c-font-dimmer);
+  background: var(--c-bg-box);
+  cursor: pointer;
+  color: #0000;
+  border-color: #0000;
+  width: 1.5em;
+  height: 1em;
+}
+
+input.range:-moz-focusring::-moz-range-thumb {
+  outline: 2px solid var(--c-primary);
+}
+
+input.range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--c-primary);
+}
+
+group.radio {
+  overflow: hidden;
+}
+
+group.radio div {
+  flex: auto;
+  position: relative;
+}
+
+group.radio label, group.radio .label {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+  border-inline-end: 1px solid var(--c-border);
+  height: 100%;
+  padding: 10px;
+}
+
+group.radio label.disabled, group.radio .label.disabled {
+  background: var(--c-metal-top);
+}
+
+:where(html.light) group.radio label.disabled {
+  background: var(--c-metal-bottom);
+}
+
+:where(html.light) group.radio .label.disabled {
+  background: var(--c-metal-bottom);
+}
+
+@media (hover: hover) {
+  group.radio label:not(.disabled):hover, group.radio .label:not(.disabled):hover {
+    background: linear-gradient(to bottom, var(--c-metal-top-hover), var(--c-metal-bottom-hover));
+    text-shadow: 0 1px 0 var(--c-font-shadow);
+  }
+}
+
+group.radio div:last-child label {
+  border-inline-end: 0;
+}
+
+group.radio input:focus-visible + label {
+  outline: 2px solid var(--c-primary);
+  outline-offset: -2px;
+}
+
+.color-picker {
+  --king-size: 32px;
+}
+
+.color-picker__button icon {
+  width: var(--king-size);
+  height: var(--king-size);
+  background-size: var(--king-size) var(--king-size);
+  display: block;
+}
+
+.color-picker__button.white icon {
+  background-image: url("../hashed/wK.09837f1f.svg");
+}
+
+.color-picker__button.black icon {
+  background-image: url("../hashed/bK.2dc3caba.svg");
+}
+
+.color-picker__button.random icon {
+  background-image: url("../hashed/wbK.54c731a7.svg");
+}
+
+.mselect {
+  white-space: nowrap;
+  position: relative;
+}
+
+.mselect:has( > .mselect__toggle--mask:checked) {
+  z-index: 111;
+}
+
+.mselect__toggle {
+  z-index: -1;
+  opacity: 0;
+  position: absolute;
+}
+
+:where(html.transp) .mselect__label {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.mselect__label {
+  padding-inline: 1rem .6rem;
+  cursor: pointer;
+  gap: 1ch;
+  padding-top: .3rem;
+  padding-bottom: .3rem;
+}
+
+.mselect__label:after {
+  content: "";
+  color: var(--c-primary);
+  margin-inline: .4em 0;
+  font-size: 70%;
+}
+
+.mselect__label:focus-visible {
+  outline: 2px solid var(--c-primary);
+}
+
+.mselect__toggle:focus-visible ~ .mselect__label {
+  outline: 2px solid var(--c-primary);
+}
+
+html:not([dir="rtl"]) .mselect__list {
+  left: 0;
+}
+
+html[dir="rtl"] .mselect__list {
+  right: 0;
+}
+
+.mselect__list {
+  z-index: 111;
+  background: var(--c-bg-popup);
+  transform-origin: top;
+  min-width: 100%;
+  max-height: 60vh;
+  transition: transform .15s;
+  position: absolute;
+  top: 0;
+  overflow-y: auto;
+  transform: scale(1, 0);
+}
+
+.mselect__toggle:checked ~ .mselect__list {
+  transform: scale(1);
+}
+
+@media (max-width: 800px) {
+  .mselect__toggle:checked ~ .mselect__list {
+    top: calc(50vh - var(---site-header-height));
+    position: fixed;
+    transform: translateY(-50%) scale(1);
+  }
+
+  dialog .mselect__toggle:checked ~ .mselect__list {
+    position: absolute;
+    top: 0;
+    transform: scale(1);
+  }
+}
+
+.mselect__toggle:checked ~ .mselect__list * {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .125s ease-in-out .125s;
+}
+
+.mselect__item {
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+  color: var(--c-primary);
+  border-left: 3px solid #0000;
+  padding: .3em 1em;
+  transition: background-color .15s, border-color .15s;
+  display: block;
+}
+
+.mselect__item.current {
+  background: var(--c-bg-zebra);
+  border-color: var(--c-primary);
+}
+
+.mselect__item:hover {
+  background: var(--c-primary);
+  color: var(--c-over);
+}
+
+.mselect__item:focus-visible {
+  outline: 2px solid var(--c-primary);
+  outline-offset: -2px;
+}
+
+.mselect__item:before {
+  margin-inline-end: .4em;
+}
+
+.game-setup {
+  width: 42rem;
+  max-width: 96vw;
+  padding: 0;
+  overflow: visible;
+}
+
+.game-setup .mselect .fullscreen-mask {
+  display: block;
+}
+
+.game-setup .mselect .desc {
+  color: var(--c-font-dim);
+  font-size: .9rem;
+}
+
+.game-setup .mselect .mselect__label {
+  gap: .8rem;
+  padding-inline-end: 1rem;
+  font-size: 1.2rem;
+}
+
+.game-setup .mselect .mselect__label .text {
+  gap: .8rem;
+  width: 100%;
+  overflow: hidden;
+}
+
+.game-setup .mselect .mselect__label .text .name {
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.game-setup .mselect .mselect__list {
+  opacity: 1;
+  visibility: visible;
+}
+
+.game-setup .mselect .mselect__item {
+  opacity: 1;
+  cursor: pointer;
+  visibility: visible;
+  display: table-row;
+}
+
+.game-setup .mselect .mselect__item td {
+  text-align: start;
+  padding: .5em .8em;
+}
+
+.game-setup .mselect .mselect__item .icon {
+  padding-inline-end: 0;
+}
+
+.game-setup .mselect .mselect__item .name {
+  font-weight: bold;
+}
+
+.game-setup .mselect .mselect__item .desc {
+  white-space: normal;
+  padding-inline-end: 1.5em;
+}
+
+.game-setup .mselect .mselect__item:hover * {
+  background: var(--c-primary);
+  color: var(--c-over);
+}
+
+.game-setup h2 {
+  margin: 1.5rem 0;
+}
+
+.game-setup .setup-content {
+  border-block: 1px solid var(--c-border);
+  background: var(--c-bg-zebra);
+  gap: 1.8rem;
+  padding: 1.8rem 1.2rem;
+}
+
+.game-setup .setup-content .tabs-horiz {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.game-setup .disabled {
+  opacity: .4;
+  cursor: default !important;
+}
+
+.game-setup group.radio input:checked + label {
+  background: var(--c-secondary);
+}
+
+@media (hover: hover) {
+  .game-setup group.radio input:checked + label:hover {
+    background: hsl(from var(--c-secondary) h s calc(l + 5));
+  }
+}
+
+.game-setup .config-group {
+  gap: .5rem;
+}
+
+.game-setup .config-group .label {
+  color: var(--c-font);
+  margin-bottom: .5rem;
+  font-weight: 600;
+}
+
+.game-setup .fen__board {
+  width: 50%;
+  margin-inline: auto;
+  display: block;
+}
+
+.game-setup #fen-input {
+  flex: 100%;
+}
+
+.game-setup .failure {
+  background: color-mix(in oklab, var(--c-bad) 20%, var(--c-bg));
+  box-shadow: 0 0 13px 6px color-mix(in oklab, var(--c-bad) 20%, var(--c-bg));
+}
+
+.game-setup .footer {
+  padding: 1.5rem;
+  position: relative;
+}
+
+.game-setup .lobby__start__button {
+  height: 3rem;
+  color: var(--c-font);
+  gap: .8rem;
+  padding-inline: 1rem 1.2rem;
+}
+
+.game-setup .lobby__start__button:before {
+  color: var(--c-secondary) !important;
+}
+
+.game-setup .footer .spinner {
+  width: 56px;
+  height: 56px;
+  position: absolute;
+}
+
+.game-setup .rating-range {
+  justify-content: center;
+}
+
+.game-setup .rating-range .rating-min, .game-setup .rating-range .rating-max {
+  flex: 0 0 5.5ch;
+  font-weight: bold;
+}
+
+.game-setup .rating-range input {
+  width: 30%;
+  padding: 0;
+}
+
+.game-setup .ratings {
+  text-align: center;
+  width: 100%;
+}
+
+.game-setup .ratings strong {
+  margin-inline-end: .25rem;
+}
+
+.game-setup .time-control-tabs .tabs-horiz {
+  border-bottom: 1px solid var(--c-border);
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.game-setup .time-control-tabs .tabs-horiz button.active, .game-setup .time-control-tabs .tabs-horiz button:hover {
+  border-color: var(--c-secondary);
+}
+
+.game-setup .time-control-tabs .tabs-horiz button.active {
+  color: var(--c-secondary);
+}
+
+.game-setup .time-control-tabs .time-panel {
+  gap: 1.2rem;
+}
+
+.game-setup .time-control-tabs .time-panel .presets {
+  justify-content: center;
+  gap: .3rem;
+  margin-top: -.5rem;
+}
+
+.game-setup .time-control-tabs .time-panel .presets .preset-btn {
+  color: var(--c-font-dim);
+  background: var(--c-bg-low);
+  padding: .2rem .5rem;
+  font-size: .9rem;
+}
+
+.game-setup .time-control-tabs .time-panel .presets .preset-btn:hover {
+  background: var(--c-bg-zebra2);
+  color: var(--c-font-clear);
+}
+
+.game-setup .time-control-tabs .time-panel .presets .preset-btn:focus-visible {
+  outline: 2px solid var(--c-primary);
+}
+
+.game-setup .time-control-tabs .time-panel .presets .preset-btn.active {
+  background: var(--c-secondary);
+  color: var(--c-over);
+}
+
+.game-setup .time-control-tabs .time-panel .sliders-grid {
+  grid-template-columns: 1fr 3ch 1fr;
+  display: grid;
+}
+
+.game-setup .time-control-tabs .time-panel .slider-container {
+  justify-content: space-between;
+}
+
+.game-setup .time-control-tabs .time-panel .slider-container .label-row {
+  align-items: flex-start;
+  margin-bottom: .5rem;
+}
+
+.game-setup .time-control-tabs .time-panel .slider-container .label-row .val-box {
+  background: var(--c-font-dim);
+  border-radius: calc(var(---ui-roundness, 7px) / 2);
+  color: var(--c-bg);
+  padding: .1rem .5rem;
+  font-weight: bold;
+}
+
+.game-setup .time-control-tabs .time-panel .slider-container input[type="range"] {
+  width: 100%;
+  padding: 0;
+}
+
+.game-setup .time-control-tabs .time-panel .slider-separator {
+  line-height: 1.7;
+}
+
+.game-setup .color-cards .card-radio {
+  padding: .75rem;
+}
+
+.game-setup .color-cards .card-radio .text {
+  margin-top: .5rem;
+  font-size: .85rem;
+  font-weight: 500;
+}
+
+@media (max-height: 899.29px) {
+  .game-setup h2 {
+    margin-block: 1.1rem;
+  }
+
+  .game-setup .footer {
+    padding: 1.1rem;
+  }
+
+  .game-setup .setup-content {
+    padding: 1.25rem .75rem;
+  }
+
+  .game-setup .fen__board {
+    width: 40%;
+  }
+
+  .game-setup:has(.increment-choice) .fen__board {
+    width: 30%;
+  }
+}
+
+@media (pointer: coarse) {
+  .game-setup select {
+    font-size: 1.2rem;
+  }
+
+  .game-setup .lobby__start__button {
+    border: 2px solid var(--c-secondary);
+  }
+}

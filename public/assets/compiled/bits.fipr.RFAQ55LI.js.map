@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../ui/bits/src/bits.fipr.ts"],
+  "sourcesContent": ["site.load.then(() =>\n  setTimeout(async () => {\n    const storageKey = 'fipr';\n    const t = performance.now();\n    const send = (hash: string) => {\n      localStorage.setItem(storageKey, hash);\n      const $i = $('#signup-fp-input');\n      if ($i.length) $i.val(hash);\n      else\n        fetch('/auth/set-fp/' + hash + '/' + Math.round(performance.now() - t), {\n          method: 'post',\n          credentials: 'same-origin',\n        });\n    };\n    const existingFp = localStorage.getItem(storageKey);\n    if (existingFp) send(existingFp);\n    else\n      site.asset\n        .loadIife('javascripts/fipr.js')\n        .then(() => fipr.get(c => send(fipr.x64hash128(c.map(x => x.value).join(''), 31))));\n  }, 1000),\n);\n"],
+  "mappings": ";AAAA,KAAK,KAAK;AAAA,EAAK,MACb,WAAW,YAAY;AACrB,UAAM,aAAa;AACnB,UAAM,IAAI,YAAY,IAAI;AAC1B,UAAM,OAAO,CAAC,SAAiB;AAC7B,mBAAa,QAAQ,YAAY,IAAI;AACrC,YAAM,KAAK,EAAE,kBAAkB;AAC/B,UAAI,GAAG,OAAQ,IAAG,IAAI,IAAI;AAAA;AAExB,cAAM,kBAAkB,OAAO,MAAM,KAAK,MAAM,YAAY,IAAI,IAAI,CAAC,GAAG;AAAA,UACtE,QAAQ;AAAA,UACR,aAAa;AAAA,QACf,CAAC;AAAA,IACL;AACA,UAAM,aAAa,aAAa,QAAQ,UAAU;AAClD,QAAI,WAAY,MAAK,UAAU;AAAA;AAE7B,WAAK,MACF,SAAS,qBAAqB,EAC9B,KAAK,MAAM,KAAK,IAAI,OAAK,KAAK,KAAK,WAAW,EAAE,IAAI,OAAK,EAAE,KAAK,EAAE,KAAK,EAAE,GAAG,EAAE,CAAC,CAAC,CAAC;AAAA,EACxF,GAAG,GAAI;AACT;",
+  "names": []
+}

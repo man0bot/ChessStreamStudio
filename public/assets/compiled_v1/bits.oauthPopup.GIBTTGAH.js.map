@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../ui/bits/src/bits.oauthPopup.ts"],
+  "sourcesContent": ["export function initModule(args: {\n  platform: string;\n  href: string;\n  result: string | Record<string, string>;\n}): void {\n  if (window.opener && !window.opener.closed) {\n    window.opener.postMessage({ ...args, ok: true }, window.location.origin);\n    window.close();\n  } else {\n    window.location.href = args.href;\n  }\n}\n"],
+  "mappings": ";;;AAAO,SAAS,WAAW,MAIlB;AACP,MAAI,OAAO,UAAU,CAAC,OAAO,OAAO,QAAQ;AAC1C,WAAO,OAAO,YAAY,EAAE,GAAG,MAAM,IAAI,KAAK,GAAG,OAAO,SAAS,MAAM;AACvE,WAAO,MAAM;AAAA,EACf,OAAO;AACL,WAAO,SAAS,OAAO,KAAK;AAAA,EAC9B;AACF;",
+  "names": []
+}
