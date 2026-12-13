@@ -602,7 +602,7 @@ function downloadSituations() {
       gameTimeMs: situation.gameTimeMs,
     })),
   };
-  const blob = new Blob([JSON.stringify(data, null, 2) + '\\n'], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
@@ -644,6 +644,8 @@ document.addEventListener('keydown', event => {
   const target = event.target;
   if (target instanceof HTMLElement &&
       (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+  // Let focused buttons handle Space natively (notably the clickable clocks).
+  if (event.code === 'Space' && target instanceof HTMLElement && target.closest('button')) return;
 
   if (event.code === 'Space') {
     event.preventDefault();
